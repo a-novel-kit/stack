@@ -96,9 +96,40 @@ holds `manifest: 1`, `schema`, `exports` and, when the plugin declares [rules](#
 `links`. The contract's README lists what each member takes, and `plugin-kit check` applies it.
 Write the schema this way:
 
-- **The dialect is JSON Schema 2020-12 without `format`, `$dynamicRef` or `$dynamicAnchor`, and each
-  `$ref` starts with `#`.** Validators disagree on formats, and the browser's validator lacks the
-  dynamic keywords. Use a `pattern` where a format would go.
+- **The dialect is JSON Schema 2020-12 without `format` or the dynamic and recursive keywords**
+  (`$dynamicRef`, `$dynamicAnchor`, `$recursiveRef`, `$recursiveAnchor`). Validators disagree on
+  formats, and the browser's validator lacks the dynamic keywords and applies the recursive ones.
+  Use a `pattern` where a format would go. Leave out `additionalItems`, `definitions` and
+  `dependencies` too: 2020-12 dropped them, and the browser's validator still applies them.
+- **Give each keyword that holds subschemas its 2020-12 shape**: a non-empty list for `allOf`,
+  `anyOf`, `oneOf` and `prefixItems`, an object of schemas for `$defs`, `properties`,
+  `patternProperties` and `dependentSchemas`, and one schema for the others, so `items` is never a
+  list. A schema is an object or a boolean.
+- **Put an object only under a keyword that holds subschemas, `default`, `const` or
+  `dependentRequired`.** The browser's validator walks an object under an unknown keyword, such
+  as `x-note`, as a schema, where its `$anchor` or `$id` takes a walked one's place.
+- **Give every other keyword the type the 2020-12 meta-schemas give it**, such as a list of
+  distinct strings for `required` and a non-negative integer for `minLength`. With a wrong type the
+  browser's validator throws, refuses every value or ignores the keyword. Name the dialect in
+  `$schema` on the root alone, as `https://json-schema.org/draft/2020-12/schema`.
+- **Write finite numbers alone**, in `default` and `const` too. YAML reads `.inf`, `.nan` and a
+  number past a double, such as `1e400`, as numbers that JSON writes as `null`, so the published
+  schema would not be the one `check` read.
+- **Write each `pattern` and `patternProperties` key as an ECMAScript regular expression in
+  Unicode mode.** The browser's validator compiles it with the `u` flag, where `a{` is no pattern.
+  `check` compiles each one; the registry cannot, since Go reads no ECMAScript.
+- **Each `$ref` is `#` followed by the `$anchor` or the JSON Pointer of a subschema**, such as
+  `#beat` or `#/$defs/beat`. A subschema is what the schema keywords reach, never the content of a
+  `default` or a member the dialect does not know. The browser's validator follows a pointer
+  anywhere in the document, where `check` and the registry read nothing.
+- **Write a `$ref`'s pointer with letters, digits and `-._~!$&'()*+,;=:@/?` alone**, `~` only in
+  `~0` and `~1`. Validators decode a percent-encoded pointer differently, so a key that needs
+  another character names no `$ref` target.
+- **Only the root holds an `$id` or an `id`.** The browser's validator reads an `id` as an `$id`,
+  and either one below the root moves the base the pointers under it resolve against.
+- **Write an `$anchor` as a letter or `_` followed by letters, digits and `-._`, and declare each
+  one once.** That is the grammar of JSON Schema 2020-12 Core, section 8.2.2. A repeated anchor
+  resolves to whichever subschema a validator registers last.
 - **Every `title` and `description` is a translation key**, in every subschema, and so is an
   export's `name`. Name a key `schema.` followed by the path of its subschema without `$defs`, and
   give it a translation in every language in the same change.
@@ -166,6 +197,11 @@ links: # optional: the rules, by relationship
 - **`i18n/en.json` is the reference.** Every other language holds exactly its keys, and `check`
   refuses a difference. Type the messages from English
   (`(typeof import("../i18n/en.json"))["messages"]`), so TypeScript refuses a key English lacks.
+- **A language file is named after the canonical spelling of its BCP 47 tag**: `fr-FR.json`, never
+  `fr_FR.json`, `FR.json` or the deprecated `iw.json`. The registry keeps one spelling per language
+  and reads a language by that exact name. `check` applies `isCanonicalLanguageTag` of the contract,
+  which agrees with the registry's rule on these names but not on every rare tag: where they
+  differ, the registry's answer stands.
 - **Write French as [write-frontend](../write-frontend/SKILL.md#localization-language-register)
   rules.**
 - **Only the current version is held to the English keys.** A key that only a past version names may
