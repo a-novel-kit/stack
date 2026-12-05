@@ -237,6 +237,12 @@ technical design and issue structure; implementation and review can refine that 
   Simple Secure Server, Composable Ergonomic Client: keep the server secure and atomic; let the
   ergonomic client compose independently safe capabilities. Never move security policy,
   cross-resource atomicity, durable execution, or unmeasured network cost into the client.
+- **Keep servers stateless.** A server keeps nothing between requests beyond the data its service
+  owns, unless a need cannot be met without it, as a per-user rate limit cannot. Sessions, replay
+  caches and in-process counters are such state: each must be stored, shared across replicas,
+  expired and recovered. When a stateless path exists, take it: derive the answer from what the
+  request carries, such as a signed token, or from the data the request already reads or writes.
+  A design that keeps state names the need that requires it.
 - **Freeze the vocabulary, then keep it.** Name the domain's core concepts deliberately and early,
   with non-overlapping terms — no synonyms, never one word for two things (a reused name is a future
   bug). Once a name is frozen in the issue, use it identically everywhere: code, API, schema, DB,
