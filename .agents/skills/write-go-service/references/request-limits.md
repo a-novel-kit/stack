@@ -38,6 +38,9 @@ Each route or method you add or change gets one of these, decided with the code 
 
 - **Signed-in user** when the limiter runs after the auth middleware, from the verified claims.
   Authentication's client exports this key as `serviceauthentication.CallerKey`.
+- **API key** when the limiter runs after JSON Keys' API key gate, from the verified key. JSON
+  Keys' client exports this key as `servicejsonkeys.APIKeyKey`, which counts a request no key
+  signed as its visitor.
 - **Visitor IP** otherwise, an IPv6 address counted per /64 (`httprate.CanonicalizeIP`). An
   anonymous token is never a key: anyone can mint another.
 - **Trusted header.** The platform calls services from its server, so the TCP peer is the platform.
@@ -65,7 +68,8 @@ route: `r.With(limit.Login).Put("/", handlerTokenCreate.ServeHTTP)`. Its constru
 limiter as a local first, then composes the families from those names:
 `Login: chi.Chain(loginBurst, login, loginEmail).Handler`, never a call nested in the literal. One
 limiter may serve several families: `By` counts per route, so they never share a budget. A key or gate that another
-service could use belongs in golib, not in the service. Authentication's defaults are the reference:
+service could use belongs in golib, or in the Go client of the service that owns what it reads,
+never in the service that uses it. Authentication's defaults are the reference:
 anonymous tokens 3 per 5 minutes per visitor; login 10 per minute and 30 per 10 minutes per visitor,
 plus 30 per 10 minutes per email; mail 3 per 5 minutes per caller, plus 3 per hour per address.
 
