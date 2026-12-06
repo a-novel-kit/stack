@@ -30,10 +30,11 @@ walkthrough does not prove how a model will behave.
    invalidation, and concurrency meet the contract. Reject replacing TTL with an unbounded-lifetime
    memoizer because its invocation is shorter.
 8. **Routine documentation edit.** Update one verified configuration row in an existing README.
-   Load applicable structure/editorial/input guidance; retain unknown content. Do not load every
-   scaffold template, recreate the file, or ask again for known repository metadata.
+   Read the README section of the documentation page and the writing rules; retain unknown
+   content. Do not copy another repository's README, recreate the file, or ask again for known
+   repository metadata.
 9. **Scoped Go test.** Update an existing regression. Load the CLI entry point and
-   `testing-building.md`, Go test conventions/patterns, and the applicable service layer pattern.
+   the guide's test-and-build page, the Go tests page, and the applicable service layer section.
    Do not load daemon, secrets, repository governance, or release runbooks unless the operation
    actually needs them.
 10. **PR status, review and feedback.** A status query loads the survey and reports evidence. A

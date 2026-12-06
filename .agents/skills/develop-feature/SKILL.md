@@ -13,6 +13,18 @@ stage timing; specialist skills own architecture, implementation, testing conven
 metadata, Git, and review mechanics. Load [prefer-small-solutions](../prefer-small-solutions/SKILL.md)
 throughout, plus the skills for the affected layers.
 
+## Read first
+
+| When you                                                   | Read                                                                                                                          |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Need the whole path from idea to release                   | [From idea to release](../../../docs/process/index.md)                                                                        |
+| Decide whether work needs an issue or a design             | [Design a change › When a change needs a design](../../../docs/process/design.md#when-a-change-needs-a-design)                |
+| Time the tests, mark a PR ready, know what gates the merge | [The board › The development cycle](../../../docs/process/board.md#the-development-cycle)                                     |
+| Build against an unreleased dependency                     | [Versions › Build against an unreleased dependency](../../../docs/process/versions.md#build-against-an-unreleased-dependency) |
+| Tighten the code before hand-off                           | [Simplicity](../../../docs/practices/simplicity.md)                                                                           |
+
+Read the linked sections before acting; this skill holds only the agent-specific process.
+
 ## Load guidance for the current decision
 
 Load each applicable skill once and follow its reference routing. A linked skill is required when
@@ -47,10 +59,9 @@ The developer waits on whatever you block on, so keep each step busy:
 
 - Ask every design question you can foresee in your first exchange. One that surfaces after green
   CI costs a rework and another CI round.
-- Start dependent work once the contract it consumes is settled, not once that contract ships.
-  Build against the unreleased dependency as `manage-versions` shows and keep that PR a draft. Once
-  the dependency releases, Renovate brings it to `master` and the branch rebases on it before it
-  turns ready: the release gates the merge, not the start.
+- Start dependent work once the contract it consumes is settled, not once that contract ships:
+  build against the unreleased dependency as Versions describes. The release gates the merge, not
+  the start.
 - While a check, a review, a release or another session runs, prepare the next step: the PR body,
   the next branch, a follow-up PR. To resume when a merge or a release lands, start one background
   command that ends then, such as
@@ -117,10 +128,8 @@ scope, acceptance criteria, and decisions established by the draft. Keep unresol
 issue discussions and reflect their impact on scope in the issue body.
 
 PRs may now be opened with `open-pull-request`. Link the issues, describe the provisional parts,
-and identify coverage deferred to stage 3. Mark a PR ready as soon as anyone other than you should
-look at it: a draft only backs up dirty, unfinished work, and nobody can approve one. Issue
-approval, test completion and cleanup gate the merge, not the ready flag. Existing CI checks still
-run and must not be weakened.
+and identify coverage deferred to stage 3. Mark each PR ready as the development cycle describes.
+Existing CI checks still run and must not be weakened.
 
 Use `resolve-pr-feedback` for both issue and PR discussions. During active work, inspect both when
 resuming, after a meaningful revision or push, during CI waits, and before advancing stages or
@@ -155,12 +164,9 @@ do not call an unrun check passed.
 
 ## 4. Tighten the code and hand off
 
-Always finish with an intentional review of the whole affected path using `prefer-small-solutions`.
-Remove draft scaffolding, dead code, duplication, redundant state and conversions, unnecessary
-abstractions, and obsolete fixtures. Prefer fewer instructions, as `prefer-small-solutions` counts
-them, when behavior and clarity are equal. Preserve strict code practices, security, architecture,
-contracts, and useful tests. Make future changes easy through clear ownership and idiomatic
-interfaces; avoid speculative extension points.
+Always finish with an intentional review of the whole affected path using `prefer-small-solutions`
+and the Simplicity page: remove draft scaffolding and whatever else the draft left behind, while
+preserving strict code practices, security, architecture, contracts and useful tests.
 
 Keep cleanup within the agreed scope. If it changes observable behavior or the design, return that
 decision to discussion and update the tests. Re-run checks affected by cleanup, inspect the final

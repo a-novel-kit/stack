@@ -1,6 +1,6 @@
 # Add a member
 
-A member joins as a developer or as ops. Developers work in the repositories. Ops also run production, so they get a Google account and cloud access on top.
+A member joins as a developer or as ops. Developers work in the repositories. Ops also run production, so they get a Google account and cloud access on top. [Promote a member](./promote-member) later moves them up to maintainer, owner or core, and [Roles and access](/process/roles) lists what each tier holds.
 
 Enroll a newcomer once the team agrees and they have [sent you their accounts](/dependencies/fluxer#link-your-accounts). Inviting members takes owner rights on both GitHub organizations.
 

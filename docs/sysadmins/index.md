@@ -135,8 +135,10 @@ When you work with a backup, point `user.signingkey` at its signing key instead.
 ## Duties
 
 - **Manage members:** [add](./add-member), [promote](./promote-member) and [offboard](./offboard-member) them.
-- **Manage repositories:** [create](./create-repository) and [configure](./repositories) them, and [promote a branch](./promote-branch) to `master`.
+- **Manage repositories:** [create](./create-repository) and [configure](./repositories) them, and [promote a branch](./promote-branch) to `master` in a repository without releases.
+- **Run the Epic machinery:** [halt, pause, roll back or release an Epic](./epics).
 - **Operate production:** follow the [infra runbooks](https://github.com/a-novel/infra/tree/master/docs/runbooks).
+- **Keep the alerts and references working:** answer the [audit-log alerts](./audit-alerts), keep the [visual test references](./visual-tests) readable, and set up the [Fluxer bots](./fluxer-bots).
 - **Answer a compromise:** when an account, a key or a token leaks, [cut the attacker off and recover](./respond-to-compromise).
 
 ### Set up the bot for an organization

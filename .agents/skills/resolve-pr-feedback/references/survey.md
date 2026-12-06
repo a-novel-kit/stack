@@ -25,14 +25,14 @@ gh pr view <number> --json \
 
 Fields that matter:
 
-- **state**: OPEN / CLOSED / MERGED. Never act on non-OPEN PRs without confirmation — reopening a
+- **state**: OPEN / CLOSED / MERGED. Never act on non-OPEN PRs without confirmation: reopening a
   closed discussion is a different kind of decision.
 - **isDraft**: a draft only backs up dirty, unfinished work, so it is not yet worth reviewing. A PR
-  waiting on someone else's review belongs in ready state (`open-pull-request` Phase 3); mark your
-  own ready before asking. Address feedback within the already authorized development task; draft
+  waiting on someone else's review belongs in ready state (`open-pull-request`); mark your own ready
+  before asking. Address feedback within the already authorized development task; draft
   status does not require fresh permission. A read-only survey
   request remains read-only.
-- **reviewDecision**: APPROVED / CHANGES_REQUESTED / REVIEW_REQUIRED. Shapes Phase 5.
+- **reviewDecision**: APPROVED / CHANGES_REQUESTED / REVIEW_REQUIRED. Shapes the close of the loop.
 - **baseRefName** / **headRefName**: land fixes as new commits on `headRefName`. Force-push with
   `--force-with-lease` only if a rebase was required.
 
@@ -48,7 +48,7 @@ gh api repos/<owner>/<repo>/pulls/<number>/comments
 ```
 
 Each record has `id`, `path`, `line`, `body`, `user.login`, `in_reply_to_id`, `commit_id`. The `id`
-here is the REST comment ID — the GraphQL thread node ID used for resolution comes from 1.3.
+here is the REST comment ID: the GraphQL thread node ID used for resolution comes from 1.3.
 
 **Top-level PR comments** (the "Conversation" tab, not anchored to code):
 
@@ -91,17 +91,17 @@ query($owner:String!, $repo:String!, $number:Int!, $threadCursor:String) {
 }' -F owner=<owner> -F repo=<repo> -F number=<number>
 ```
 
-The `id` returned here is the **thread node ID**, distinct from the REST `comment.id`. Phase 5.2
-needs it to resolve the thread. Save it.
+The `id` returned here is the **thread node ID**, distinct from the REST `comment.id`. Resolving
+the thread needs it. Save it.
 
 `reviewThreads(first:100)` and `comments(first:50)` cover most PRs, but a long-lived or high-traffic
 one can exceed either limit. The authoritative truncation signal is `pageInfo.hasNextPage`;
 pagination is **two-level** because GraphQL cursors are scoped to the connection instance that
 produced them:
 
-1. **Outer — threads.** If `reviewThreads.pageInfo.hasNextPage` is `true`, re-issue the query above
+1. **Outer: threads.** If `reviewThreads.pageInfo.hasNextPage` is `true`, re-issue the query above
    with `-F threadCursor=<endCursor>` and loop until it is `false`.
-2. **Inner — comments on a specific thread.** Each thread exposes its own `comments.pageInfo`. If a
+2. **Inner: comments on a specific thread.** Each thread exposes its own `comments.pageInfo`. If a
    thread reports `comments.pageInfo.hasNextPage == true`, that thread's `endCursor` is meaningful
    **only for that thread** and cannot be reused across threads. Paginate per-thread via a
    `node(id:)` follow-up, using the `thread.id` saved above:
@@ -121,7 +121,7 @@ produced them:
    ```
 
 (A result count of exactly 100 or 50 can coincide with the page size, so it is a weaker heuristic
-than `hasNextPage` — treat it as a hint to check, not a signal on its own.) Missing a thread or a
+than `hasNextPage`: treat it as a hint to check, not a signal on its own.) Missing a thread or a
 comment at survey time silently drops feedback during classification, the worst failure mode here.
 
 `isOutdated: true` means the comment anchored to code that has since changed; the reviewer's concern
@@ -136,16 +136,16 @@ gh pr checks <number>
 CI failures are feedback too. When a CI failure overlaps with a reviewer's concern (same lint rule,
 same missing test, same typo), fold the fix into the thread response so the reviewer sees it
 addressed in one place. Summarize the failing checks in your status report, and hand isolated CI
-failures — or anything needing flake-vs-real classification — to `monitor-ci`.
+failures, or anything needing flake-vs-real classification, to `monitor-ci`.
 
 ### 1.5 Report the survey
 
 When invoked as a standalone check, report in this shape:
 
 - **Summary line**: state, review decision, CI status, mergeability.
-- **Unresolved threads**: one line per thread — `path:line — reviewer — excerpt` — plus
+- **Unresolved threads**: one line per thread, `path:line · reviewer · excerpt`, plus
   the thread node ID so the user can act on it later.
 - **Failing CI checks**: name + link.
 - **New commits since last review**: short-SHA + subject.
 
-Stop here — classifying and replying wait for the user's go-ahead.
+Stop here: classifying and replying wait for the user's go-ahead.

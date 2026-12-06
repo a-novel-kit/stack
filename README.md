@@ -13,17 +13,6 @@ The backbone of A-Novel development: one workspace and one CLI for every project
 
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/stack/main.yaml)
 
-## What this is
-
-A-Novel spans many repositories across two GitHub organizations: the brand's applications and business code, and their shared tooling. The **stack** gathers them into one workspace. Its `a-novel` CLI works on every repository the same way. It keeps them in sync, tests and builds any of them, and runs services on your machine. The workspace is optimized for AI agents that know the team's conventions, and every tool stays usable by hand.
-
-```
-~/git-projects/a-novel/   the stack (github.com/a-novel-kit/stack)
-├── cli/                  the a-novel CLI
-├── app/                  a-novel repositories: services, platforms, infra
-└── kit/                  a-novel-kit repositories: libraries, CI actions
-```
-
 ## Install
 
 The CLI runs on Linux, macOS, or WSL2 on Windows, and needs:
@@ -33,7 +22,7 @@ The CLI runs on Linux, macOS, or WSL2 on Windows, and needs:
 - [Go](https://go.dev)
 - [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io)
 - [Podman](https://podman.io) and [podman-compose](https://github.com/containers/podman-compose) 1.6.0 or newer
-- For sysadmins: [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), [OpenTofu](https://opentofu.org/docs/intro/install/) and [Bitwarden Secrets Manager CLI](https://bitwarden.com/help/secrets-manager-cli/)
+- For sysadmins: [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) and [OpenTofu](https://opentofu.org/docs/intro/install/)
 
 Install the CLI:
 

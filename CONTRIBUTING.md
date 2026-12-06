@@ -1,10 +1,10 @@
 # Contributing to stack
 
-This document is about working on the stack: the `a-novel` CLI, its daemon, and the developer guide. Read the [README](./README.md) first for what the CLI does, and set up your machine with the [developer guide](https://a-novel-kit.github.io/stack/). The [platform taxonomy](https://github.com/a-novel-kit/.github/blob/master/docs/taxonomy.md) places the CLI among the repository kinds, and the [service taxonomy](https://github.com/a-novel/.github/blob/master/docs/taxonomy.md) defines the service anatomy it operates on.
+The stack gathers every A-Novel repository into one workspace. It owns the `a-novel` CLI that works across them, the CLI's daemon, the developer guide and the shared agent skills. This document is about working on those. Read the [README](./README.md) first to install the CLI, and set up your machine with the [developer guide](https://a-novel-kit.github.io/stack/). The [architecture overview](https://a-novel-kit.github.io/stack/architecture/#repository-kinds) places the CLI among the repository kinds, and the [services page](https://a-novel-kit.github.io/stack/architecture/services) defines the service anatomy it operates on.
 
 ## Glossary
 
-The CLI's own vocabulary. **Target**, **server**, **job** and **infra** come from the [service taxonomy](https://github.com/a-novel/.github/blob/master/docs/taxonomy.md#runnable-units) and are only summarized here.
+The CLI's own vocabulary. **Target**, **server**, **job** and **infra** come from the [services page](https://a-novel-kit.github.io/stack/architecture/services#runnable-units) and are only summarized here.
 
 | Term          | Meaning                                                                                                                                                      |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -25,6 +25,8 @@ The CLI's own vocabulary. **Target**, **server**, **job** and **infra** come fro
 ## Agent skills
 
 The skill documents live in `.agents/skills/`, the shared path the Agent Skills standard defines. Codex and Copilot scan it directly. Claude Code, Factory, Junie, Kiro, Qoder and Qwen Code each scan a `skills` directory of their own, such as `.claude/skills`. Each of those directories is a symlink into `.agents/skills`. Add a skill at `.agents/skills/<name>/SKILL.md` and every agent picks it up.
+
+A skill never holds a practice. Practices live in the human docs, where the [documentation layout](https://a-novel-kit.github.io/stack/practices/documentation#where-each-document-lives) puts them. A skill keeps only what applies to an agent alone, such as when to load another skill or how to hand a step back to you, plus links to the page and section that cover each task. So a change to a practice edits its page first, then the links in the skill that points to it.
 
 Git records those links as symlinks, so a Windows checkout needs symlink support: enable Developer Mode, or install Git with its "Enable symbolic links" option. Without it, each link arrives as a plain file holding its target, and those agents find no skills. Staging such a file turns the link into a regular file for everyone. `pnpm lint:symlinks` checks the mode of every link and fails on it.
 
@@ -106,7 +108,7 @@ $XDG_RUNTIME_DIR/a-novel.sock      the daemon's socket (fallbacks: see Key invar
 
 ### The compose contract
 
-In container mode the daemon runs a target through the compose file its service ships at `builds/podman-compose.yaml`, and discovery reads the service's targets, infra and volumes from the same file. That file follows a contract every service repository upholds, which the [`discovery` package](cli/internal/daemon/discovery/doc.go) documents.
+In container mode the daemon runs a target through the compose file its service ships at `builds/podman-compose.yaml`, and discovery reads the service's targets, infra and volumes from the same file. That file follows a contract every service repository upholds: [Compose](https://a-novel-kit.github.io/stack/practices/compose#the-development-compose-contract) states it, and the [`discovery` package](cli/internal/daemon/discovery/doc.go) enforces it.
 
 ## Adding a command
 
@@ -118,7 +120,7 @@ A new command is a Cobra subcommand under `cli/internal/cli/`, built by a `new<N
 | `run`  | daemon-backed verbs                          |
 | root   | standalone verbs, such as `test` and `build` |
 
-Lint, format and generate stay `pnpm` scripts, not CLI verbs.
+Lint, format and generate stay `pnpm` scripts, not CLI verbs. Prefer a command to a developer-facing script: a script that grows flags, banners or progress output belongs here, as [Bash](https://a-novel-kit.github.io/stack/practices/bash#prefer-the-cli) explains.
 
 ## Building and testing
 

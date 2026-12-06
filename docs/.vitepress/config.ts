@@ -3,7 +3,7 @@ import { tabsMarkdownPlugin } from "vitepress-plugin-tabs";
 
 export default defineConfig({
   title: "A-Novel developer guide",
-  description: "Set up a machine for A-Novel development and run the a-novel CLI.",
+  description: "Set up a machine for A-Novel development, then learn how the code is built and how the team works.",
   // Served as the a-novel-kit/stack project site on GitHub Pages.
   base: "/stack/",
   cleanUrls: true,
@@ -20,6 +20,9 @@ export default defineConfig({
       { text: "Dependencies", link: "/dependencies/", activeMatch: "^/dependencies/" },
       { text: "a-novel CLI", link: "/cli/", activeMatch: "^/cli/$" },
       { text: "Working with AI", link: "/ai/", activeMatch: "^/ai/" },
+      { text: "Architecture", link: "/architecture/", activeMatch: "^/architecture/" },
+      { text: "How we work", link: "/process/", activeMatch: "^/process/" },
+      { text: "Practices", link: "/practices/", activeMatch: "^/practices/" },
       { text: "Runbooks", link: "/cli/ui", activeMatch: "^/cli/.+" },
       { text: "Sysadmins", link: "/sysadmins/", activeMatch: "^/sysadmins/" },
     ],
@@ -46,6 +49,93 @@ export default defineConfig({
         items: [
           { text: "Set up an agent", link: "/ai/setup" },
           { text: "Work with an agent", link: "/ai/" },
+          { text: "Credit AI co-authors", link: "/ai/attribution" },
+        ],
+      },
+      {
+        text: "Architecture",
+        items: [
+          { text: "Repositories", link: "/architecture/" },
+          { text: "Services", link: "/architecture/services" },
+          { text: "Platforms", link: "/architecture/platforms" },
+          { text: "Client and server", link: "/architecture/client-server-boundary" },
+        ],
+      },
+      {
+        text: "How we work",
+        items: [
+          { text: "From idea to release", link: "/process/" },
+          { text: "The board", link: "/process/board" },
+          { text: "Design a change", link: "/process/design" },
+          { text: "Git", link: "/process/git" },
+          { text: "Pull requests", link: "/process/pull-requests" },
+          { text: "Reviews", link: "/process/reviews" },
+          { text: "CI checks", link: "/process/ci" },
+          { text: "Dependency updates", link: "/process/dependency-updates" },
+          { text: "Versions", link: "/process/versions" },
+          { text: "Releases", link: "/process/releases" },
+          { text: "Roles and access", link: "/process/roles" },
+        ],
+      },
+      {
+        text: "Practices",
+        items: [
+          { text: "Overview", link: "/practices/" },
+          { text: "Simplicity", link: "/practices/simplicity" },
+          { text: "Choosing dependencies", link: "/practices/choosing-dependencies" },
+          {
+            text: "Go",
+            collapsed: true,
+            items: [
+              { text: "Go", link: "/practices/go" },
+              { text: "Services", link: "/practices/go-services" },
+              { text: "Telemetry", link: "/practices/go-telemetry" },
+              { text: "Request limits", link: "/practices/request-limits" },
+              { text: "Tests", link: "/practices/go-testing" },
+              { text: "Libraries", link: "/practices/go-libraries" },
+            ],
+          },
+          {
+            text: "Data and contracts",
+            collapsed: true,
+            items: [
+              { text: "SQL", link: "/practices/sql" },
+              { text: "Migrations", link: "/practices/migrations" },
+              { text: "API contracts", link: "/practices/api-contracts" },
+              { text: "REST APIs", link: "/practices/rest-api" },
+              { text: "Protobuf", link: "/practices/proto" },
+              { text: "JavaScript clients", link: "/practices/js-client" },
+            ],
+          },
+          {
+            text: "Frontend",
+            collapsed: true,
+            items: [
+              { text: "Browser code", link: "/practices/frontend" },
+              { text: "Svelte", link: "/practices/svelte" },
+              { text: "Tests", link: "/practices/frontend-tests" },
+            ],
+          },
+          {
+            text: "Build and tooling",
+            collapsed: true,
+            items: [
+              { text: "Containers", link: "/practices/containers" },
+              { text: "Compose files", link: "/practices/compose" },
+              { text: "Bash", link: "/practices/bash" },
+              { text: "Workflows", link: "/practices/workflows" },
+              { text: "Package scripts", link: "/practices/package-scripts" },
+            ],
+          },
+          {
+            text: "Writing",
+            collapsed: true,
+            items: [
+              { text: "Prose", link: "/practices/writing" },
+              { text: "Documentation", link: "/practices/documentation" },
+              { text: "Code comments", link: "/practices/code-comments" },
+            ],
+          },
         ],
       },
       {
@@ -70,6 +160,10 @@ export default defineConfig({
           { text: "Configure repositories", link: "/sysadmins/repositories" },
           { text: "Create a repository", link: "/sysadmins/create-repository" },
           { text: "Promote a branch", link: "/sysadmins/promote-branch" },
+          { text: "Halt or roll back an Epic", link: "/sysadmins/epics" },
+          { text: "Visual test references", link: "/sysadmins/visual-tests" },
+          { text: "Audit-log alerts", link: "/sysadmins/audit-alerts" },
+          { text: "Fluxer bots", link: "/sysadmins/fluxer-bots" },
           { text: "Add a member", link: "/sysadmins/add-member" },
           { text: "Promote a member", link: "/sysadmins/promote-member" },
           { text: "Offboard a member", link: "/sysadmins/offboard-member" },

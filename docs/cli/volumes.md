@@ -26,4 +26,4 @@ To restore an older backup, pass `--from` with the timestamp from its file name.
 a-novel run volume clear "$SERVICE"
 ```
 
-Clearing backs up first, so `volume restore` undoes it. The next start recreates the database.
+Clearing backs up first, so `volume restore` undoes it. The next start recreates the database. `--no-backup` skips the backup, and nothing can undo the clear then.
