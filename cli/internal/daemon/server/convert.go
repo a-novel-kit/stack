@@ -147,7 +147,7 @@ func volumeToProto(v volumes.Volume) *anovelv1.Volume {
 // stateEventToProto renders a phase event as the WatchResponse Watch streams.
 func stateEventToProto(ev runner.PhaseEvent) *anovelv1.WatchResponse {
 	return &anovelv1.WatchResponse{
-		Ts:          timestamppb.New(ev.Ts),
+		Ts:          timestamppb.New(ev.TS),
 		TargetId:    ev.TargetID,
 		Service:     ev.Service,
 		Stack:       ev.Stack,

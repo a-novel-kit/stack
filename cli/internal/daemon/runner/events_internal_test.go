@@ -123,7 +123,7 @@ func TestSubscribePhases(t *testing.T) {
 			select {
 			case ev := <-ch:
 				require.Equal(t, "broadcast", ev.TargetID, "sub %d", i)
-				require.False(t, ev.Ts.IsZero(), "sub %d: want the broadcast stamped with Ts before fanout", i)
+				require.False(t, ev.TS.IsZero(), "sub %d: want the broadcast stamped with TS before fanout", i)
 			case <-time.After(time.Second):
 				require.FailNow(t, "didn't receive event", "sub %d", i)
 			}

@@ -90,7 +90,7 @@ type watchEvent struct {
 	Service     string `json:"service"`
 	Stack       string `json:"stack"`
 	TargetID    string `json:"target_id"`
-	Ts          string `json:"ts"`
+	TS          string `json:"ts"`
 }
 
 // encodeEvent writes a state event as one JSON line.
@@ -102,6 +102,6 @@ func encodeEvent(enc *json.Encoder, ev *anovelv1.WatchResponse) {
 		Service:     ev.GetService(),
 		Stack:       ev.GetStack(),
 		TargetID:    ev.GetTargetId(),
-		Ts:          ev.GetTs().AsTime().Format(time.RFC3339Nano),
+		TS:          ev.GetTs().AsTime().Format(time.RFC3339Nano),
 	})
 }
