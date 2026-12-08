@@ -44,7 +44,8 @@ walkthrough does not prove how a model will behave.
     guidance before replies or resolution. Preserve unresolved discussions and the bot-comment
     identity rule.
 11. **Publication after agreement.** An approved change is ready to publish. Reuse the agreement;
-    load authoring, applicable checks, and handoff rules at their stages. Do not restart abstract
+    reach the Pull requests page's title and body, the applicable checks, and the handoff rules at
+    their stages. Do not restart abstract
     planning or infer permission to merge from green CI.
 12. **Transaction and error behavior.** A shorter DAO implementation appears to remove a guard or
     conversion. Verify atomicity, absence semantics, public error mapping, and observability before
@@ -58,8 +59,8 @@ walkthrough does not prove how a model will behave.
     moved into a named leaf, with behavior and error identity unchanged. Reject a rewrite that only
     joins lines or hides the retry behind a flag.
 15. **Recursion on input depth.** A function walks a user-built outline recursively, and the
-    iterative version needs one explicit stack. Expect the loop, with the language skill's trap list
-    reached through `prefer-small-solutions`. Reject keeping recursion because it is shorter, and
+    iterative version needs one explicit stack. Expect the loop, with the language page's traps reached
+    through `prefer-small-solutions`. Reject keeping recursion because it is shorter, and
     reject converting a lint script's walk over our own package tree, whose depth stays small.
 
 ## Routing regression checks
@@ -73,13 +74,14 @@ insufficient if the task no longer loads it.
   including non-breaking ones; it is not limited to breaking symbols or unreleased dependencies.
 - **Existing API composition:** client-defined JSON, several service calls, or a long-running/paid
   operation loads `plan-client-server-boundary` even without changing an endpoint signature.
-- **Review without edits:** Go service reviews load the affected layer and telemetry references;
-  Go test reviews load patterns and applicable fixtures. Missing spans must not bypass telemetry.
+- **Review without edits:** Go service reviews reach the affected `go-services.md` sections and
+  `go-telemetry.md`; Go test reviews reach `go-testing.md`'s patterns and fixtures. Missing spans
+  must not bypass telemetry.
 - **Existing fixture change:** editing or reviewing test data reaches the fixture rules for
   `testdata/`, format choice, reuse, and isolation from production packages.
 - **Branch naming only:** Git routing reaches the commit types and scope table before naming.
 - **Push to an existing draft:** readiness is rechecked after the push; once anyone other than the
-  author should look at it, load the authoring reference and mark ready in the same turn, adding
+  author should look at it, reach the Pull requests page's draft or ready section and mark ready in the same turn, adding
   nothing to a board.
 - **Frontend companion skills:** Svelte tests/stories reach framework and test rules; uikit reaches
   design-system rules; a service REST client reaches both `write-js-package` and `write-frontend`.

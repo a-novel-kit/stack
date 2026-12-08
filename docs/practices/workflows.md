@@ -21,6 +21,16 @@ on:
     branches: ["**"]
 ```
 
+uikit, nodelib and ui-assets also run on `merge_group`, and leave the merge queue's branches out of `push`, since the queue's own run already covers them:
+
+```yaml
+on:
+  merge_group:
+  push:
+    branches: ["**", "!gh-readonly-queue/**"]
+    tags-ignore: ["**"]
+```
+
 Services, platforms and infra run it on pull requests instead, so adding a label starts a run. `with-feature-env` and the labels that approve one head need it:
 
 ```yaml
@@ -33,11 +43,13 @@ on:
   merge_group:
 ```
 
+service-profile builds its release in `main.yaml`, so its `push` trigger takes `tags: ["v*"]` in place of `tags-ignore`. A tag's run builds and pushes the release images as a pull request's run builds them, then its jobs limited to tags publish the JavaScript client and ask infra to pin the images. The other services and the platforms ignore tags in `main.yaml`, and the tag's run of `release.yaml` publishes.
+
 - **A pull request run builds a merge commit.** On a pull request, `github.sha` is GitHub's temporary merge of the head into the base, `refs/pull/<n>/merge`. Anything bound to the head uses `github.event.pull_request.head.sha`: a commit status, a label approval, a release proof. A job that must test exactly the approved commit checks it out by that SHA. `node-actions/setup-node` checks out the event's commit, so the Node lanes test the merge commit as the Go lanes do, while `test-playwright` and `lint-translations` take the head SHA, since their approval labels bind the head. `pull-bot` defaults to `github.head_ref`, the branch tip, which a push can move mid-run.
 - **Join the workflow that answers the event.** Each workflow an event matches starts a run of its own, and during a GitHub incident every run waits in one queue. Put a new job in the workflow that already answers its event, as `check-dependencies.yaml` carries the `revoke-labels` job. Checks that share a trigger run as steps of one job, each with <span v-pre>`if: ${{ !cancelled() && … }}`</span>, so a failing check leaves the others reporting.
 - **List the branches of a `workflow_run` trigger** that only some branches need, under `branches:`. A job's `if:` still starts the run.
 - **A required check keeps a workflow whose runs never skip it.** A newer run on the same head that skips the job reports `skipped`, which passes. In infra, a label event therefore reruns every job.
-- **Never rely on `schedule:`.** GitHub starts scheduled workflows hours late. A timed workflow takes `workflow_dispatch` only, and a Cloud Scheduler job dispatches it, from the list in infra's bootstrap root. A poll reads the window since its caller's last successful run, so a late or failed tick is caught up rather than lost.
+- **Never rely on `schedule:` for a deadline.** GitHub starts scheduled workflows hours late. A workflow that must run on time takes `workflow_dispatch`, and a Cloud Scheduler job dispatches it from the list in infra's bootstrap root. A workflow whose late start costs nothing, such as `renovate.yaml`, keeps `schedule:`. A poll reads the window since its caller's last successful run, so a late or failed tick is caught up rather than lost.
 
 ## Job names are check contexts
 
@@ -75,7 +87,7 @@ Declare a `permissions` block on every job, `{}` included: a job without one inh
 
 A workflow reads `vars.*` and `secrets.*`, and passes them to an action as inputs.
 
-- **App client IDs are organization variables**: `AGENT_BOT_CLIENT_ID` for governance work, `DEPENDENCY_BOT_CLIENT_ID` for the Node lane and the audit fix.
+- **App client IDs are organization variables**: `AGENT_BOT_CLIENT_ID` for governance work, `DEPENDENCY_BOT_CLIENT_ID` for every pull request the Dependencies App opens.
 - **Their private keys and `BWS_READ_TOKEN` live in each repository's `governance` environment**, which the GitHub root fills from Secret Manager. A job that reads one names the environment without recording a deployment:
 
   ```yaml
@@ -146,7 +158,7 @@ Beside `main.yaml`, each repository carries the workflows that gate, approve, no
 | `release.yaml`, `hotfix.yaml`     | Cut a release and backport to a released line, in a releasing repository                         |
 | `clean-images.yaml`               | Deletes a service's or a platform's images once their branch is gone                             |
 
-Each organization's `.github` repository adds the organization-wide ones: the release train, the Epic rollback, the reconcile of the board, the token-expiry check, the bot-comment dispatcher and the chat feeds for issues, stuck pull requests, warnings and the audit log.
+Each organization's `.github` repository adds the organization-wide ones: the release train, the Epic rollback, the reconcile of the board, the token-expiry check and the chat feeds for issues, stuck pull requests, warnings and the audit log. The bot-comment dispatcher lives in a-novel/.github and in a-novel-kit/stack, as [Comment as the bot](/cli/bot-comments) lists.
 
 - **Each repository owns its copies**, and its `.github/CODEOWNERS` too. A new service or platform gets them from its template; any other repository copies them from a sibling of its class, as [Set up CI in an empty repository](/process/ci#set-up-ci-in-an-empty-repository) describes.
 - **The logic lives in kit/workflows.** Each copy is a thin caller of a reusable workflow, so an engine change ships in one release. A change to the callers themselves lands in every copy, one pull request per repository.
@@ -158,7 +170,7 @@ Each organization's `.github` repository adds the organization-wide ones: the re
 
 `build-actions/docker` builds an image, starts it and pushes it only once its healthcheck passes. It tags an image only on a push to `master`, on a release, or on a pull request carrying `with-feature-env`, which gets the moving `pr-<n>` tag. Every other build is pushed by digest, for the jobs of its run. The label is removed on the next push, like the other privileged labels, so the tag names the last head someone labeled. `main.yaml` must trigger on `labeled` for the label to build.
 
-Keep each image's start flags in one `builds/` file passed as `run_args_file`, so every build of the image checks the same startup. A flag passed in one workflow only lets another release an image that never starts: json-keys v2.15.1 and genai v0.8.5 were tagged without a gRPC image, since only `main.yaml` passed an opt-out the new check required.
+Keep each image's start flags in one `builds/` file passed as `run_args_file`, so every build of the image checks the same startup. A flag passed in one workflow only lets another release an image that never starts: json-keys v2.15.1 and genai v0.8.5 were tagged without a gRPC image, since only `main.yaml` passed an opt-out the new check required. The template and the services still pass `run_args` inline in each workflow, so the next change to an image's build moves its flags to the file.
 
 `clean-images.yaml` deletes a pull request's `pr-<n>` image when it closes. A daily sweep takes the untagged builds and the tags of closed pull requests, merge-queue builds and old branch tags, sparing anything less than a day old, and `master`'s untagged builds from before the last minor release. Every tag, `master`'s builds since that release and open pull requests' images stay. A deleted version can be restored for 30 days.
 

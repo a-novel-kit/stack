@@ -1,6 +1,6 @@
 # Halt or roll back an Epic
 
-An Epic lands whole across its repositories, and the board recovers most partial landings on its own, as [The board](/process/board#why-an-epic-lands-whole) describes. These steps are the operator's side: halting the automation, pausing one Epic, finishing a partial landing, rolling an Epic back and releasing it. Each one takes an admin role, and a developer who meets an incident reports it to core instead. Every write step honors the kill switch and the pause label.
+An Epic lands whole across its repositories, and the board recovers most partial landings on its own, as [The board](/process/board#why-an-epic-lands-whole) describes. These steps are the operator's side: halting the automation, pausing one Epic, finishing a partial landing, rolling an Epic back and releasing it. The halt, the rollback and the release take an admin role, and the pause takes triage access. A developer who meets an incident reports it to core instead. Every write step honors the kill switch and the pause label.
 
 ## Terms
 

@@ -6,13 +6,13 @@ Every repository in both organizations carries its own version, and the reposito
 
 A version is a `vX.Y.Z` git tag on a repository's `master`, cut in CI as [Releases](/process/releases) describes. A consumer records the exact version it builds with, so every upgrade is a change someone reviews:
 
-| Consumer                      | Records                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Go code                       | the released tag in `go.mod`, such as `golib v0.68.0`                   |
-| JavaScript code               | the exact version in `package.json`, and the lockfile                   |
-| Workflows                     | the release tag in `uses:`, such as `a-novel-kit/workflows/...@v1.87.2` |
-| Compose files and Dockerfiles | a first-party image's tag and digest, never `latest` or a branch        |
-| Production                    | each service image's `tag@digest`, in a-novel/infra                     |
+| Consumer                      | Records                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| Go code                       | the released tag in `go.mod`, such as `golib v0.68.0`                        |
+| JavaScript code               | a version or a range in `package.json`, resolved exactly in `pnpm-lock.yaml` |
+| Workflows                     | the release tag in `uses:`, such as `a-novel-kit/workflows/...@v1.87.2`      |
+| Compose files and Dockerfiles | a first-party image's tag and digest, never `latest` or a branch             |
+| Production                    | each service image's `tag@digest`, in a-novel/infra                          |
 
 A `go.mod` holds no `replace` directive, so the whole dependency graph rebuilds from `go.mod` alone.
 

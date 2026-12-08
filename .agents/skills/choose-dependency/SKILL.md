@@ -33,6 +33,6 @@ Read the linked sections before acting; this skill holds only the agent-specific
   the developer can verify the call.
 - Keep research proportional: a documented capability already installed needs no survey, while an
   added or replaced dependency always gets the candidate evaluation.
-- Record the recommendation in the existing plan's build-vs-buy section
+- Record the recommendation in the planning issue's **Proposed approach**
   ([plan-feature](../plan-feature/SKILL.md)), never in a second decision document.
 - Never add `allow-dependency-change` yourself: it records the reviewer's acknowledgement.

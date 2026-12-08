@@ -17,7 +17,7 @@ A README holds install, configuration and consumer usage only: usage snippets, "
 
 The organizations' own documents, both taxonomies and the board lifecycle, live in this guide under [Architecture](/architecture/) and [How we work](/process/). Their old files keep a one-line pointer to their new page.
 
-GitHub shows the organization's `SECURITY.md` and `CODE_OF_CONDUCT.md` on every repository that lacks its own, so a repository adds neither. Each organization keeps its own copy in its `.github` repository, so a change to the security contact edits both. The code of conduct is the Contributor Covenant, word for word: a change to it is organization policy, never a repository edit.
+GitHub shows the organization's `SECURITY.md` and `CODE_OF_CONDUCT.md` on every repository that lacks its own, so a repository adds neither. Each organization keeps its own copy in its `.github` repository, so a change to the security contact edits both, along with the enforcement contact in both copies of `CODE_OF_CONDUCT.md`. That line is the Covenant's placeholder, so the rest of the text stays word for word. The code of conduct is the Contributor Covenant, word for word: a change to it is organization policy, never a repository edit.
 
 State each fact once, in its natural home, and link it from anywhere else that needs it. The same explanation in two places is two copies to keep in sync, and a reader meeting it twice wonders what changed between them. A repeat earns its place only when it goes materially deeper: an overview names a mechanism, and the deep section takes it apart.
 
@@ -220,7 +220,7 @@ This guide is the VitePress site in the stack's `docs/`. Its top bar runs in the
 7. **Runbooks**: the everyday work by hand, through the CLI.
 8. **Sysadmins**: the admin setup and duties.
 
-Working with AI comes before the runbooks because the workspace is optimized for agents. Agents stay a tool, not a requirement: never claim most work goes through them, and give each supported agent its own way to open the stack root, taken from that vendor's documentation for each surface it offers. Only the Working with AI pages mention agents; every other page addresses a person working by hand. `docs/.vitepress/config.ts` lists every page in the sidebar, so a new page needs its entry under its group.
+Working with AI comes before the runbooks because the workspace is optimized for agents. Agents stay a tool, not a requirement: never claim most work goes through them, and give each supported agent its own way to open the stack root, taken from that vendor's documentation for each surface it offers. Every page outside Working with AI addresses a person working by hand, and names an agent only to link a Working with AI page, as Git does for AI co-authors. `docs/.vitepress/config.ts` lists every page in the sidebar, so a new page needs its entry under its group.
 
 ### Two access levels
 

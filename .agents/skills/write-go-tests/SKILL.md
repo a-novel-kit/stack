@@ -23,7 +23,7 @@ Load it alongside `write-go` and the repo-kind skill, `write-go-service` or `wri
 | Test a service layer, its wiring or its client            | [Service tests by layer](../../../docs/practices/go-testing.md#service-tests-by-layer)                                                                                                                                       |
 | Test a kit library                                        | [Library tests](../../../docs/practices/go-testing.md#library-tests)                                                                                                                                                         |
 | Test concurrent code, a subprocess, or a map-order result | [Concurrency, subprocess and ordering tests](../../../docs/practices/go-testing.md#deep-dive-concurrency-subprocess-and-ordering-tests)                                                                                      |
-| Make a test parallel, or review a `nolint` directive      | [Parallel test pitfalls](../../../docs/practices/go-testing.md#deep-dive-parallel-test-pitfalls)                                                                                                                             |
+| Make a test parallel, or review a `nolint` directive      | [Table-driven tests](../../../docs/practices/go-testing.md#table-driven-tests), [Parallel test pitfalls](../../../docs/practices/go-testing.md#deep-dive-parallel-test-pitfalls)                                             |
 
 Read the linked sections before acting; this skill holds only the agent-specific process.
 

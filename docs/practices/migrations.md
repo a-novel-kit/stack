@@ -57,7 +57,7 @@ A down guards each drop with `IF EXISTS`, so a partial rollback can run again. A
 
 `--bun:split` cuts a file into parts that run one after the other, each on its own. Split a file only where a statement refuses a transaction, such as a concurrent index build, or needs an earlier statement committed first. Statements without that need stay in one part, so a failure leaves nothing behind.
 
-Comment the why: the SQL already says what it does. Document a column with a `/* */` comment right after it in `CREATE TABLE`:
+Comment the why: the SQL already says what it does. Document a column with a `/* */` comment on the line above it in `CREATE TABLE`:
 
 ```sql
 -- Admission counts one owner's live generations to bound how many run at once. Partial, so the
@@ -119,7 +119,7 @@ A migration runs while the previous release serves and long requests are in flig
 - **Add a constraint `NOT VALID`, then validate it in a later file.** Adding a `CHECK` or a foreign key scans the table under a lock that blocks writes. `VALIDATE CONSTRAINT` scans under one that lets them through.
 - **Add a column without rewriting the table.** A nullable column, or one with a constant default, changes only the catalog. A volatile default or a type change rewrites every row under an exclusive lock.
 - **Backfill in batches, outside the migration.** One `UPDATE` over a table holds every row lock it takes until it commits.
-- **Drop only what nothing reads, in any repository.** The release that stops naming a column or a table deploys everywhere before the release that drops it. The [versions](../process/versions.md) page describes that staged path. Infra reads columns too: each service's database metrics query them in `environments/production/cluster/queries/<service>.yaml`, and `<service>.sql` grants them to the metrics exporter after every migrations run. A grant that names a dropped column fails the deploy, so remove the column from both first.
+- **Drop only what nothing reads, in any repository.** The release that stops naming a column or a table deploys everywhere before the release that drops it. The [versions](../process/versions.md) page describes that staged path. Infra reads columns too: each service's database metrics query them in `environments/production/cluster/queries/<database>.yaml`, and `<database>.sql` grants them to the metrics exporter after every migrations run. `<database>` is the service's name without `service-`, such as `genai`. A grant that names a dropped column fails the deploy, so remove the column from both first.
 
 A table that stays small, such as one purged within hours, can take a plain statement. Judge by the size it reaches in production, not its size today.
 
@@ -127,7 +127,7 @@ A table that stays small, such as one purged within hours, can take a plain stat
 
 A service schedules its database jobs with pg_cron, from one file: `internal/models/migrations/cron/jobs.sql`, embedded as `migrations.Jobs`. The migrations command runs it after the migrations, on every run. A database import keeps the migration history but leaves pg_cron's jobs out, since pg_cron's row-level security hides them from a dump by any role but a superuser. A job only a migration scheduled is gone after an import, so a job's schedule or command changes in the file, never in a new migration. The `cron/` directory keeps the file outside the append-only check.
 
-A job's command calls a function that a migration defines. A release changes what the job does by replacing the function, the roundtrip snapshots record it, and a test calls it.
+A job's command calls a function that a migration defines. A release changes what the job does by replacing the function, the roundtrip snapshots record it, and a test calls it. Only a command that maintains pg_cron's own tables is written in the file itself. pg_cron records every run and deletes none, so a service with jobs also purges its rows of `cron.job_run_details`, scoped by its job-name prefix, as GenAI's `service-genai-purge-cron-runs` does.
 
 The file runs only where pg_cron is installed. The databases `postgrestest.RunDBTest` clones have no `cron` schema, and PL/pgSQL resolves `cron.*` only when the guarded statement runs. Scheduling a name again replaces the role's own job of that name. A job another role owns, such as one a database host hands to the service's role, keeps its owner and takes the definition through `cron.alter_job`. Only a superuser sees that job and may call `alter_job`. PostgreSQL checks that privilege when it plans the statement, even when no row matches, so the call sits behind a check only a superuser passes:
 

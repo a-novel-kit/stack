@@ -14,7 +14,7 @@ Its configuration files stay thin: they import nodelib's factories and add only 
 
 ### When a piece is reusable
 
-A piece another platform could use is released from its kit repository first: uikit for a visual contract, nodelib for a runtime helper or a tool preset. Then dispatch the platform's Renovate, which brings the release to `master`, as [dependency updates](/process/dependency-updates) describes. Rebase the platform's branch on it, and remove the local version.
+A visual pattern belongs in uikit once an application can use it without product knowledge, as [uikit's bar](https://github.com/a-novel-kit/uikit/blob/master/CONTRIBUTING.md#what-belongs-here) sets. A runtime helper or a tool preset stays in its platform until a second project needs it, then moves to nodelib, as [nodelib's bar](https://github.com/a-novel-kit/nodelib/blob/master/CONTRIBUTING.md#the-bar-for-additions) sets. Either piece is released from its kit repository first. Then dispatch the platform's Renovate, which brings the release to `master`, as [dependency updates](/process/dependency-updates) describes. Rebase the platform's branch on it, and remove the local version.
 
 Platform work splits into pull requests by user-visible capability or by application boundary, one each.
 
@@ -24,13 +24,13 @@ The server holds the session cookies, refreshes tokens, checks authorization and
 
 Platforms deploy with `@sveltejs/adapter-node`, and render on the server by default: the shell, the public pages and the forms that must work without JavaScript. A private route family may opt out with `export const ssr = false` when it is a heavy browser application, such as an editor, whose browser-only behavior is deliberate and tested. Server rendering is never disabled globally to hide unsafe module code or a hydration bug.
 
-SvelteKit's CSRF check and `event.url` read the platform's origin, and a sign-in builds its redirect URI from `event.url`. nodelib's `SvelteKitVite` bakes `ORIGIN` into a build for a known address, such as the Playwright server. adapter-node 6 reads no `ORIGIN` at run time, so a deployment derives the origin from each request's `Host`, over https unless `PROTOCOL_HEADER` names a header. Production's load balancer ends TLS, so https holds there.
+SvelteKit's CSRF check and `event.url` read the platform's origin, and a sign-in builds its redirect URI from `event.url`. nodelib's `SvelteKitVite` bakes `ORIGIN` into a build for a known address, such as the Playwright server. adapter-node reads `ORIGIN` at start only when the build set no `paths.origin`. Production sets neither, so a deployment derives the origin from each request's `Host`, over https unless `PROTOCOL_HEADER` names a header. Production's load balancer ends TLS, so https holds there.
 
 Pages render user content as text, and ESLint rejects `{@html}` in every platform, as [Svelte](/practices/svelte) explains.
 
 ### Configuration
 
-`src/env.ts` declares each variable the platform reads. A variable stays server-only unless it is declared public, which ships it in the browser bundle. ESLint rejects `import.meta.env`, because Vite inlines every value read through it into that bundle. Each platform's README lists its variables.
+`src/env.ts` declares each variable the platform reads. A variable stays server-only unless it is declared public, which sends it to the browser. The server reads each value when the app starts. ESLint rejects `import.meta.env`, because Vite inlines every value read through it into the browser bundle. Each platform's README lists its variables.
 
 ## Where code goes
 
@@ -247,7 +247,7 @@ A new platform, or a change to its routes, form actions or the services it calls
 
 ### Browser telemetry
 
-The browser reports to Grafana Faro through the consent-gated `@a-novel-kit/nodelib-browser/telemetry`, and only once the visitor accepts. Each platform's Faro app lives in infra's Grafana root, and the cluster hands its collector URL to the platform as `PUBLIC_FARO_URL`. A build without it reports nothing and asks nothing. The Content Security Policy's `connect-src` names the collector's origin, which a `'self'` default refuses. The consent works this way:
+The browser reports to Grafana Faro through the consent-gated `@a-novel-kit/nodelib-browser/telemetry`, and only once the visitor accepts. Each platform's Faro app lives in infra's Grafana root, and the cluster hands its collector URL to the platform as `PUBLIC_FARO_URL`. A deployment without it reports nothing and asks nothing. The Content Security Policy's `connect-src` names the collector's origin, which a `'self'` default refuses. The consent works this way:
 
 - The root layout renders uikit's `ConsentBanner` first in the reading order, with the platform's wording, and shows it only while the device records no answer.
 - One answer covers every Agora app. The browser keeps it in a cookie on the domain every platform shares, `PUBLIC_PLATFORM_DOMAIN`, where nodelib's `consentDomain` option writes it. The root layout's server load reads the cookie, so the page renders the answer from the start.

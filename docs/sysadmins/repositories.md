@@ -25,7 +25,7 @@ Each repository carries these rulesets, all active:
 | `retired-lines`    | The `v<N>` branches of past majors              | Frozen: only bypass actors create, update or delete one                                          | Admins                                        |
 | `tags`             | Every tag                                       | Only bypass actors create, move or delete a tag                                                  | Admins, the release App                       |
 
-`release-lines` and `tags` exist in a repository that releases. `retired-lines` exists once the default branch's root `package.json` reaches major 1. The merge queue squashes, builds up to five entries at once, merges a group only when all of it is green, and drops an entry whose checks do not report within 15 minutes. The `commit-messages` subject pattern accepts the types `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`, as [Git](/process/git) describes. Commit metadata rules need GitHub Enterprise.
+`release-lines` and `tags` exist in every repository except infra. `retired-lines` exists once the default branch's root `package.json` reaches major 1. The merge queue squashes, builds up to five entries at once, merges a group only when all of it is green, and drops an entry whose checks do not report within 15 minutes. The `commit-messages` subject pattern accepts the types `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` and `test`, as [Git](/process/git) describes. Commit metadata rules need GitHub Enterprise.
 
 Admins are the organization's admins and each repository's Admin role. The bots bypass `master`, `tags` and `release-lines` at any time, and the other rulesets only through a pull request. Two GitHub constraints shape the lists:
 
@@ -58,7 +58,7 @@ The root creates each environment a repository's workflows name:
 | `sourcemaps` | A platform's source-map upload key, set by hand                                         | None                                           |
 | `plan`       | A pull request's jobs that read production                                              | Admins, owners or the class's maintainers      |
 
-Every environment but `plan` opens only on the default branch and, in a repository that releases, on `release/v*`, the next major's `v<N>` branch and `v*` tags: the refs the rulesets limit who creates. A feature branch's job naming one is refused before its first step, so a branch that brings back an old workflow reads no key. `plan` opens on any branch, since its reviewers are its gate. Self-review is allowed, so the person who dispatched a release, or opened the pull request, may approve it, and no bot can.
+Every environment but `plan` opens only on the default branch and, outside infra, on `release/v*`, the next major's `v<N>` branch and `v*` tags: the refs the rulesets limit who creates. A feature branch's job naming one is refused before its first step, so a branch that brings back an old workflow reads no key. `plan` opens on any branch, since its reviewers are its gate. Self-review is allowed, so the person who dispatched a release, or opened the pull request, may approve it, and no bot can.
 
 ## Scoped secret access
 

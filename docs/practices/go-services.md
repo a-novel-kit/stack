@@ -39,32 +39,33 @@ Imports run one way, down the layers:
 
 Files take a fixed prefix per layer, on top of [Go's camelCase file names](./go.md#files):
 
-| Layer or role      | File                                | Example                              |
-| ------------------ | ----------------------------------- | ------------------------------------ |
-| DAO operation      | `pg.<entity><Operation>.go`         | `pg.itemGet.go`                      |
-| DAO query          | `pg.<entity><Operation>.sql`        | `pg.itemGet.sql`                     |
-| DAO entity         | `pg.<entity>.go`                    | `pg.item.go`                         |
-| Core               | `<entity><Operation>.go`            | `itemGet.go`                         |
-| Handler            | `<protocol>.<entity><Operation>.go` | `rest.itemGet.go`, `grpc.itemGet.go` |
-| Config             | `<subject>.config.go`               | `app.config.go`                      |
-| Config defaults    | `<subject>.config.default.go`       | `app.config.default.go`              |
-| Lib                | `<subject>.go`                      | `masterKeyCrypt.go`                  |
-| Shared layer types | `common.go`                         | the sentinels a layer shares         |
-| Test               | `<file>_test.go`                    | `pg.itemGet_test.go`                 |
+| Layer or role      | File                                | Example                                         |
+| ------------------ | ----------------------------------- | ----------------------------------------------- |
+| DAO operation      | `pg.<entity><Operation>.go`         | `pg.itemGet.go`                                 |
+| DAO query          | `pg.<entity><Operation>.sql`        | `pg.itemGet.sql`                                |
+| DAO entity         | `pg.<entity>.go`                    | `pg.item.go`                                    |
+| Core               | `<entity><Operation>.go`            | `itemGet.go`                                    |
+| Handler            | `<protocol>.<entity><Operation>.go` | `rest.itemGet.go`, `grpc.itemGet.go`            |
+| Config             | `<subject>.config.go`               | `app.config.go`                                 |
+| Config defaults    | `<subject>.config.default.go`       | `app.config.default.go`                         |
+| Lib                | `<subject>.go`                      | `masterKeyCrypt.go`                             |
+| Shared layer types | `common.go`                         | the sentinels a layer shares                    |
+| Core validator     | `validate.go`                       | the `validate` instance and `ErrInvalidRequest` |
+| Test               | `<file>_test.go`                    | `pg.itemGet_test.go`                            |
 
 Types follow the same scheme:
 
-| Kind                                     | Type                                   | Example                        |
-| ---------------------------------------- | -------------------------------------- | ------------------------------ |
-| Operation                                | `<Entity><Operation>`                  | `ItemGet`                      |
-| Batch operation, at every layer          | `<Entities><Operation>`, plural        | `ItemsDelete`, `PgItemsDelete` |
-| Request                                  | `<Entity><Operation>Request`           | `ItemGetRequest`               |
-| DAO dependency, declared in core         | `<Entity><Operation>Dao`               | `ItemGetDao`                   |
-| Service dependency, declared in core     | `<Entity><Operation>Service<Role>`     | `JwkSearchServiceExtract`      |
-| Service dependency, declared in handlers | `<Protocol><Entity><Operation>Service` | `RestItemGetService`           |
-| Handler                                  | `<Protocol><Entity><Operation>`        | `RestItemGet`, `GrpcItemGet`   |
-| DAO entity, a bun model                  | the entity, singular                   | `Item`                         |
-| Config struct                            | named after its domain                 | `App`, `Main`                  |
+| Kind                                     | Type                                                                                         | Example                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------- |
+| Operation                                | `<Entity><Operation>`                                                                        | `ItemGet`                       |
+| Batch operation, at every layer          | `<Entities><Operation>`, plural                                                              | `ItemsDelete`, `PgItemsDelete`  |
+| Request                                  | `<Entity><Operation>Request`                                                                 | `ItemGetRequest`                |
+| DAO dependency, declared in core         | `<Entity><Operation>Dao`, or `<Entity><Operation>Dao<Role>` when the operation calls several | `ItemGetDao`, `JwkGenDaoSearch` |
+| Service dependency, declared in core     | `<Entity><Operation>Service<Role>`                                                           | `JwkSearchServiceExtract`       |
+| Service dependency, declared in handlers | `<Protocol><Entity><Operation>Service`                                                       | `RestItemGetService`            |
+| Handler                                  | `<Protocol><Entity><Operation>`                                                              | `RestItemGet`, `GrpcItemGet`    |
+| DAO entity, a bun model                  | the entity, singular                                                                         | `Item`                          |
+| Config struct                            | named after its domain                                                                       | `App`, `Main`                   |
 
 Handlers say `rest`, never `http`, in file and type names.
 
@@ -112,7 +113,7 @@ func (service *ItemGet) Exec(
 - **`Exec` takes `(ctx context.Context, request *<Entity><Operation>Request)` and returns `(Result, error)`.** The request is a pointer to a struct, as `a-novel-exec-takes-request-pointer` checks, and the result a struct pointer, a slice or a named type, so either can gain a field without breaking a caller. A check returns its answer bare, since that answer never grows a field: an existence or ownership DAO returns `bool`.
 - **Handlers keep their protocol's shape.** A gRPC method has its generated signature, and a REST handler implements `ServeHTTP(w, r)`. `rest.health.go` exports no struct: its `NewRestHealth` returns golib's health handler over the service's probes, beside the interface of the client a probe calls.
 - **Types are stateless after construction.** The constructor sets every field and nothing changes one later, so every type is safe for concurrent use without a lock. The semgrep rule `a-novel-no-receiver-mutation` refuses a later assignment.
-- **A layer shares its sentinels and types in one `common.go`**, never copied across files.
+- **A layer shares its sentinels and types in one `common.go`**, never copied across files. Core keeps its validator and `ErrInvalidRequest` apart, in `validate.go`.
 - **Mocks are generated.** mockery builds them from the interfaces into `internal/core/mocks` and `internal/handlers/mocks`. Run `pnpm generate:go` after you add or change an interface, and never write a mock by hand.
 
 ## Configuration
@@ -191,8 +192,10 @@ func main() {
 	lo.Must0(otel.Init(cfg.Otel))
 	defer cfg.Otel.Flush()
 
-	ctx = lo.Must(postgres.NewContext(ctx, cfg.Postgres))
-	defer cfg.Postgres.Close()
+	if !downtime.Started(cfg.App.DowntimeStart, time.Now()) {
+		ctx = lo.Must(postgres.NewContext(ctx, cfg.Postgres))
+		defer cfg.Postgres.Close()
+	}
 
 	router := lo.Must(newRouter(cfg))
 
@@ -205,6 +208,8 @@ The template's [`cmd/rest/main.go`](https://github.com/a-novel/service-template/
 ### Servers
 
 golib builds each server in one line. `httpf.NewMux(cfg.Rest, cfg.RestLogger, cfg.App.DowntimeStart)` returns the router with the standard middleware, and `httpf.ListenAndServe` runs it. `grpcf.NewGRPCServer(ctx, cfg.GrpcLogger, cfg.App.DowntimeStart, nil, serviceToken...)` returns the gRPC server, and `grpcf.ListenAndServe` runs it. A nil base context gives each gRPC call the values of the process context, the database handle included. What differs per service, such as the ping path, is a default on the configuration copy, never an argument.
+
+`cfg.App.DowntimeStart`, read from `DOWNTIME_START`, marks a planned downtime. From then on, both servers refuse every call with `503` or `UNAVAILABLE`, but for the liveness ping and the gRPC health service. A server started during the downtime leaves the database alone: `main` connects only while `downtime.Started` reports false, so the server starts while the database is down.
 
 Both servers take the process context from `signal.NotifyContext`. When it ends, they drain:
 

@@ -70,7 +70,7 @@ When only network cost fails the test, add the narrowest bulk read, projection, 
 
 Stop at the first shape that passes the test:
 
-1. Independent server primitives, composed by the client. A Go service already pairs every create, update, delete and content write with a bounded batch operation, as [Go services](/practices/go-services) describes, so many rows need no new batch.
+1. Independent server primitives, composed by the client. A resource that takes batch writes already pairs each write with a bounded batch operation, as [Go services](/practices/go-services#batches) describes, so many rows need no new batch.
 2. A projection, a bulk read or a bounded batch, for a measured network problem.
 3. One domain transaction or custom method, for an invariant that spans calls.
 4. A durable server job or saga, for work that outlives the client or needs coordinated recovery.

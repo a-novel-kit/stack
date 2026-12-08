@@ -134,14 +134,16 @@ A branch that builds on another open pull request takes that branch as its base.
 gh pr create --base feat/dao/jwk-revoke ...
 ```
 
-When the parent squash-merges, GitHub retargets each dependent pull request to `master` and rebases its commits within seconds, signing them itself. Push nothing then. Compare the new head's tree with the one you reviewed, which prints nothing when the parent merged as reviewed:
+Then link the pull requests into a [GitHub stack](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs), from the website or with the `gh stack` extension. A base branch alone forms no stack.
+
+When a parent in a stack squash-merges, GitHub retargets the next pull request to `master` and rebases its commits within seconds, signing them itself, and CI runs on the new head. Push nothing then. Compare the new head's tree with the one you reviewed, which prints nothing when the parent merged as reviewed:
 
 ```bash
 git fetch origin
 git diff <reviewed-head> <new-head>
 ```
 
-Rebase and push only when GitHub leaves the pull request conflicting.
+Rebase and push only when GitHub leaves the pull request conflicting. A pull request in no stack is only retargeted: rebase it onto `master`, which drops the parent's commit, and push.
 
 A platform's or uikit's screenshot approval waits for that retarget. The `allow-screenshot-change` label counts only on a pull request into `master`, so on a stacked one it does nothing, and `test-browser` and `visual-comparison` stay red. Review the drift and add the label once the pull request targets `master`: its references then hold the parent's changes.
 

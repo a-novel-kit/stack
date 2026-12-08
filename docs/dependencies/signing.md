@@ -93,7 +93,7 @@ git rebase origin/master
 git push --force-with-lease
 ```
 
-A rebase or a cherry-pick signs again every commit it replays. [Git](/process/git) keeps a pull request to one commit, which keeps that cheap.
+A rebase or a cherry-pick signs again every commit it replays. [Git](/process/git) keeps a pull request to one commit per review round, which keeps that cheap.
 
 `commit.gpgsign` reaches every repository on your machine, scratch repositories and test suites that commit included. Those sign with your key too, and fail when it is unavailable. Turn signing off for them:
 

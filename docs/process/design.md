@@ -46,7 +46,7 @@ The issue body holds the agreed design, in the **Proposed approach** of the Task
 - **The approach.** What you build, and how it fares through the five lenses.
 - **The alternatives.** Each option you weighed, prior art included, and why you set it aside. That record is half the value of a design. The debate itself happens in comments, and the body keeps only its outcome.
 - **The vocabulary.** A short glossary of the domain's core terms.
-- **The order.** The repositories touched, their dependency order, and whether the change ships in stages, as [Versions](./versions) describes.
+- **The order.** The repositories touched, their dependency order, and whether the change ships in stages, as [Versions](./versions) describes. It goes in the form's own **Cross-repo & rollout** field.
 
 The vocabulary is a contract. Name each core concept deliberately and early, with terms that do not overlap: one name per thing, and never one word for two things. Once a name is in the issue, use it the same way in code, API, schema, database, documentation and conversation. A reused name is a future bug. When a name proves wrong, rename it everywhere in one deliberate pass, so two names for one thing never coexist.
 

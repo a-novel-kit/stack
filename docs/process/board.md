@@ -299,7 +299,7 @@ gh auth refresh -h github.com -s project
 
 A scope only unlocks what your role allows:
 
-- Setting labels, assignees or a Milestone takes write access on the repository. Without it, GitHub drops them silently.
+- Setting labels, assignees or a Milestone takes triage access or more on the repository. Without it, GitHub drops them silently.
 - Editing the board's fields takes write access on the board, which core grants per board.
 - Deleting an issue takes the admin role on its repository.
 - Adding or changing an issue type takes an organization owner.

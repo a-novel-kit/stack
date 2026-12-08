@@ -71,11 +71,12 @@ Core needs production access too. Give them the ops steps of [Add a member](./ad
 gh auth refresh -h github.com -s admin:org
 for ORG in a-novel a-novel-kit; do
   gh api -X PUT "orgs/$ORG/teams/core/memberships/$LOGIN" --jq .state
+  gh api -X PUT "orgs/$ORG/memberships/$LOGIN" -f role=admin --jq .role
 done
 gh auth refresh -h github.com --remove-scopes admin:org
 ```
 
-Both lines print `active`.
+Each organization prints `active`, then `admin`: core joins the team and becomes an organization owner, which the kill switch, settings, teams and invitations need. Infra grants the team its repository roles, but no organization role.
 
 ### Make them a Fluxer admin
 

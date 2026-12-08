@@ -8,7 +8,7 @@ Each REST route or gRPC method you add or change gets one of these, decided with
 
 | Kind     | For                                                          | Limits                                                                                                                          |
 | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| Standard | Reads and cheap writes                                       | The router's per-visitor rate on REST, the server's call cap on gRPC                                                            |
+| Standard | Reads and cheap writes                                       | The router's per-visitor rate on REST, grpc-go's 4 MiB message size on [gRPC](#grpc)                                            |
 | Strict   | A route that issues tokens, checks a password or sends email | [Strict limits](#strict-limits) on top of the standard rate                                                                     |
 | Costly   | A call to a paid provider, or heavy CPU or memory            | A strict per-caller rate and a [concurrency gate](#costly-routes) on REST, a call cap sized to its peak memory on [gRPC](#grpc) |
 
@@ -85,7 +85,7 @@ Infra's [architecture](https://github.com/a-novel/infra/blob/master/docs/archite
 
 ## gRPC
 
-gRPC servers are internal. Only A-Novel services call them, each proving its identity with a service token, and network policies admit only declared callers. Per-caller rates therefore stay at the edge, on the REST routes that see visitors. A per-user cap on a costly call belongs in core, where the user is known. A gRPC server bounds its calls in flight, per instance, and keeps grpc-go's default 4 MiB message size.
+gRPC servers are internal. Only A-Novel services call them, each proving its identity with a service token, and network policies admit only declared callers. Per-caller rates therefore stay at the edge, on the REST routes that see visitors. A per-user cap on a costly call belongs in core, where the user is known. A server keeps grpc-go's default 4 MiB message size unless its payload ceiling needs more, as GenAI's does. Its client then raises `MaxCallRecvMsgSize` to match, as [the Go client](./go-services.md#the-go-client) describes. A server with a costly method also bounds its calls in flight, per instance:
 
 - **Server cap.** `grpcf.NewCallLimit`, from `GRPC_MAX_CONCURRENT_CALLS`, caps the calls one instance runs at once, health checks aside. Size it so the cap times one call's peak memory fits the container's memory limit. Infra sets it beside `GOMEMLIMIT`. Pass the `CallLimit` to `grpcf.NewGRPCServer` as an extra option.
 - **Refusal.** A full server refuses a call with `UNAVAILABLE` before reading it. In-cluster callers retry `UNAVAILABLE` on the next pod through golib's service config, so a refusal moves the call rather than failing it.

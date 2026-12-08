@@ -48,7 +48,7 @@ Prefer recent, primary information over old blog posts.
 
 A dependency, once chosen, follows the workspace's rules:
 
-- **Exact pins, no `replace`.** Every consumer pins an exact released version, and Renovate bumps it. A dependency on another A-Novel repository follows [Versions](/process/versions).
+- **Locked versions, no `replace`.** Every consumer builds with an exact released version: `go.mod` records it, and `pnpm-lock.yaml` resolves a `package.json` range to it. Renovate bumps both. A dependency on another A-Novel repository follows [Versions](/process/versions).
 - **Tools in their own modules.** A Go generator, linter or test tool lives in its own `<tool>.mod` and `.sum` files, never in the main `go.mod`, and is never installed globally. [Go](/practices/go) describes the layout.
 - **Actions pinned to a commit.** An action from outside `a-novel-kit/workflows` is pinned to its release commit, as [Workflows](/practices/workflows) describes.
 - **A stricter bar in the kit.** A shared library takes on any dependency more reluctantly than a service, since every consumer inherits it. [Go libraries](/practices/go-libraries) covers that bar.
@@ -56,7 +56,7 @@ A dependency, once chosen, follows the workspace's rules:
 
 ## Record the decision
 
-Write a short, justified recommendation into the design section of the planning issue, as [Design a change](/process/design) describes. It names the need, the options weighed (the standard library, an existing package, a named library, our own code), the evidence with its sources, and the call with its reasoning. To build, say why every option to buy fell short. To buy, say why this library and not a narrower one. Recording the sources lets a reviewer check the call.
+Write a short, justified recommendation into the **Proposed approach** of the planning issue, as [Design a change](/process/design#record-the-decision) describes. It names the need, the options weighed (the standard library, an existing package, a named library, our own code), the evidence with its sources, and the call with its reasoning. To build, say why every option to buy fell short. To buy, say why this library and not a narrower one. Recording the sources lets a reviewer check the call.
 
 Two short cases show the shape:
 

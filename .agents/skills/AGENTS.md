@@ -50,9 +50,11 @@ Apply it on every change to a skill or a doc:
 
 ## Route detailed material
 
-Keep mandatory cross-cutting constraints and the loading decision in `SKILL.md`. Move long command
-catalogs, templates, examples, and layer-specific procedures to `references/` when they are needed
-for only a subset of invocations. State exactly when each reference must be read before action.
+Keep mandatory cross-cutting constraints and the loading decision in `SKILL.md`. Material only an
+agent needs, such as a tool procedure or a session contract, moves to `references/` when only a
+subset of invocations needs it. A catalog, a template or a procedure a person also needs goes to a
+human page instead, as rule 2 above says, and the skill links it. State exactly when each reference
+must be read before action.
 Link every reference directly from its owning entry point; avoid chains of routing documents.
 References over 100 lines need a contents list that names their useful sections.
 

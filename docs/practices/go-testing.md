@@ -83,7 +83,7 @@ func TestGrpcItemGet(t *testing.T) {
 
 A test with a single case needs no table, as the template's `TestAppPresetDefault` shows.
 
-A test that calls `t.Setenv` or swaps process-global state cannot run beside others, so it stays a top-level function of its own. `t.Setenv` panics under a parallel parent, and a swapped global leaks into sibling sub-tests. A test that swaps a global carries the directive with its reason, as in `//nolint:paralleltest // Replaces the process-wide tracer provider.` A test that calls `t.Setenv` needs no directive: `paralleltest` skips it, and `nolintlint` would report the directive as unused. Its doc comment gives the reason instead.
+A test that calls `t.Setenv` or swaps process-global state cannot run beside others, so it stays a top-level function of its own. `t.Setenv` panics under a parallel parent, and a swapped global leaks into sibling sub-tests. A test that swaps a global carries the directive with its reason, as in `//nolint:paralleltest // Replaces the process-wide tracer provider.` A `t.Setenv` test without sub-tests needs no directive: `paralleltest` skips it, and `nolintlint` would report the directive as unused. Its doc comment gives the reason instead. A `t.Setenv` test that runs several sub-tests, or a table of them, carries the directive: `paralleltest` still reports each of those sub-tests that skips `t.Parallel()`.
 
 ## Assertions and context
 
@@ -336,7 +336,7 @@ A service tests its own wiring of golib's service-token gates, never the gates: 
 
 ## Library tests
 
-A kit library tests its public API exhaustively: every exported function, every documented error path, the edge cases and boundaries. Codecov gates its coverage, and a standalone library such as `jwt` keeps it high.
+A kit library tests its public API exhaustively: every exported function, every documented error path, the edge cases and boundaries. A graduated library such as `jwt` gates its coverage with Codecov and keeps it high.
 
 - **Write `Example` functions for the public API**, `Example_xxx` and `ExampleType_method`. pkg.go.dev renders them as documentation, and `go test` runs them, so they cannot rot. A standalone library gives each major entry point one.
 - **A library with a single shared fixture package may name it `testutils`**, as `jwt` does. The layer-named packages above keep several fixture packages apart in a service.

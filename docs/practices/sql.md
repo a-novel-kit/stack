@@ -54,7 +54,7 @@ Prettier lays the query out: each clause on its own line, its body indented two 
 
 - Write keywords in capitals: `SELECT`, `WHERE`, `ORDER BY`, `RETURNING`, `NULL`.
 - End every statement with `;`.
-- Explain with `--` comments. Document a column with a `/* */` comment right after it in `CREATE TABLE`.
+- Explain with `--` comments. Document a column with a `/* */` comment on the line above it in `CREATE TABLE`.
 
 ## Column types
 
@@ -157,10 +157,10 @@ deleted_comment text -- reason; required when deleted_at is set
 
 A view can hold the filter every read applies. JSON Keys reads its keys through `active_keys`, a plain view that leaves out expired and revoked keys on every query, and writes to the `keys` table under it. Its [contributing guide](https://github.com/a-novel/service-json-keys/blob/master/CONTRIBUTING.md) covers that lifecycle.
 
-A materialized view refreshed with `REFRESH MATERIALIZED VIEW CONCURRENTLY` needs a unique index, since PostgreSQL copies no index or constraint from the source table. Create it in the migration that creates the view:
+A materialized view refreshed with `REFRESH MATERIALIZED VIEW CONCURRENTLY` needs a unique index, since PostgreSQL copies no index or constraint from the source table. Create it in the migration that creates the view, as for a `key_counts` view with one row per key usage:
 
 ```sql
-CREATE UNIQUE INDEX active_keys_id_idx ON active_keys (id);
+CREATE UNIQUE INDEX key_counts_usage_idx ON key_counts (usage);
 ```
 
 ## Time
@@ -285,7 +285,7 @@ A move clamps its target to `count(*) - 1`, the last place, and shifts the rows 
 
 ## Batch writes
 
-A batch operation applies its whole list in one statement: one round trip, and all of it or none. Pass each column of the list as `bun.List(values)` inside a typed array, `ARRAY[?1]::uuid[]`. bun expands the values into the array, and the cast types it. `bun.List` fails on a nil slice, and renders an empty one as `NULL`. The statement returns at most one row per item, so the list's cap bounds it and its `RETURNING` takes no `LIMIT`.
+A batch operation applies its whole list in one statement: one round trip, and all of it or none. Pass each column of the list as `bun.List(values)` inside a typed array, `ARRAY[?1]::uuid[]`. bun expands the values into the array, and the cast types it. `bun.List` renders a nil or empty slice as `NULL`, so `ARRAY[?1]::uuid[]` holds one null element. Only an untyped `nil` fails. The statement returns at most one row per item, so the list's cap bounds it and its `RETURNING` takes no `LIMIT`.
 
 An insert or an upsert zips its column arrays with `unnest`, which reads them side by side as rows:
 

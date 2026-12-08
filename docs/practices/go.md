@@ -24,13 +24,13 @@ Every Go repository's `.golangci.yaml` turns on staticcheck's `ST1003`, which ch
 
 ### When lint fails locally and passes in CI
 
-`golangci-lint.mod` pins the version, so your machine and CI run the same linter. A disagreement on the same commit comes from your environment, and a stale analyzer cache is the usual cause. Facts about the standard library go stale across toolchain bumps. Once staticcheck can no longer prove that `(*testing.T).Fatalf` stops the test, every `if x == nil { t.Fatalf(…) }` followed by a use of `x` reads as a nil dereference. CI never sees it, since its runners start cold. Clean the cache and run the linter again:
+`golangci-lint.mod` pins the version. A finding only your machine reports usually comes from a stale analyzer cache. Facts about the standard library go stale across toolchain bumps. Once staticcheck can no longer prove that `(*testing.T).Fatalf` stops the test, every `if x == nil { t.Fatalf(…) }` followed by a use of `x` reads as a nil dereference. Clean the cache and run the linter again:
 
 ```bash
 go tool -modfile=golangci-lint.mod golangci-lint cache clean
 ```
 
-A finding that survives a cold run is real. Leave the code alone for the others.
+A finding that survives a cold run is real. Leave the code alone for the others. The reverse case, a finding only CI reports, is in [Deep dive: lint fails only in CI](../process/ci.md#deep-dive-lint-fails-only-in-ci).
 
 ## Dependencies
 

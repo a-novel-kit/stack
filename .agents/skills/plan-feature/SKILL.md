@@ -29,7 +29,7 @@ require an issue or abstract plan approval before local code exploration.
 | Stage work that cannot ship at once                          | [The board › Ordering across repositories](../../../docs/process/board.md#ordering-across-repositories)                                                                                           |
 | Run `gh` for issues, sub-issues, Milestones and board fields | [The board › Deep dive: the board from the command line](../../../docs/process/board.md#deep-dive-the-board-from-the-command-line)                                                                |
 | Know which statuses are yours and how parents close          | [The board › How the board keeps itself in step](../../../docs/process/board.md#how-the-board-keeps-itself-in-step)                                                                               |
-| Check the access a board or issue operation needs            | [Roles and access](../../../docs/process/roles.md)                                                                                                                                                |
+| Check the access a board or issue operation needs            | [The board › Access you need](../../../docs/process/board.md#access-you-need), [Roles and access](../../../docs/process/roles.md)                                                                 |
 | Name how production proves a new service works               | `app/infra/docs/grafana.md`                                                                                                                                                                       |
 
 Read the linked sections before acting; this skill holds only the agent-specific process.

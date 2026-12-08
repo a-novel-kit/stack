@@ -157,7 +157,7 @@ A comment change regenerates too. protoc-gen-go copies the comments into the gen
 
 ## The toolchain
 
-buf v2 builds the protos. It is pinned in its own `buf.mod`, like every Go tool (see [Go](./go.md)), and runs as `go tool -modfile=buf.mod buf`. The generated code links `google.golang.org/protobuf`, which stays a direct requirement of the service, while buf's own dependency graph stays out of the module the service ships.
+buf builds the protos from its `version: v2` configuration. It is pinned in its own `buf.mod`, like every Go tool (see [Go](./go.md)), and runs as `go tool -modfile=buf.mod buf`. The generated code links `google.golang.org/protobuf`, which stays a direct requirement of the service, while buf's own dependency graph stays out of the module the service ships.
 
 `buf.yaml` sets the module, the `STANDARD` lint rules and the `FILE` breaking rules:
 

@@ -35,7 +35,8 @@ Read the linked sections before acting; this skill holds only the agent-specific
 - **Atomic landing is the north star.** Every mechanism enforces "an Epic's pull requests land
   together or not at all" (INV-1), or compensates for a violation. When a saga decision is unclear,
   ask which side of that rule it serves.
-- **Check access before any operator step.** Every runbook entry is admin-gated. Run
+- **Check access before any operator step.** Every runbook entry but the pause is admin-gated, and
+  the pause takes triage access. Run
   [check-access](../check-access/SKILL.md) first; a developer reports the incident to core instead
   of acting, and the agent hands the step over as a request to its holder.
 - **Leave `epic:<N>` off the PRs you open**, as `open-pull-request` describes, and ask for it. The

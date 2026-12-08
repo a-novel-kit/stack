@@ -13,15 +13,15 @@ at creation; this pass keeps them true over time.
 
 ## Read first
 
-| When you                                                        | Read                                                                                                                                                   |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Run a pass: what a groomed board holds, and the steps           | [The board › Grooming the board](../../../docs/process/board.md#grooming-the-board)                                                                    |
-| Know the types, fields and their values                         | [The board › Shaping the work](../../../docs/process/board.md#shaping-the-work), [Planning an issue](../../../docs/process/board.md#planning-an-issue) |
-| Check Stage numbers                                             | [The board › Ordering across repositories](../../../docs/process/board.md#ordering-across-repositories)                                                |
-| Handle an `escalation` ticket or a parent closed with its child | [The board › When the board needs you](../../../docs/process/board.md#when-the-board-needs-you)                                                        |
-| Know which statuses are yours to set                            | [The board › How the board keeps itself in step](../../../docs/process/board.md#how-the-board-keeps-itself-in-step)                                    |
-| Survey the boards, set fields and dates, verify an item         | [The board › Deep dive: the board from the command line](../../../docs/process/board.md#deep-dive-the-board-from-the-command-line)                     |
-| Check board write access and scopes                             | [Roles and access](../../../docs/process/roles.md), then [check-access](../check-access/SKILL.md)                                                      |
+| When you                                                        | Read                                                                                                                                                                             |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Run a pass: what a groomed board holds, and the steps           | [The board › Grooming the board](../../../docs/process/board.md#grooming-the-board)                                                                                              |
+| Know the types, fields and their values                         | [The board › Shaping the work](../../../docs/process/board.md#shaping-the-work), [Planning an issue](../../../docs/process/board.md#planning-an-issue)                           |
+| Check Stage numbers                                             | [The board › Ordering across repositories](../../../docs/process/board.md#ordering-across-repositories)                                                                          |
+| Handle an `escalation` ticket or a parent closed with its child | [The board › When the board needs you](../../../docs/process/board.md#when-the-board-needs-you)                                                                                  |
+| Know which statuses are yours to set                            | [The board › How the board keeps itself in step](../../../docs/process/board.md#how-the-board-keeps-itself-in-step)                                                              |
+| Survey the boards, set fields and dates, verify an item         | [The board › Deep dive: the board from the command line](../../../docs/process/board.md#deep-dive-the-board-from-the-command-line)                                               |
+| Check board write access and scopes                             | [The board › Access you need](../../../docs/process/board.md#access-you-need), [Roles and access](../../../docs/process/roles.md), then [check-access](../check-access/SKILL.md) |
 
 Read the linked sections before acting; this skill holds only the agent-specific process.
 

@@ -86,7 +86,7 @@ The builder keeps this order, so a change to the source leaves the module downlo
 
 - **Every `RUN` mounts the module cache**, and the steps that compile also mount the build cache.
 - **Every `go build` is static, stripped and path-free:** `CGO_ENABLED=0`, set once as `ENV`, then `-ldflags="-s -w"` and `-trimpath`. A binary linked against glibc fails with "not found" on Alpine's musl. Build a package path, `./cmd/grpc/`, never a file.
-- **Copy whole source directories.** `.dockerignore` drops the tests and fixtures, and the build cache recompiles only what changed, so a new internal package or embedded file needs no Dockerfile change. Add `COPY ./pkg/go ./pkg/go` only for a binary that imports it.
+- **Copy whole source directories.** `.dockerignore` drops the tests and fixtures, and the build cache recompiles only what changed, so a new internal package or embedded file needs no Dockerfile change. Add `COPY ./pkg/go ./pkg/go` only for a binary that imports it, and remove `pkg/` from [`.dockerignore`](#dockerignore), as Authentication does.
 - **A standalone image chains its builds** in one `RUN`, each `go build` joined with `&&`, and starts with `CMD ["sh", "-c", "/migrations && /rest"]`.
 
 The runtime stage holds the binaries and what they need at run time: no package manager and no build output. Alpine gives the standalone images the shell they start with, and every image BusyBox's tools, at a small size.
@@ -160,13 +160,13 @@ A new PostgreSQL major renames the packages, such as `postgresql-18*` and `pg_cr
 
 A `.dockerignore` at the repository root keeps the build context small: everything in it is sent to the builder on every build. The template's excludes:
 
-| Path                                      | Why                                          |
-| ----------------------------------------- | -------------------------------------------- |
-| `.git`, `.github`, `.claude`              | Never needed in a build, and large           |
-| `node_modules`                            | Large, and no Go build reads it              |
-| `**/*_test.go`, `**/testdata`, `**/mocks` | Tests, fixtures and mocks stay out of images |
-| `pkg/`                                    | The client packages, which no server builds  |
-| `*.md`, `**/*.ts`, `**/*.js`, `coverage/` | Docs and frontend files                      |
+| Path                                      | Why                                                   |
+| ----------------------------------------- | ----------------------------------------------------- |
+| `.git`, `.github`, `.claude`              | Never needed in a build, and large                    |
+| `node_modules`                            | Large, and no Go build reads it                       |
+| `**/*_test.go`, `**/testdata`, `**/mocks` | Tests, fixtures and mocks stay out of images          |
+| `pkg/`                                    | The client packages, unless a binary imports `pkg/go` |
+| `*.md`, `**/*.ts`, `**/*.js`, `coverage/` | Docs and frontend files                               |
 
 Add a new large top-level directory, such as downloaded tools or generated output, when you create it.
 

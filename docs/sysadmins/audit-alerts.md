@@ -1,6 +1,6 @@
 # Audit-log alerts
 
-An audit-log entry that can hand someone access, weaken a protection or push past a rule reaches the private `security-audit` Fluxer channel within half an hour. Admins answer each alert: an expected one gets an ignore rule if it recurs, and an unexpected one starts the compromise runbook. This page covers what alerts, how to read an alert and how to keep the feed quiet and alive.
+An audit-log entry that can hand someone access, weaken a protection or push past a rule reaches its organization's private `<org>-security-audit` Fluxer channel within half an hour. Admins answer each alert: an expected one gets an ignore rule if it recurs, and an unexpected one starts the compromise runbook. This page covers what alerts, how to read an alert and how to keep the feed quiet and alive.
 
 ## What alerts
 
@@ -16,13 +16,13 @@ Git events, workflow runs and package versions stay out: they carry no ref or ac
 
 A run with alerts posts once, in red, titled `<N> audit-log alerts in <org>` and linking the organization's audit log. Alerts that share an action, an actor and a target, such as one change in nine repositories, read as one line. A public repository's run summary is public, so it holds counts only: entries read, alerting and fresh, and what each ignore rule hid. The alerts themselves reach only Fluxer, since an entry such as `hook.create` holds a webhook URL in clear.
 
-| Piece                                        | Where                                                                                   |
-| -------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Engine: `notify-audit-run.yaml`              | kit/workflows, reading through `generic-actions/collect-audit-alerts`                   |
-| Caller and ignore rules: `notify-audit.yaml` | Each organization's `.github` repository, dispatched only                               |
-| Clock: every 30 minutes, at :11 and :41      | `github_dispatch_schedules` in infra's `bootstrap/github-dispatch.tf`                   |
-| Channel: the `SECURITY_WEBHOOK` secret       | A repository secret of each `.github` repository; one webhook serves both organizations |
-| Ping: the `TOKEN_EXPIRY_ADMIN` secret        | The admin who triages token expiry                                                      |
+| Piece                                        | Where                                                                                        |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Engine: `notify-audit-run.yaml`              | kit/workflows, reading through `generic-actions/collect-audit-alerts`                        |
+| Caller and ignore rules: `notify-audit.yaml` | Each organization's `.github` repository, dispatched only                                    |
+| Clock: every 30 minutes, at :11 and :41      | `github_dispatch_schedules` in infra's `bootstrap/github-dispatch.tf`                        |
+| Channel: the `SECURITY_WEBHOOK` secret       | A repository secret of each `.github` repository, the webhook of that organization's channel |
+| Ping: the `TOKEN_EXPIRY_ADMIN` secret        | The admin who triages token expiry                                                           |
 
 The Agent App reads the log with an installation token holding organization **Administration: read** and nothing else. The default token reads the runs.
 

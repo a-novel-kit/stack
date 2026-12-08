@@ -4,15 +4,15 @@ Access follows the work. Each member holds a role per kind of repository, throug
 
 ## Roles
 
-Every repository has a **class**: `service`, `platform`, `infra`, `library`, `workflows` or `meta`. The stack repository is library class, and the `.github` repositories are meta. Each role is a GitHub team per class, and a member joins the teams of the classes they work in. A role covers its class's repositories only: elsewhere, the member reads.
+Every repository has a **class**: `service`, `platform`, `infra`, `library`, `workflows` or `meta`. The stack repository is library class, and the `.github` repositories are meta. Each role is a GitHub team per class, and a member joins the teams of the classes they work in. A role covers its class's repositories only: elsewhere, the member reads. The exception is each organization's bot-comment dispatcher, a-novel/.github and a-novel-kit/stack, where every tier team holds Write so that every member can post bot comments.
 
-| Role       | Team                  | Repository role | What it adds                                                                                     |
-| ---------- | --------------------- | --------------- | ------------------------------------------------------------------------------------------------ |
-| Developer  | `developers-<class>`  | Write           | Push branches, open pull requests, label, dispatch workflows, re-run jobs                        |
-| Ops        | `developers-infra`    | Write           | With a Google account: production access, granted in a-novel/infra                               |
-| Maintainer | `maintainers-<class>` | Maintain        | The approvals and privileged labels that count, approval of jobs that read production            |
-| Owner      | `owners-<class>`      | Admin           | Ruleset bypass, release approval, hotfixes, admin-only workflows, `approve-pr` on their own work |
-| Core       | `core`                | Admin on all    | Both organizations' settings and teams, the kill switch, Bitwarden, Fluxer administration        |
+| Role       | Team                  | Repository role | What it adds                                                                                             |
+| ---------- | --------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
+| Developer  | `developers-<class>`  | Write           | Push branches, open pull requests, label, dispatch workflows, re-run jobs                                |
+| Ops        | `developers-infra`    | Write           | With a Google account: production access, granted in a-novel/infra                                       |
+| Maintainer | `maintainers-<class>` | Maintain        | The approvals and privileged labels that count, approval of jobs that read production                    |
+| Owner      | `owners-<class>`      | Admin           | Ruleset bypass, release approval, hotfixes, admin-only workflows, `approve-pr` on their own work         |
+| Core       | `core`                | Admin on all    | Owner of both organizations: their settings and teams, the kill switch, Bitwarden, Fluxer administration |
 
 Ops production access covers the management plane, recovery, the services' namespaces on the cluster and the workload project's logs. [Add a member](/sysadmins/add-member) grants it, and [Promote a member](/sysadmins/promote-member) moves a member up a tier.
 

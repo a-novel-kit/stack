@@ -1,6 +1,6 @@
 # JavaScript clients
 
-This page is about the TypeScript REST client each service publishes from `pkg/js/`. The client is the service's public JavaScript surface: platforms and other services call the REST API through it. It mirrors the OpenAPI spec exactly and changes with the handlers, as [API contracts](./api-contracts.md) requires. Every service inherits the same layout from `service-template`, so a reader who knows one client knows them all. The browser rules that apply to any TypeScript, such as module and typing habits, are in [Frontend](./frontend.md).
+This page is about the TypeScript REST client each service publishes from `pkg/js/`. The client is the service's public JavaScript surface: platforms call the REST API through it. It mirrors the OpenAPI spec exactly and changes with the handlers, as [API contracts](./api-contracts.md) requires. Every service inherits the same layout from `service-template`, so a reader who knows one client knows them all. The browser rules that apply to any TypeScript, such as module and typing habits, are in [Frontend](./frontend.md).
 
 ## Layout and names
 

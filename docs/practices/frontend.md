@@ -14,7 +14,7 @@ Code goes where every consumer can reuse it, and nowhere else:
 | Non-visual runtime helpers, Svelte helpers, shared build, lint, test and i18n settings | [nodelib](https://github.com/a-novel-kit/nodelib/blob/master/CONTRIBUTING.md)     |
 | A product's shell, screens, copy and behavior                                          | its platform, as [the platform architecture](/architecture/platforms) lays it out |
 
-A reusable piece is released from uikit or nodelib first, then consumed through its public exports.
+A piece moves to uikit or nodelib once it meets the bar [the platform architecture](/architecture/platforms#when-a-piece-is-reusable) sets. It is released from there first, then consumed through its public exports.
 
 ## How to decide
 
@@ -58,16 +58,16 @@ Reach first for the web platform, then a workspace package, then a dependency th
 
 ## Naming and files
 
-| Thing                    | Name                                                    | Example                                          |
-| ------------------------ | ------------------------------------------------------- | ------------------------------------------------ |
-| Svelte component         | PascalCase                                              | `Button.svelte`                                  |
-| TypeScript or CSS module | lower camelCase, or one lowercase word                  | `retry.ts`, `tokens.css`                         |
-| Test or story            | the source's name                                       | `Button.svelte.test.ts`, `Button.stories.svelte` |
-| Exported type            | PascalCase                                              | `ConsentController`                              |
-| Function, value, prop    | camelCase                                               | `createConsentController`                        |
-| True constant            | SCREAMING_SNAKE_CASE, where the package already uses it | `LANGUAGE_COOKIE`                                |
-| Boolean                  | a state or capability                                   | `disabled`, `hasError`, `canRetry`               |
-| Event callback           | the behavior it reports                                 | `onSubmit`, `onDismiss`                          |
+| Thing                    | Name                                                          | Example                                          |
+| ------------------------ | ------------------------------------------------------------- | ------------------------------------------------ |
+| Svelte component         | PascalCase, or kebab-case under a platform's `src/routes`     | `Button.svelte`, `error-screen.svelte`           |
+| TypeScript or CSS module | kebab-case in platforms and nodelib, lower camelCase in uikit | `access-token.ts`, `authorizationContext.ts`     |
+| Test or story            | the source's name                                             | `Button.svelte.test.ts`, `Button.stories.svelte` |
+| Exported type            | PascalCase                                                    | `ConsentController`                              |
+| Function, value, prop    | camelCase                                                     | `createConsentController`                        |
+| True constant            | SCREAMING_SNAKE_CASE, where the package already uses it       | `LANGUAGE_COOKIE`                                |
+| Boolean                  | a state or capability                                         | `disabled`, `hasError`, `canRetry`               |
+| Event callback           | the behavior it reports                                       | `onSubmit`, `onDismiss`                          |
 
 SvelteKit route files keep the names the router requires. nodelib-config's factories, such as `Eslint` and `SvelteKitVite`, are PascalCase because each names a whole tool's configuration. Prefer a domain name over `data`, `item` or `handler`.
 

@@ -148,7 +148,7 @@ The connection closes after an idle hour, or at once with `ssh -O exit git@githu
 
 `a-novel core sync` rides the same connection. Without this block, the CLI opens one of its own at `~/.ssh/a-novel-%C`, kept ten minutes after its last use. It leaves Git's SSH setup alone when `GIT_SSH_COMMAND` or `core.sshCommand` is set, and each repository then opens its own connection. Pass `GIT_SSH_COMMAND` to a single command rather than export it.
 
-Git LFS opens a connection of its own on every push, which asks a security key for a second touch. The stack and uikit use LFS, as does any checkout where this succeeds:
+Git LFS opens a connection of its own on every push, which asks a security key for a second touch. ui-assets uses LFS, as does any checkout where this succeeds:
 
 ```bash
 grep -q lfs "$(git rev-parse --git-common-dir)/hooks/pre-push"
