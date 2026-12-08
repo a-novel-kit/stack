@@ -8,29 +8,28 @@ description: >
 # Go: Backend Services (clean architecture)
 
 Go in the a-novel backend services, shaped as `cmd/` + `internal/{config,lib,dao,core,handlers,models}`
-
-- optional `pkg/`. Aim for coherent, idiomatic, minimal code that strictly respects the layers.
+plus an optional `pkg/`. Aim for coherent, idiomatic, minimal code that strictly respects the layers.
 
 ## Read first
 
-| When you                                                           | Read                                                                                                                                         |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Place a file, or check an import direction                         | [Layout](../../../docs/practices/go-services.md#layout)                                                                                      |
-| Name a file or a type                                              | [Names](../../../docs/practices/go-services.md#names)                                                                                        |
-| Add an operation, its interfaces or its mocks                      | [One operation per file](../../../docs/practices/go-services.md#one-operation-per-file)                                                      |
-| Add a setting, a preset or embedded static data                    | [Configuration](../../../docs/practices/go-services.md#configuration), [Static data](../../../docs/practices/go-services.md#static-data)     |
-| Wire `cmd/`: servers, gates, ping and health, process secrets      | [Wiring a target](../../../docs/practices/go-services.md#wiring-a-target)                                                                    |
-| Write a DAO, map a constraint, or check ownership                  | [Data access](../../../docs/practices/go-services.md#data-access), [SQL](../../../docs/practices/sql.md)                                     |
-| Open, scope or test a transaction                                  | [Transactions](../../../docs/practices/go-services.md#transactions)                                                                          |
-| Validate, orchestrate or batch in core                             | [Core](../../../docs/practices/go-services.md#core)                                                                                          |
-| Write a REST or gRPC handler                                       | [REST handlers](../../../docs/practices/go-services.md#rest-handlers), [gRPC handlers](../../../docs/practices/go-services.md#grpc-handlers) |
-| Touch input, errors in responses, or a security gate               | [Security](../../../docs/practices/go-services.md#security)                                                                                  |
-| Change `pkg/go`                                                    | [The Go client](../../../docs/practices/go-services.md#the-go-client)                                                                        |
-| Open a span, name it, set attributes or report an error            | [Go telemetry](../../../docs/practices/go-telemetry.md)                                                                                      |
-| Add or change a REST route or gRPC method, a body, a rate or a cap | [Request limits](../../../docs/practices/request-limits.md)                                                                                  |
-| Test a layer                                                       | [Service tests by layer](../../../docs/practices/go-testing.md#service-tests-by-layer)                                                       |
-| Add a service, or change the spans, tables or promises it exposes  | `app/infra/docs/grafana.md`                                                                                                                  |
-| Work in `app/service-narrative-engine`                             | [narrative engine](references/narrative-engine.md), on top of the rows above                                                                 |
+| When you                                                           | Read                                                                                                                                                      |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Place a file, or check an import direction                         | [Layout](../../../docs/practices/go-services.md#layout)                                                                                                   |
+| Name a file or a type                                              | [Names](../../../docs/practices/go-services.md#names)                                                                                                     |
+| Add an operation, its interfaces or its mocks                      | [One operation per file](../../../docs/practices/go-services.md#one-operation-per-file)                                                                   |
+| Add a setting, a preset or embedded static data                    | [Configuration](../../../docs/practices/go-services.md#configuration), [Static data](../../../docs/practices/go-services.md#static-data)                  |
+| Wire `cmd/`: servers, gates, ping and health, process secrets      | [Wiring a target](../../../docs/practices/go-services.md#wiring-a-target), [Faults in Grafana](../../../docs/practices/go-telemetry.md#faults-in-grafana) |
+| Write a DAO, map a constraint, or check ownership                  | [Data access](../../../docs/practices/go-services.md#data-access), [SQL](../../../docs/practices/sql.md)                                                  |
+| Open, scope or test a transaction                                  | [Transactions](../../../docs/practices/go-services.md#transactions)                                                                                       |
+| Validate, orchestrate or batch in core                             | [Core](../../../docs/practices/go-services.md#core)                                                                                                       |
+| Write a REST or gRPC handler                                       | [REST handlers](../../../docs/practices/go-services.md#rest-handlers), [gRPC handlers](../../../docs/practices/go-services.md#grpc-handlers)              |
+| Touch input, errors in responses, or a security gate               | [Security](../../../docs/practices/go-services.md#security)                                                                                               |
+| Change `pkg/go`                                                    | [The Go client](../../../docs/practices/go-services.md#the-go-client)                                                                                     |
+| Open a span, name it, set attributes or report an error            | [Go telemetry](../../../docs/practices/go-telemetry.md)                                                                                                   |
+| Add or change a REST route or gRPC method, a body, a rate or a cap | [Request limits](../../../docs/practices/request-limits.md)                                                                                               |
+| Test a layer                                                       | [Service tests by layer](../../../docs/practices/go-testing.md#service-tests-by-layer)                                                                    |
+| Add a service, or change the spans, tables or promises it exposes  | `app/infra/docs/grafana.md`                                                                                                                               |
+| Work in `app/service-narrative-engine`                             | [narrative engine](references/narrative-engine.md), on top of the rows above                                                                              |
 
 Read the linked sections before acting; this skill holds only the agent-specific process.
 
@@ -48,6 +47,9 @@ each layer touches:
 
 Keep consumer-owned interfaces and the layer boundaries even with one implementation. Simplify
 within them with `prefer-small-solutions`; never flatten the architecture.
+
+`a-novel/service-template` tracks the services' conventions. A change that sets or changes one in a
+service opens the matching `service-template` pull request alongside it.
 
 ## After every edit
 

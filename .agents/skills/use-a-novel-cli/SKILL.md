@@ -64,7 +64,8 @@ Describe CI from the `kit/workflows` actions it calls, never from the local comm
 
 ## When a command fails
 
-- Quote a daemon error to the developer verbatim, after the remedy the runbook gives.
+- Quote a daemon error to the developer verbatim, with the remedy its runbook gives. Never run
+  `a-novel core setup` yourself: it prompts on stdin and edits the shell profile.
 - A run that warns about a missing secret names it: tell the developer which secret and that core
   hands out its value. Never put a stand-in value in its place.
 - A command that needs access the developer lacks, such as a bot comment refused for want of Write

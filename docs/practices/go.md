@@ -20,7 +20,7 @@ Fix a lint finding in a file you touch, even one you did not introduce. Give eve
 
 Each tool is pinned in a modfile of its own beside `go.mod`, such as `golangci-lint.mod`, as [package scripts](./package-scripts.md) describes, and runs through it as `go tool -modfile=golangci-lint.mod golangci-lint`.
 
-The services' `.golangci.yaml` turns on staticcheck's `ST1003`, which checks the casing of common initialisms, and the `modernize` linter, which reports the idioms a newer Go release offers. Turn both on in any Go repository you set up.
+Every Go repository's `.golangci.yaml` turns on staticcheck's `ST1003`, which checks the casing of common initialisms, and the `modernize` linter, which reports the idioms a newer Go release offers.
 
 ### When lint fails locally and passes in CI
 

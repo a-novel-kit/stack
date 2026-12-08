@@ -48,7 +48,7 @@ A trace already links its spans, so each failure is described once, on the span 
 
 - **The first span to report an error describes it.** Each span it then passes through takes the `Error` status alone. The mark survives wrapping, so compare a reported error with `errors.Is`, never `==`.
 - **Success records nothing.** The status stays `Unset`, and the function returns its value directly.
-- **A handled error is not a span error.** An operation that recovers and completes, after a best-effort cleanup failed for example, records nothing: the child span that failed already holds the error.
+- **A handled error is not a span error.** An operation that recovers and completes, after a best-effort cleanup failed for example, records nothing: the child span that failed already holds the error. Log only what needs an operator and no span records.
 - **Write no span events.** OpenTelemetry is deprecating them, and a progress marker or an exception event repeats what the span's status and duration show.
 
 Whether an error is expected is never a property of the error value. A function with a span never returns an error bare, as in `return nil, ErrItemNotFound`. A helper that reports only "unexpected" errors, keyed on a list of known sentinels, hides real failures.

@@ -110,7 +110,8 @@ platform/API cut with `plan-client-server-boundary`, and hand implementation to 
   Priority, Size and Stage in the same breath with `gh project item-edit`, and read each write back.
   After a batch, scan the board for an item with a Stage and no Milestone.
 - **Planned work leaves Triage at once.** The built-in workflow drops every new card in Triage; set
-  the agreed issue to Ready, or Backlog when it waits its turn, right after creating it.
+  the agreed issue to Ready, to Backlog when it waits its turn, or to Tracking for an Initiative,
+  right after creating it.
 - **Side quests.** File a find the moment it is verified, but batch the filing at the end of the
   pass rather than interrupting the analysis. Chat context is lost at the next reset, and a parallel
   session picks a batch up only by its shared Milestone.

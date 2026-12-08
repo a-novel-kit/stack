@@ -100,7 +100,7 @@ Never merge `pnpm-lock.yaml` by hand during a rebase. At each conflicting commit
 
 A breaking change to something other repositories use never lands as one pull request that flips old to new. It ships across releases, so there is always a window where both work. Shared contracts include:
 
-- an exported symbol of a library, such as `golib`, `jwt` or a service's `pkg/go` client;
+- an exported symbol of a library, such as `golib`, `jwt` or a service's `pkg/go` or `pkg/js` client;
 - a proto message or RPC, and a REST endpoint;
 - a database schema another reader relies on;
 - an environment variable or setting a service image reads.

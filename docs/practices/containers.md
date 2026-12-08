@@ -149,7 +149,12 @@ A new PostgreSQL major renames the packages, such as `postgresql-18*` and `pg_cr
 
 - **Name the user by its numeric IDs.** hadolint refuses a `USER` by name (DL3066), since a runtime cannot tell whether a name is root. `USER 1000:1000` is the `node` user of the Node.js images.
 - **Pin every tool you install**, by version and, for a download, by checksum.
-- **Give a setting that holds no secret a name that does not read as one.** BuildKit's `SecretsUsedInArgOrEnv` and hadolint's DL3064 guess a secret from an `ARG` or `ENV` name holding words such as `token`, `secret`, `password` or `key`. Rename the setting rather than silence either check: a silenced check also hides a real secret added later. The standalone images' `SERVICE_ISSUER_OPTIONAL` passes both.
+- **Give a setting that holds no secret a name that does not read as one.** Two linters guess a secret from an `ARG` or `ENV` name, in any case:
+
+  - BuildKit's `SecretsUsedInArgOrEnv` flags a whole `_`-separated segment `apikey`, `auth`, `credential`, `credentials`, `key`, `password`, `pword`, `passwd`, `psw`, `secret` or `token`, unless another segment is `public`, `file` or `version`.
+  - hadolint's DL3064 flags `api_key`, `client_key`, `password`, `private_key`, `privatekey`, `secret`, `token` or `username` anywhere in the name, and listed names such as `AWS_ACCESS_KEY_ID`, unless the name ends in `_FILE`.
+
+  Rename the setting rather than silence either check: a silenced check also hides a real secret added later. `SERVICE_TOKEN_ISSUER_OPTIONAL` failed both and `SERVICE_TOKENS_OPTIONAL` still failed DL3064, so the standalone images set `SERVICE_ISSUER_OPTIONAL`.
 
 ## .dockerignore
 

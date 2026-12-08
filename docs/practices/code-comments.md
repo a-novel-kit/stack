@@ -30,6 +30,8 @@ Every exposed element documents itself: a type, a function, a target, a value, a
 
 **Exported symbols** come first. Write for someone using the API, not maintaining it: what the symbol does and how to use it. Leave out the internals, and never restate the name: `// Foo returns foo.` says nothing. Every exported type gets a type doc, request and option structs included, even when each field has its own comment. The field docs explain the fields; the type doc explains the whole.
 
+A doc comment rarely needs more than two short paragraphs. Move the rest into a list, under a heading, or into a comment beside the code it explains.
+
 An exported symbol documents its contract, the capability it needs, not how one caller supplies it. "A GitHub App with write access to Checks" serves every caller. "The `AGENT_BOT_CLIENT_ID` secret" ties a reusable component to one deployment and misleads the next caller.
 
 **Internal symbols** follow the same rules, for a maintainer who must change them safely, and more briefly.
@@ -102,7 +104,7 @@ Two exceptions name the future or the outside:
 
 - **Doc comments** sit right above the declaration, with the symbol's name near the start: as the plain subject, `// Foo holds…`, or with an article, `// A Foo holds…`. Readers scanning `go doc` orient on it, so `// Holds…` and `// This function…` are wrong.
 - **Package docs** of a library package live in a dedicated `doc.go` at the package root. A command package keeps its doc right before `package main` in `main.go`.
-- **Errors**: document every exported error variable by the condition that returns it, and say whether it is returned or only logged. Go returns errors: never write "throws" or "raises" for a returned error.
+- **Errors**: document every exported error variable by the condition that returns it, and say whether it is returned or only logged. Go returns errors: never write "throws", "raises" or "panics" for a returned error, since a Go panic is a different behavior.
 - **Enums**: the type doc says what the enum represents and how it is used. Each constant documents what its own value means.
 - **Interfaces** document the type and each method. An implementation refers to the interface instead of repeating it.
 - **Links** use godoc syntax: `[Symbol]`, `[Type.Field]`, `[package.Symbol]`. A link to an unexported symbol from another package, or into an `internal` package the current one cannot import, resolves nowhere; describe the relation in prose.

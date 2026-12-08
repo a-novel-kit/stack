@@ -13,17 +13,17 @@ merge, lives in the developer guide.
 
 ## Read first
 
-| When you                                                          | Read                                                                                                                                                        |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Run the pre-push checks                                           | [Pull requests: before you open](../../../docs/process/pull-requests.md#before-you-open), [Test and build](../../../docs/cli/test-build.md#before-you-push) |
-| Choose between draft and ready                                    | [Pull requests: draft or ready](../../../docs/process/pull-requests.md#draft-or-ready)                                                                      |
-| Write the title and body                                          | [Pull requests: title and body](../../../docs/process/pull-requests.md#title-and-body)                                                                      |
-| Set the milestone and the Tracking section                        | [Pull requests: link the planning issues](../../../docs/process/pull-requests.md#link-the-planning-issues)                                                  |
-| Leave assignees, reviewers, labels and projects alone             | [Pull requests: metadata left to automation](../../../docs/process/pull-requests.md#metadata-left-to-automation)                                            |
-| Open a pull request on another branch, or after its parent merged | [Pull requests: stacked pull requests](../../../docs/process/pull-requests.md#stacked-pull-requests)                                                        |
-| Edit an open pull request                                         | [Pull requests: update a pull request](../../../docs/process/pull-requests.md#update-a-pull-request)                                                        |
-| Hand over an admin's own pull request for approval                | [Pull requests: merge](../../../docs/process/pull-requests.md#merge)                                                                                        |
-| Push, rebase or force-push                                        | [Git: keeping a branch current](../../../docs/process/git.md#keeping-a-branch-current)                                                                      |
+| When you                                                          | Read                                                                                                                                                                                                                                 |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Run the pre-push checks                                           | [Pull requests: before you open](../../../docs/process/pull-requests.md#before-you-open), [Test and build](../../../docs/cli/test-build.md#before-you-push), [CI: lint-semgrep](../../../docs/process/ci.md#lint-semgrep) (services) |
+| Choose between draft and ready                                    | [Pull requests: draft or ready](../../../docs/process/pull-requests.md#draft-or-ready)                                                                                                                                               |
+| Write the title and body                                          | [Pull requests: title and body](../../../docs/process/pull-requests.md#title-and-body)                                                                                                                                               |
+| Set the milestone and the Tracking section                        | [Pull requests: link the planning issues](../../../docs/process/pull-requests.md#link-the-planning-issues)                                                                                                                           |
+| Leave assignees, reviewers, labels and projects alone             | [Pull requests: metadata left to automation](../../../docs/process/pull-requests.md#metadata-left-to-automation)                                                                                                                     |
+| Open a pull request on another branch, or after its parent merged | [Pull requests: stacked pull requests](../../../docs/process/pull-requests.md#stacked-pull-requests)                                                                                                                                 |
+| Edit an open pull request                                         | [Pull requests: update a pull request](../../../docs/process/pull-requests.md#update-a-pull-request)                                                                                                                                 |
+| Hand over an admin's own pull request for approval                | [Pull requests: merge](../../../docs/process/pull-requests.md#merge)                                                                                                                                                                 |
+| Push, rebase or force-push                                        | [Git: keeping a branch current](../../../docs/process/git.md#keeping-a-branch-current)                                                                                                                                               |
 
 Read the linked sections before acting; this skill holds only the agent-specific process.
 
@@ -45,6 +45,8 @@ organizations: never open a PR or an issue on another repository
   full relevant suite, including affected Playwright tests and reviewed screenshot comparisons. Never
   disable CI or weaken existing assertions to publish. Fix failures within scope and disclose any
   verification blocker.
+- **Surface uncommitted changes** to the developer instead of pushing around them: a push needs an
+  empty `git status --porcelain`.
 - **Fix a malformed commit before the first push.** Fold it into the one commit the branch carries;
   ask the developer before rewriting any earlier history.
 - **Honor every active layer skill's review-artifact gate** before opening a ready PR. `write-frontend`

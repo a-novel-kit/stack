@@ -10,7 +10,7 @@ Pull requests are for collaborators. Someone outside the organizations opens an 
 
 ## Before you open
 
-1. **Check you are on a feature branch.** `git branch --show-current` prints its name, never `master`.
+1. **Check you are on a feature branch with a clean tree.** `git branch --show-current` prints its name, never `master`, and `git status --porcelain` prints nothing: uncommitted work means the branch is not ready.
 2. **Check every commit subject** against [Conventional Commits](/process/git#commit-messages). The branch holds [one commit](/process/git#one-commit-per-pull-request) before its first push:
 
    ```bash
@@ -18,7 +18,7 @@ Pull requests are for collaborators. Someone outside the organizations opens an 
    git log "$BASE..HEAD" --format=%s
    ```
 
-3. **Run the checks CI runs** on the path you changed, as [Test and build](/cli/test-build) and the repository's `CONTRIBUTING.md` list. Before review, focused checks are enough. The full relevant suite runs once the issue's scope is approved.
+3. **Run the checks CI runs** on the path you changed, as [Test and build](/cli/test-build) and the repository's `CONTRIBUTING.md` list. A service also runs [lint-semgrep](/process/ci#lint-semgrep) locally. Before review, focused checks are enough. The full relevant suite runs once the issue's scope is approved.
 4. **Regenerate** when the branch touches a `.proto` file or a mocked interface, and commit the output with the change. `git status --porcelain` stays empty after this:
 
    ```bash

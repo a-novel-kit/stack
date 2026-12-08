@@ -40,6 +40,8 @@ A change breaks a caller when code written against the old contract fails agains
 | Rename or renumber an enum value | Values already serialized decode wrongly    |
 | Remove a service or an RPC       | Callers get `UNIMPLEMENTED`                 |
 
+A service's client packages break their callers the same way: removing or renaming an exported symbol of `pkg/go`, or an exported TypeScript type or function of `pkg/js`, fails every caller that imports it.
+
 These changes are safe:
 
 | Change                                                                       | Why it is safe                                   |

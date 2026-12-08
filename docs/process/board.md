@@ -73,7 +73,7 @@ Closes a-novel-kit/golib#123
 
 `123` is the number GitHub shows next to the issue's title. When the Pull Request merges, GitHub closes the issue and records that this code delivered it. The board watches that record to move the issue forward. A bare `#123` finds an issue only in the Pull Request's own repository, so a planning issue in `.github` never links and stays still on the board. Write the full address every time. The whole lifecycle turns on this link, and [Pull requests](./pull-requests) covers the rest of the description.
 
-Tasks and Features live in the repositories they touch, next to the code. An Epic or an Initiative that spans repositories lives in the organization's `.github` repository, and one whose work stays in one repository lives there. An Epic in `.github` adopts its Tasks as children across repositories, so a feature that touches five repositories still rolls up to one place. A dependency in the _other_ organization cannot be a child, so the Epic tracks it as a plain link and a blocked-by dependency.
+Tasks and Features live in the repositories they touch, next to the code. An Epic or an Initiative that spans repositories lives in the `.github` repository of the organization that owns the outcome, and one whose work stays in one repository lives there. An Epic in `.github` adopts its Tasks as children across repositories, so a feature that touches five repositories still rolls up to one place. A dependency in the _other_ organization cannot be a child, so the Epic tracks it as a plain link and a blocked-by dependency.
 
 GitHub's **blocked-by** relationship records order between issues: an issue that cannot start before another ships is blocked by it. The board shows the mark on the card.
 
@@ -130,13 +130,13 @@ The Task form in each organization lays the body out: **Affected repositories**,
 
 **Size it and rank it.** Give the issue a Size, for how much work it is, and a Priority, for how soon it matters, when you create it. Size runs from XS to XL. Priority runs from P0, drop everything, to P4, nice to have. The board orders what comes next from both. If the Size outgrows a single branch, the issue is a Feature, an Epic or an Initiative. Split it, and plan each child in turn.
 
-**Then get it accepted.** Every issue joins the board in Triage. A groomed specification waits there until someone accepts it into Ready and opens it for work. That acceptance is the gate. Everything downstream rests on what you settle here, so spend the time now rather than in review. Accepted work that must wait its turn, such as a later stage, goes to Backlog instead and moves to Ready when its turn comes.
+**Then get it accepted.** Add the issue to your organization's board, named Tasks, with `--project Tasks` on `gh issue create` or **Projects** in its sidebar: nothing adds it for you. It joins in Triage. A groomed specification waits there until someone accepts it into Ready and opens it for work. That acceptance is the gate. Everything downstream rests on what you settle here, so spend the time now rather than in review. Accepted work that must wait its turn, such as a later stage, goes to Backlog instead and moves to Ready when its turn comes.
 
 ### Filing a side find
 
 Work often turns up more work than its issue should carry. File each find as an issue of its own: folding it into the current one bloats the scope and delays it.
 
-- File it in the repository it would land in, with its type, no parent and no Milestone. It stays in Triage until the next [grooming pass](#grooming-the-board) assesses it.
+- File it in the repository it would land in, with its type, no parent and no Milestone, and add it to the board. It stays in Triage until the next [grooming pass](#grooming-the-board) assesses it.
 - Check it against the code first. A defect that turns out to be fixed already costs whoever picks it up their whole slot.
 - Write a body that stands alone: what you spotted, the evidence and why it matters.
 - Name it under **Out of scope / future** in the issue that found it.

@@ -32,12 +32,12 @@ Services pin a released version, so every exported identifier, signature, error 
 
 ## Graduate a package
 
-A golib package that grows a broad API of its own graduates to an `a-novel-kit` repository of its own, as `jwt` did. Maintainers decide: open an issue that names the candidate rather than moving it. Once graduated, the package is a public library that strangers build on:
+A golib package that grows a broad, cohesive API with value beyond A-Novel's own needs graduates to an `a-novel-kit` repository of its own. `jwt` did, since no suitable Go JWT library existed. Maintainers decide: open an issue that names the candidate rather than moving it. Once graduated, the package is a public library that strangers build on:
 
 - **Design the API for the domain**, not for A-Novel's needs. `jwt` implements JWA, JWE, JWK, JWS and the claims layer, not only the token flows Authentication uses.
 - **Write a README that is its user guide**, with the Go version, CI and coverage badges and the `go get` line. `docs/migrations/` holds its migration guides.
 - **Gate its coverage** with a `codecov.yml`, keep coverage high, and give each major entry point an `Example`.
-- **Take the organization defaults** from `a-novel-kit/.github`: `LICENSE`, `SECURITY.md`, the Contributor Covenant as `CODE_OF_CONDUCT.md`, verbatim, and a `CONTRIBUTING.md` that links the organization's guide and only adds to it.
+- **Take the organization defaults**: GitHub shows the `SECURITY.md` and code of conduct of `a-novel-kit/.github`, so the repository adds only its `LICENSE` and a `CONTRIBUTING.md` that links the organization's guide and only adds to it.
 
 ## Repository setup
 

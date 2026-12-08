@@ -24,7 +24,7 @@ The server holds the session cookies, refreshes tokens, checks authorization and
 
 Platforms deploy with `@sveltejs/adapter-node`, and render on the server by default: the shell, the public pages and the forms that must work without JavaScript. A private route family may opt out with `export const ssr = false` when it is a heavy browser application, such as an editor, whose browser-only behavior is deliberate and tested. Server rendering is never disabled globally to hide unsafe module code or a hydration bug.
 
-SvelteKit's CSRF check and `event.url` read the platform's origin, and a sign-in builds its redirect URI from `event.url`. nodelib's `SvelteKitVite` bakes `ORIGIN` into a build for a known address, such as the Playwright server. Production sets no `ORIGIN`, so the server derives the origin from each request's `Host`, over https unless `PROTOCOL_HEADER` names a header. Production's load balancer ends TLS, so https holds there.
+SvelteKit's CSRF check and `event.url` read the platform's origin, and a sign-in builds its redirect URI from `event.url`. nodelib's `SvelteKitVite` bakes `ORIGIN` into a build for a known address, such as the Playwright server. adapter-node 6 reads no `ORIGIN` at run time, so a deployment derives the origin from each request's `Host`, over https unless `PROTOCOL_HEADER` names a header. Production's load balancer ends TLS, so https holds there.
 
 Pages render user content as text, and ESLint rejects `{@html}` in every platform, as [Svelte](/practices/svelte) explains.
 
@@ -261,7 +261,7 @@ A tracker, analytics or third-party script needs a consent decision on its plann
 Every visible string, accessible name, validation message, title and piece of metadata lives in the YAML catalogs under `src/lib/i18n/locales`, under the top-level key of the screen or component that shows it. Logs and protocol tokens stay out of them. How copy reads follows [Writing copy](#writing-copy).
 
 - **Text is translated where it renders.** Components read the request- or tree-scoped i18next instance from the shared context, and call `t()` with a literal key: a key computed from a map hides it from extraction. The rest of the code passes stable domain and result codes, which components translate.
-- **Each message lives in its catalog alone.** No `*Copy` interface, copy-builder function, story-only dictionary or table of `(t) => t("key")` selectors mirrors it.
+- **Each message lives in its catalog alone.** No `*Copy` interface, copy-builder function, story-only dictionary or table of `(t) => t("key")` selectors mirrors it. Never replace the catalogs with generated per-message functions, in the Paraglide style, merely for type safety: the generated catalog types already give it.
 - **Plurals and variants use the message format,** never key concatenation or grammar in code.
 - **uikit owns the copy of its access and page states,** in English and French. A platform overrides it in its own `uikit` messages. A page title that needs that copy reads it through uikit's `useMessages()`, bound under a name the extractor ignores, as `const uikitText = useMessages().t`, since nodelib's preset extracts every `t(…)` and `*.t(…)` call into the app's catalog.
 - **The same provider wraps the application, its stories and its component tests.** Decorators and test wrappers may select the locale and catalogs, never redeclare messages.

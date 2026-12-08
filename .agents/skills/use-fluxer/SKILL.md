@@ -16,11 +16,12 @@ webhooks, which no agent uses.
 
 ## Read first
 
-| When you                                        | Read                                                                               |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Answer an alert feed: reactions, replies, links | [Answer an alert](../../../docs/dependencies/fluxer.md#answer-an-alert)            |
-| Tell the developer how to store a bot token     | [Let your agent read Fluxer](../../../docs/ai/setup.md#let-your-agent-read-fluxer) |
-| Explain a bot's missing permission on a channel | [Fluxer bots](../../../docs/sysadmins/fluxer-bots.md)                              |
+| When you                                        | Read                                                                                                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Answer an alert feed: reactions, replies, links | [Answer an alert](../../../docs/dependencies/fluxer.md#answer-an-alert)                                                                                |
+| Answer a `security-audit` alert                 | [Audit-log alerts](../../../docs/sysadmins/audit-alerts.md#read-an-alert), [Respond to a compromise](../../../docs/sysadmins/respond-to-compromise.md) |
+| Tell the developer how to store a bot token     | [Let your agent read Fluxer](../../../docs/ai/setup.md#let-your-agent-read-fluxer)                                                                     |
+| Explain a bot's missing permission on a channel | [Fluxer bots](../../../docs/sysadmins/fluxer-bots.md)                                                                                                  |
 
 Read the linked sections before acting; this skill holds only the agent-specific process.
 

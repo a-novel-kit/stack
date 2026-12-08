@@ -17,7 +17,7 @@ A README holds install, configuration and consumer usage only: usage snippets, "
 
 The organizations' own documents, both taxonomies and the board lifecycle, live in this guide under [Architecture](/architecture/) and [How we work](/process/). Their old files keep a one-line pointer to their new page.
 
-GitHub shows the organization's `SECURITY.md` and `CODE_OF_CONDUCT.md` on every repository that lacks its own, so a repository adds neither. The code of conduct is the Contributor Covenant, word for word: a change to it is organization policy, never a repository edit.
+GitHub shows the organization's `SECURITY.md` and `CODE_OF_CONDUCT.md` on every repository that lacks its own, so a repository adds neither. Each organization keeps its own copy in its `.github` repository, so a change to the security contact edits both. The code of conduct is the Contributor Covenant, word for word: a change to it is organization policy, never a repository edit.
 
 State each fact once, in its natural home, and link it from anywhere else that needs it. The same explanation in two places is two copies to keep in sync, and a reader meeting it twice wonders what changed between them. A repeat earns its place only when it goes materially deeper: an overview names a mechanism, and the deep section takes it apart.
 
@@ -76,6 +76,9 @@ The sections after the header follow the order a reader needs them: the expected
 | Platform         | `## Deploying`, `## Operational endpoints`, `## Running locally`                              |
 | Go or JS library | `## Installation`, then `## Sub-packages` (Go) or `## Packages` (JS)                          |
 | Actions          | `## Using an action`, `## Action catalog`                                                     |
+| CLI              | `## Install`, then its operational sections                                                   |
+
+A repository with a duty no row covers adds a section of its own after its kind's sections, as infra's `## Operating production` and uikit's `## Browser support` do.
 
 `## Contributing` closes every README with two links, the developer guide and the repository's `CONTRIBUTING.md`, and nothing else. A template repository, `service-template` or `platform-template`, opens with `## Using this template`, since its reader forks it.
 
@@ -117,9 +120,15 @@ A guide walks a reader through a subject: a `CONTRIBUTING.md`, a page of this gu
 
 **Name headings after what the reader does.** "When the board needs you" teaches; "The big picture" announces your outline. A heading covers exactly its scope: a rule true at every level of a hierarchy lives under a heading for the whole hierarchy. Peer headings hold the same kind of thing. A section a reader scans earns subheadings; an argument read straight through does not.
 
-**Show the flow.** A worked path teaches better than a list of definitions. When a sequence of states is the point, a small text diagram beats a paragraph and a screenshot: it diffs in review, follows the reader's theme, and keeps private data out of a public repository. A diagram is a claim, so its labels stay true.
+**Show the flow.** A worked path teaches better than a list of definitions. When a sequence of states is the point, a small text diagram beats a paragraph and a screenshot: it diffs in review, follows the reader's theme, and keeps private data out of a public repository. A diagram is a claim, so its labels stay true. Give each idea one diagram, and delete an earlier diagram that a richer one covers.
 
 **Lead with the rationale, then dose the examples.** A page explains what a thing is, why it exists and how to approach it. An example pins down what the prose leaves fuzzy, short and only where needed, and it must instantiate the rule it sits under. Never import an example from the conversation that produced the page: it helped the author, and reads as arbitrary later. Long specifics, such as exact commands and names, go to a table, a code block or the repository's own `CONTRIBUTING.md`.
+
+**Carry one example through a series.** A do and don't series reuses one running example in every row, and each don't gives its reason. Use an analogy only for a genuinely hard concept.
+
+**Anchor at three weights**: a heading, then bold lead-ins, then nothing. Over-anchoring costs the reader more than it gives. The deeper into a document, the more tables, while its opening stays prose.
+
+**Vary sentence length**, and land the key point on a short sentence. A motif may echo a term but never replace it.
 
 **Say plainly what applies to the reader.** Ask for the minimum that works, and put a stricter setup behind a link for the audience that needs it. Name a limit by its consequence: "native Windows gets the tools without the CLI's automated setup, so you run and manage them yourself". Open an option on the reader's condition: "If you would rather keep them apart, you can create dedicated accounts". When you ask for personal data, say what it is for, how it is stored, who reads it, and how to opt out.
 
@@ -215,7 +224,7 @@ Working with AI comes before the runbooks because the workspace is optimized for
 
 ### Two access levels
 
-Everything outside **Sysadmins** is for contributors and theirs to do. The one thing the team grants, enrollment, lives on the [Fluxer page](/dependencies/fluxer) with what it brings. **Sysadmins** holds the admin side: stricter security requirements, extra tools and duties such as enrolling members. Write the contributor path without exceptions. A sysadmin difference gets at most a one-line note linking to the Sysadmins section that holds it, as the security key does.
+Everything outside **Sysadmins** is for contributors and theirs to do. The one thing the team grants, enrollment, lives on the [Fluxer page](/dependencies/fluxer) with what it brings. **Sysadmins** holds the admin side: stricter security requirements, extra tools and duties such as enrolling members. Write the contributor path without exceptions. A sysadmin difference gets at most a one-line note linking to the Sysadmins section that holds it, as the security key does. Maintainers get no section of their own: their access widens the contributor setup without changing it.
 
 ### Tool pages
 
@@ -225,6 +234,7 @@ A tool's page opens with its role in the team's work, never its current feature 
 
 - **State the step**: "Accept the community invite", not "Joining needs the browser or the app: open the invite and accept it".
 - **Never describe the page's own structure**, such as "every page has an Install and a Configure section"; a reader sees it by opening one. A call to action names the reader's goal, "Start your contributor setup", not the route through the site.
+- **Never repeat what the sidebar or another page already shows**, such as a table of pages or of their checks.
 - **Let the code block show what a command does.** The prose adds only what it cannot, such as why or when.
 - **Guide where the reader cannot guess**: where to look, whom to ask, what comes out of it. Name the exact menus and labels where a value hides, in bold and joined with →, as for a Fluxer user ID.
 

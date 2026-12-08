@@ -14,6 +14,7 @@ Search by author, since `app/renovate` finds nothing:
 gh search prs --owner a-novel --state open --author app/anovelbot-dependencies
 gh search prs --owner a-novel-kit --state open \
   --author app/anovelkitbot-dependencies
+gh search prs --owner a-novel-kit --state open --author app/dependabot
 ```
 
 To run Renovate now instead of at the next hour, dispatch it in one repository:

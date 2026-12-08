@@ -151,7 +151,7 @@ generation_id >= (
 An auditable entity is never hard-deleted. Its table carries the soft-delete columns, and the reads skip the deleted rows:
 
 ```sql
-deleted_at timestamp(0) with time zone, -- null = not deleted
+deleted_at timestamp with time zone, -- null = not deleted
 deleted_comment text -- reason; required when deleted_at is set
 ```
 

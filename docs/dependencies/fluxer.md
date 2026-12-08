@@ -21,7 +21,7 @@ The link between your two accounts is private. It is stored encrypted in the tea
 
 ## Answer an alert
 
-CI posts each organization's alerts under **Devs Monitoring**, in three feeds: `<org>-ci`, `<org>-dependencies` and `<org>-security-audit`. A repository's admins answer the alerts of their repositories, with a reaction everyone can read at a glance:
+CI posts each organization's alerts under **Devs Monitoring**, in three feeds: `<org>-ci`, `<org>-dependencies` and `<org>-security-audit`. A repository's maintainers answer the alerts of their repositories, with a reaction everyone can read at a glance:
 
 | Reaction | Meaning                                       |
 | -------- | --------------------------------------------- |
@@ -35,3 +35,4 @@ Reply to the alert with its cause and a link to the pull request that fixed it. 
 - **An external cause** links whatever already tracks it: a status-page incident, an upstream issue or a release to watch. GitHub, npm and Docker report incidents on [githubstatus.com](https://www.githubstatus.com), [status.npmjs.org](https://status.npmjs.org) and [dockerstatus.com](https://www.dockerstatus.com).
 - **A dependency thread** that already shows the bot's **Merged** or **Closed** post needs no reply.
 - **A duplicate alert** of the same run gets the reaction only.
+- **A `security-audit` alert** reads as [Audit-log alerts](/sysadmins/audit-alerts#read-an-alert) explains: an alert nobody expected is a possible compromise.

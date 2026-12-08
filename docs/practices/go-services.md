@@ -276,7 +276,7 @@ func (dao *PgItemGet) Exec(
 ```
 
 - **Every query lives in an embedded `.sql` file**, run through bun's parameterized `NewRaw(query, args...)`. The SQL stays visible and reviewable, and no query is ever built from strings.
-- **The file reads in one order**: the embedded query, the request, the struct, its constructor, then `Exec`. `Exec` opens its span, then repeats one shape: a call, then the block that handles its error, at one indentation level.
+- **The file reads in one order**: the embedded query, its own sentinels, the request, the struct, its constructor, then `Exec`. `Exec` opens its span, then repeats one shape: a call, then the block that handles its error, at one indentation level.
 - **The handle is `db`**, since it is a transaction only when a caller opened one.
 - **An entity has one not-found sentinel.** `ErrItemNotFound` lives in the layer's `common.go`, and every DAO that misses an item joins it. Core re-exports it once, so every handler maps one name.
 - **Join the sentinel in its own block**, right after the query, never inside the `if err != nil` that follows. Then report the error like any other failure, not-found included: a missing row is a real outcome, and whether it is benign is the caller's call.
@@ -369,10 +369,10 @@ func (service *ItemList) Exec(
 
 ### Validation
 
-- **Validate in `Exec`, first.** A package-level `validate` instance of `go-playground/validator` runs before anything derives a value from the request, so later code may assume the tags hold. A failure joins the shared `ErrInvalidRequest` sentinel. Reject blank required strings, zero identifiers, out-of-range values and values outside a known set.
+- **Validate in `Exec`, first.** Where the core layer has a package-level `validate` instance of `go-playground/validator`, it runs before anything derives a value from the request, so later code may assume the tags hold, and a failure joins the shared `ErrInvalidRequest` sentinel. A core without one, such as JSON Keys', writes plain conditional checks with sentinels of its own. Reject blank required strings, zero identifiers, out-of-range values and values outside a known set.
 - **A default fills the request field directly**, with no local copy, and only from the zero value. A list's `Limit` is `validate:"min=0,max=100"`, so a negative limit fails rather than falling back to the default page size.
-- **A cap on a request field is a validator tag**: `validate:"required,max=2097152"` caps a `json.RawMessage` at 2 MiB, and `validate:"max=500"` caps a slice. When no built-in tag expresses the rule, register one on the package's `validate` with `RegisterValidation`: the validator's `non-standard/validators` package holds `NotBlank` for the `notblank` tag, and a function of your own covers the rest. A cap the schema already holds reuses its value.
-- **A cap read from configuration is checked in `Exec`**, right after `validate.Struct`, since a tag holds only a constant. It returns an error that names the field and unwraps to `ErrInvalidRequest`. Rate and concurrency limits stay out of core, as [Request limits](./request-limits.md) describes.
+- **A cap on a request field is a validator tag**: `validate:"required,max=2097152"` caps a `json.RawMessage` at 2 MiB, and `validate:"max=500"` caps a slice. When no built-in tag expresses the rule, register one on the package's `validate` with `RegisterValidation`: the validator's `non-standard/validators` package holds `NotBlank` for the `notblank` tag, and a function of your own covers the rest. A cap the schema already holds reuses its value and needs no setting of its own.
+- **A cap stays a constant unless planning makes it configuration.** Such a cap is checked in `Exec`, right after `validate.Struct`, since a tag holds only a constant. It returns an error that names the field and unwraps to `ErrInvalidRequest`. A check over a whole document, such as how deep it nests, returns the same error. Rate and concurrency limits stay out of core, as [Request limits](./request-limits.md) describes.
 - **A known set is a Go slice behind a custom tag**, never `oneof`, so code and doc comments name the set by one variable. A set a registry already holds validates against the registry.
 
 ```go
@@ -390,11 +390,14 @@ func ValidateLang(fl validator.FieldLevel) bool {
 - **A preflight repeated across operations becomes a helper** in the layer's `common.go`, such as an ownership check. The helper takes its dependency and an options struct, and opens its own span. Its DAO interface is declared once there and exported, and every operation that runs the preflight types its field and constructor parameter with it. An operation declares its own interface for every other DAO.
 - **A rule over a set of values reads one table.** A map from each value to what the rule needs, checked everywhere the rule applies, answers one generic sentinel. A check against one hard-coded value, with a sentinel named after it, turns the next value into a hunt through every file that tested the first. Iterate such a map in sorted order where order shows, since Go randomizes it.
 - **The client owns positions.** A create or a move of an ordered row takes the target position the client sends, never an anchor such as "after this row". The client keeps its order in sync, so core reads no neighbor to place the row. A position past the end appends.
+- **Keep the last required item by count, read under the lock.** A delete that must leave one item of a kind refuses only when it would remove every remaining one. It reads the count under the parent's lock: read before it, two concurrent deletes could each leave one item and together leave none.
 - **Configuration is injected as a concrete struct.** It is static and never needs a mock.
 
 ### Batches
 
-When a resource takes batch writes, its single write goes through the batch operation. A create, an update and a delete each have one core operation and one DAO, both plural, and the single route's handler sends a batch of one. A batch takes at most 100 items, `validate:"required,min=1,max=100,dive"`, and applies all of them or none. A list of IDs adds `unique` before `dive`, and a list of items that carry an ID adds `unique=ID`.
+When a resource takes batch writes, its single write goes through the batch operation. A create, an update, a delete and a content write each have one core operation and one DAO, both plural, and the single route's handler sends a batch of one. Its 422 names each invalid field as its own body does: `title`, not `items[0].title`. A move stays single: the client chooses how much each request carries and balances its own load.
+
+A batch takes at most 100 items, `validate:"required,min=1,max=100,dive"`, and applies all of them or none. A batch under a parent that holds a configured number of rows is bounded by that cap instead, checked as a configured cap is. A list of IDs adds `unique` before `dive`, a list of items that carry an ID adds `unique=ID`, and a list keyed by a pair gets a unique tag of its own, such as `uniquecells`.
 
 A batch delete or update compares how many rows its DAO returned with how many IDs it named, and answers not-found on a miss. The delete counts inside its transaction, so the miss rolls it back. The update writes nothing on a miss and needs no transaction. [Batch writes](./sql.md#batch-writes) give the statements.
 
@@ -552,7 +555,7 @@ Trace the change from the data to the API surface, and decide for each layer whe
 
 `openapi.yaml`, the REST handlers and the JavaScript client are three forms of one contract. A change to one changes all three in the same feature, and a pull request that leaves one behind says why.
 
-Prefer an additive change, such as a new optional field, a new endpoint or a nullable column, to a change of existing behavior. A change that makes existing callers fail without a change on their side is breaking, and ships as [Versions](../process/versions.md) describes.
+Prefer an additive change, such as a new optional field, a new endpoint or a nullable column, to a change of existing behavior. A change that makes existing callers fail without a change on their side is breaking, as [What breaks a caller](./api-contracts.md#what-breaks-a-caller) lists, and ships as [Versions](../process/versions.md) describes.
 
 ### Split the work into layer branches
 
