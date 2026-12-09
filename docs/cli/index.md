@@ -52,6 +52,8 @@ git -C "$STACK_DIR" pull --ff-only
 a-novel install
 ```
 
+`a-novel install` also moves the daemon to the new binary. A plain `go install` leaves the daemon on the old one, and `a-novel core status` keeps showing its old version.
+
 ## Next
 
 Next, [set up an AI agent](/ai/setup), or work by hand with the [runbooks](/cli/ui).

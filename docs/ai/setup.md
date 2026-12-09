@@ -132,3 +132,13 @@ OpenCode is an open-source terminal agent that works with your own model provide
 npm install -g opencode-ai
 opencode ~/git-projects/a-novel
 ```
+
+## Let your agent read Fluxer
+
+Agents read and post on [Fluxer](/dependencies/fluxer) through the community's bots: the Reader reads, and the Writer also posts and reacts. Ask [core](/process/roles) for the token your agent needs, then store it once, typing the value when asked:
+
+```bash
+a-novel secrets set FLUXER_READER_TOKEN
+```
+
+Store a Writer token as `FLUXER_WRITER_TOKEN` instead. Your agent can then read a message link you share. It posts only what you ask, and shows you a message it drafted before sending it.

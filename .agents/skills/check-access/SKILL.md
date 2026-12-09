@@ -15,37 +15,18 @@ operation, check that the developer holds what it needs. When they do not, tell 
 and who holds it, then stop. The gates are deliberate: never retry, borrow another credential, fork,
 switch tools or ask for a broader token scope to get past one.
 
-## Roles
+## Read first
 
-Each role is a GitHub team per repository class: `service`, `platform`, `infra`, `library`,
-`workflows` or `meta`. A member joins the area teams they work in.
+| When you                                                                      | Read                                                                                                                 |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Need the tiers, the classes and what each role adds                           | [Roles and access › Roles](../../../docs/process/roles.md#roles)                                                     |
+| Approve, or rely on an approval or a privileged label                         | [Roles and access › Approvals and privileged labels](../../../docs/process/roles.md#approvals-and-privileged-labels) |
+| Start or approve a release, hotfix, rollback, release train, downtime or halt | [Roles and access › Gated runs](../../../docs/process/roles.md#gated-runs)                                           |
+| Need a secret value, board write or a packages token                          | [Roles and access › Access granted one by one](../../../docs/process/roles.md#access-granted-one-by-one)             |
 
-| Role       | Team                                    | Adds                                                                                      |
-| ---------- | --------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Developer  | `developers-<class>`                    | Write: push branches, open pull requests, label, dispatch workflows, re-run jobs          |
-| Ops        | `developers-infra` and a Google account | Production: `gcloud` reads, OpenTofu state, the services' namespaces, secret versions     |
-| Maintainer | `maintainers-<class>`                   | Maintain: approvals that `review-gate` counts                                             |
-| Owner      | `owners-<class>`                        | Admin: ruleset bypass, `approve-pr` on their own pull requests, the `release` environment |
-| Core       | `core`, owner of both organizations     | Admin everywhere, org settings and teams, Bitwarden, Fluxer community admin               |
+Read the linked sections before acting; this skill holds only the agent-specific process.
 
-A role covers its class's repositories only; elsewhere the member reads. Every tier also holds Write
-on its org's bot-comment dispatcher, `a-novel/.github` or `a-novel-kit/stack`, so any member posts
-bot comments. Pull requests are for collaborators, so a developer opens them only where they can
-write, and a fork is refused. The stack repository is library class.
-
-Write lets anyone approve and label, but `review-gate` counts an approval, or a privileged label
-such as `allow-dependency-change`, only from a maintainer, an admin or the [Agent] App. An agent never
-applies a privileged label: it records a reviewer's decision.
-
-Core hands some access out one by one, whatever the role:
-
-- Tokens in `a-novel secrets`: `FLUXER_READER_TOKEN`, `FLUXER_WRITER_TOKEN`, and the service
-  secrets a repository's `.a-novel/secrets.yaml` declares.
-- Write on an organization's project board, granted per project.
-- A planned downtime, which core schedules.
-
-Each developer creates their own `read:packages` token for GitHub Packages, as the developer guide
-shows.
+An agent never applies a privileged label: it records a reviewer's decision.
 
 ## Check before acting
 
@@ -70,5 +51,6 @@ scope problem.
 
 Tell the developer which role or grant the step needs, that they lack it, and who holds it. Hand the
 step over as a request to that holder, never as a command the developer cannot run: "needs a
-maintainer's review", "core cuts the release". When the developer asks for such a command, answer
-with what is missing instead. Carry on with the parts of the task that do not depend on the step.
+maintainer's review", "an owner or core approves the release", "an infra admin schedules the
+downtime". When the developer asks for such a command, answer with what is missing instead. Carry on
+with the parts of the task that do not depend on the step.

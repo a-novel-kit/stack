@@ -2,6 +2,8 @@
 
 Promoting a branch makes a long-lived branch, such as a rebuild, the repository's `master`. The old `master` lives on under another name. A promotion takes admin rights on the repository.
 
+A repository that releases promotes its next major through the release instead. Cutting the release on the `v<N>` branch makes it `master`, keeps the old `master` as `v<N-1>` and tags `vN.0.0`, in one atomic push, as [Releases](/process/releases) describes. Follow the steps below for a repository with no release workflow, such as a-novel/infra or a `.github` repository.
+
 ## Set the branches
 
 The new line is the branch you promote, and `NEW_LINE` holds its name. The old line is the current `master`, renamed to `OLD_LINE`.

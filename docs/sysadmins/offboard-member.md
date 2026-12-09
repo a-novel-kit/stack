@@ -48,7 +48,7 @@ for ORG in a-novel a-novel-kit; do
 done
 ```
 
-A `maintainers-` or `core` team at 1 would lose its last member. [Promote](./promote-member) someone into it first. Give each Fluxer repository role they hold to another member too, so CI alerts and review requests still reach someone.
+A `maintainers-`, `owners-` or `core` team at 1 would lose its last member. [Promote](./promote-member) someone into it first. Give each Fluxer repository role they hold to another member too, so CI alerts and review requests still reach someone.
 
 ## Remove their access
 

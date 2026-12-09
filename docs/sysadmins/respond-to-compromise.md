@@ -225,14 +225,15 @@ Each branch must be one you know, and each dispatch, approval and release one yo
 
 ### Package versions
 
-A run on an unknown branch may have published a version with a release's name. A version is genuine only with its release proof: an attestation from its tag's `release.yaml` run, and an immutable Release of that tag from the release App. Production checks both for every image it deploys. For an image, the first command succeeds and the second prints the release App's login and `true`:
+A run on an unknown branch may have published a version with a release's name. A version is genuine only with its [release proof](/process/releases#release-proof): an attestation from the run its tag started, and an immutable Release of that tag from the release App. Production checks both for every image it deploys. The tag starts `release.yaml`, or `main.yaml` in a repository that builds its release there, such as service-profile, so the check accepts either. For an image, the first command succeeds and the second prints the release App's login and `true`:
 
 ```bash
 REPO=a-novel/service-json-keys
 TAG=v2.11.0
 IMAGE="ghcr.io/a-novel/service-json-keys/grpc:$TAG"
+SIGNER="^https://github\.com/$REPO/\.github/workflows/(main|release)\.yaml@refs/tags/$TAG\$"
 gh attestation verify "oci://$IMAGE" --repo "$REPO" \
-  --signer-workflow "$REPO/.github/workflows/release.yaml" \
+  --cert-identity-regex "$SIGNER" \
   --source-ref "refs/tags/$TAG" --deny-self-hosted-runners
 gh api "repos/$REPO/releases/tags/$TAG" --jq '"\(.author.login) \(.immutable)"'
 ```
@@ -244,7 +245,7 @@ PACKAGE=@a-novel/service-json-keys-rest
 TARBALL=$(npm pack "$PACKAGE@${TAG#v}" --silent \
   --registry=https://npm.pkg.github.com)
 gh attestation verify "$TARBALL" --repo "$REPO" \
-  --signer-workflow "$REPO/.github/workflows/release.yaml" \
+  --cert-identity-regex "$SIGNER" \
   --source-ref "refs/tags/$TAG" --deny-self-hosted-runners
 ```
 

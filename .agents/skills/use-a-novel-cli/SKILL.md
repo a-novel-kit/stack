@@ -7,181 +7,94 @@ description: >
 
 # Use the `a-novel` CLI
 
-The `a-novel` CLI is the single user-facing entrypoint for local-dev workflows. It replaces
-the deleted Makefiles and per-repo bash scripts (`go test` wrappers, `podman build`, `podman
-compose`, `publish.sh`) with one coherent command surface:
+The `a-novel` CLI tests, builds and runs every repository, and manages the workspace, its stacks and
+its secrets. The runbooks and the CLI reference describe each command; this skill holds how an agent
+drives the CLI without a terminal, and what it does when a command fails. Load it alongside any skill
+that runs tests, builds artifacts, releases, or starts local services.
 
-```
-a-novel
-├── test          standalone — runs Go + pnpm tests in the working tree
-├── build         standalone — builds Go binaries, pnpm bundles, Podman images
-├── publish       standalone — release doc helpers (releases themselves run in CI)
-├── core          daemon and workspace control (start, setup, kill, restart, status,
-│                 prepare-reinstall, sync, stacks, bot-comment)
-├── run           daemon-backed verbs (services + targets)
-├── secrets       standalone — local encrypted secrets, injected into child envs
-├── install       standalone — rebuild + reinstall the CLI, state-preserving
-├── claude        standalone — launch Claude Code rooted at the stack
-└── version       standalone — print the CLI version
-```
+## Read first
 
-`secrets`, `install`, `claude` and `version` complete the surface; their details live in
-[installation and secrets](references/installation-secrets.md). `a-novel <verb> --help` is the
-exhaustive reference. In the stack repo, `cli/README.md` is the command reference, the developer
-guide's [runbooks](https://a-novel-kit.github.io/stack/cli/ui) cover the everyday workflows, and
-`CONTRIBUTING.md` explains how the CLI works.
+| When you                                                   | Read                                                                                                                                                                                               |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Look up a command, its flags, machine output or exit codes | `cli/README.md` ([Usage](../../../cli/README.md#usage), [Machine output](../../../cli/README.md#machine-output), [Exit codes](../../../cli/README.md#exit-codes)), then `a-novel <command> --help` |
+| Run or filter tests                                        | [Test](../../../docs/cli/test-build.md#test)                                                                                                                                                       |
+| Check a change before pushing, race detector included      | [Before you push](../../../docs/cli/test-build.md#before-you-push)                                                                                                                                 |
+| Understand a test database, a busy or leftover env         | [How tests get a database](../../../docs/cli/test-build.md#deep-dive-how-tests-get-a-database)                                                                                                     |
+| Build binaries, bundles or images                          | [Build](../../../docs/cli/test-build.md#build)                                                                                                                                                     |
+| Lint, format or generate                                   | [Lint, format and generate](../../../docs/cli/test-build.md#lint-format-and-generate)                                                                                                              |
+| Add, rename or review a package script                     | [Package scripts](../../../docs/practices/package-scripts.md)                                                                                                                                      |
+| Start, stop, log, inspect or reach a service               | [Run services](../../../docs/cli/services.md)                                                                                                                                                      |
+| Answer a daemon or discovery error                         | [When a command fails](../../../docs/cli/services.md#when-a-command-fails)                                                                                                                         |
+| Back up, restore or clear a service's data                 | [Back up service data](../../../docs/cli/volumes.md)                                                                                                                                               |
+| Store, list or inject a secret, or build with one          | [Manage secrets](../../../docs/cli/secrets.md)                                                                                                                                                     |
+| Create, list or prune a stack, or clean up containers      | [Work in parallel stacks](../../../docs/cli/stacks.md)                                                                                                                                             |
+| Comment as the organization's bot                          | [Comment as the bot](../../../docs/cli/bot-comments.md)                                                                                                                                            |
+| Update or reinstall the CLI                                | [Update](../../../docs/cli/index.md#update)                                                                                                                                                        |
+| Sync over the shared SSH connection                        | [Share one connection](../../../docs/dependencies/github.md#share-one-connection)                                                                                                                  |
+| Change the CLI itself                                      | [How the CLI works](../../../CONTRIBUTING.md#how-the-cli-works)                                                                                                                                    |
 
-**Always prefer `a-novel <verb>` over the equivalent raw command** when one exists.
-Makefiles are gone from every repo — `make` is never the answer. What the CLI doesn't
-cover lives in pnpm scripts (lint/format/generate, see "When NOT to use the CLI") so
-each repo's surface is exactly: `a-novel <verb>` + `pnpm <script>` + raw `go`/`git`.
+Read the linked sections before acting; this skill holds only the agent-specific process.
 
-Load this skill alongside any skill that runs tests, builds artifacts, releases, or starts local
-services.
+Repository settings, rulesets and required checks have no command. They change through a pull
+request to a-novel/infra's GitHub root, planned by `plan-github` and applied on merge, as
+`write-infra` describes. Settings the root does not manage are core's.
 
----
+## Drive the CLI without a terminal
 
-## Choose the command reference
+- **Pass `-y` to `test` and `build`.** Both skip the picker without a terminal anyway, but `-y`
+  states the intent and survives a stray pseudo-terminal. Add `--dry-run` to see the targets first.
+- **Pass `-y` to `core stacks prune`.** Without a terminal, its prompt reads an empty answer,
+  prints `skipped` and exits 0, so the stack survives unreported.
+- **Never launch `run ui`.** `run watch`, `run logs --follow` and `run ps --watch` stream until
+  stopped: start them in the background. Every other `run` verb completes and returns an exit code.
+- **Watch, do not poll.** `a-novel run watch --service=<service>` streams each state change as a
+  JSON line, so you react the moment a target turns healthy. Never loop on `run ps`.
+- **Ask for `--format=json`** where a command offers it, and branch on the exit code: 2 is your own
+  usage error to fix, 1 a failure to report, 130 an interrupt.
+- **Use the narrowest target** that covers the changed behavior: a `--type`, a `--dir`, one service.
 
-Read this entry point once, then load only the references for the operations you will perform.
-The selected reference is required before executing its commands.
+Generic habits name commands the workspace deleted. Translate them:
 
-- Tests, builds, or release doc stamping: [testing and building](references/testing-building.md).
-- Repository settings, rulesets, or required checks: no command manages them. a-novel/infra's GitHub
-  root does, as `write-infra` describes.
-  Agents use the dry-run path; repository writes are core's.
-- Starting, stopping, inspecting, or clearing a service: [service operations](references/services.md).
-- Daemon, stacks, workspace sync, or bot comments: [workspace operations](references/workspace.md).
-- Installation, launch, version checks, or secrets: [installation and secrets](references/installation-secrets.md).
-- Adding or reviewing package scripts: [script ownership and naming](references/package-scripts.md).
+| Habit                                       | Command                                                                                |
+| ------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `make test`, `make test-unit`               | `a-novel test -y`, `a-novel test --type=go -y`                                         |
+| `make test-pkg-js`                          | `a-novel test --type=pnpm -y`                                                          |
+| `make build`                                | `a-novel build -y`, `a-novel build --type=podman -y`                                   |
+| `make lint`, `make format`, `make generate` | `pnpm lint`, `pnpm format`, `pnpm generate`                                            |
+| `podman compose up`, `podman logs -f`       | `a-novel run start <service>/<target>`, `a-novel run logs <service>/<target> --follow` |
+| `scripts/publish.sh`, `pnpm publish:*`      | The release workflow in CI; no local command                                           |
 
-Use the narrowest target that covers the changed behavior. Keep lint/format/generate in the
-repository's pnpm scripts; CI uses its own actions. None of these commands changes authorization
-for releases, destructive cleanup, comments, or governance writes.
+Describe CI from the `kit/workflows` actions it calls, never from the local commands.
 
-## Quick mapping: raw / legacy → `a-novel`
+## When a command fails
 
-| Raw / legacy (deleted)                          | `a-novel` equivalent                                              |
-| ----------------------------------------------- | ----------------------------------------------------------------- |
-| `make test-unit` (gone)                         | `a-novel test --type=go -y`                                       |
-| `make test-pkg` (gone)                          | `a-novel test --type=go -y` (CLI auto-discovers `pkg/go` targets) |
-| `make test-pkg-js` (gone)                       | `a-novel test --type=pnpm -y`                                     |
-| `make test` (gone)                              | `a-novel test -y`                                                 |
-| `go test ./...`                                 | `a-novel test --type=go --dir=.`                                  |
-| `make build` (gone)                             | `a-novel build -y`                                                |
-| `podman build -f Dockerfile -t name:local .`    | `a-novel build --type=podman`                                     |
-| `pnpm build`                                    | `a-novel build --type=pnpm`                                       |
-| `go run ./cmd/<target>` (service local-dev)     | `a-novel run start <service>/<target>`                            |
-| `podman compose --profile X up -d`              | `a-novel run start <service>/<target> --mode=container`           |
-| `podman compose up <infra>`                     | `a-novel run service infra start <service>`                       |
-| `podman compose down`                           | `a-novel run service infra kill <service>`                        |
-| `podman logs -f <container>`                    | `a-novel run logs <service>/<target> --follow`                    |
-| `podman volume export` + manual tar             | `a-novel run volume backup <service>`                             |
-| `scripts/publish.sh patch` / `pnpm publish:*`   | release workflow in CI (release-core action) — no local verb      |
-| `scripts/prepublish-version.sh <prefix> <file>` | `a-novel publish stamp <prefix> <file>`                           |
-| `make lint-go` (gone)                           | `pnpm lint:go` (not a CLI verb — see "When NOT to use")           |
-| `make format` (gone)                            | `pnpm format:go` / `pnpm format` / `pnpm format:proto`            |
-| `make generate` (gone)                          | `pnpm generate:go` (plus `pnpm generate:mjml` where present)      |
+- Quote a daemon error to the developer verbatim, with the remedy its runbook gives. Never run
+  `a-novel core setup` yourself: it prompts on stdin and edits the shell profile.
+- A run that warns about a missing secret names it. Tell the developer which secret:
+  `github-packages-token` is their own, as
+  [The GitHub Packages token](../../../docs/cli/secrets.md#the-github-packages-token) shows, and core
+  hands out any other. Never put a stand-in value in its place.
+- A command that needs access the developer lacks, such as a bot comment refused for want of Write
+  on the dispatcher repository, stops there: say what is missing, as `check-access` describes.
 
-`a-novel <verb> --help` (or `a-novel help <verb>`) prints the full flag list of any
-subcommand. Every subcommand carries exhaustive Short/Long/Example help text.
+## Stacks for parallel sessions
 
----
+A new stack syncs before anything else: run `a-novel core sync --root=<new-stack-root>` as the first
+command in it, so later commands have checkouts to act on. Prune by exact name only the stacks your
+session created, as `git-conventions` describes for the end of a task.
 
-## Driving the CLI non-interactively (agents, CI, scripts)
+These commands reach other sessions' work, so run them only when the developer asks for them:
 
-The CLI is interactive only where a human benefits — the `test` / `build` pickers
-and the `run ui` TUI. Everything else runs to completion and returns. Agents, CI
-jobs and scripts drive it like this:
+- `core stacks prune --all`.
+- `core kill`: it stops the machine-wide daemon and the go-exec targets it runs in every stack.
+  `core kill --force` also tears down every stack's infrastructure.
+- `core restart` without `--preserve-targets`: it stops those go-exec targets too. Registering a new
+  stack needs a restart, so keep the flag.
+- Any store-wide podman prune.
 
-- **`test` / `build`: always pass `-y`.** It skips the picker and runs every
-  discovered target, sequentially unless `-j` sets a limit (CI-safe). Both fall
-  back to that path with no TTY, but pass `-y` explicitly — it states intent and
-  survives a stray PTY. Pair with `--dry-run` to inspect the target list first.
-- **Batch commands print one line per job.** `test`, `build` and `core sync`
-  share a parallel runner. Without a TTY, each job prints a
-  line as it starts and as it finishes, never interleaved, and a report with the
-  full output of every failure closes the run.
+## Git and comments
 
-  ```bash
-  a-novel test -y --type=go        # all Go tests, no prompt
-  a-novel build -y --type=podman   # all Podman images, no prompt
-  ```
-
-- **`run` verbs are already non-interactive** — `start`, `kill`, `restart`,
-  `logs`, `ps`, `service`, `volume`, `topology`, `env`, `watch`, `exec` and
-  `debug` all complete and return an exit code. Only `run ui` (the TUI) is
-  interactive: **never launch it from an agent or CI** — use the discrete verbs.
-
-- **Observe state with `run watch`, do not poll `ps`.** It subscribes to the
-  daemon's event stream and emits one newline-delimited JSON object per state
-  change (phase transition, exit, health flip), so you react the moment a target
-  turns healthy. Narrow it with `--service` / `--target`.
-
-  ```bash
-  a-novel run watch --service=service-json-keys   # NDJSON, one event per line
-  ```
-
-- **Ask for machine-readable output where it exists.** Every command with a machine form takes
-  `--format`. `run ps --format=json` emits one JSON object per service (with canonical
-  fully-qualified target IDs), `run watch` prints JSON lines by default (`--format=text` prints
-  prose), and `run env --format=json` (or `dotenv`) replaces the default eval-able `shell` form.
-  `--json` still works on `ps` and `watch` but is deprecated.
-
-  ```bash
-  a-novel run ps --format=json
-  a-novel run env <service> --format=json
-  ```
-
-- **Read the exit code.** 0 is success, 1 a failure, 2 a usage error (unknown command or flag, a
-  flag value outside its set, a wrong argument count), 130 an interrupt. `secrets exec`,
-  `run exec` and `--sandbox` exit with their child's status.
-
----
-
-## When NOT to use the CLI
-
-Some tasks fall outside the CLI and use pnpm scripts or raw commands:
-
-- **Lint / format / generate**: pnpm scripts, uniform across repos —
-  `pnpm lint:go` / `pnpm lint:proto` / `pnpm lint` (node) and
-  `pnpm format:go` / `pnpm format:proto` / `pnpm format` (prettier), plus
-  `pnpm generate:go` (mocks/proto stubs). Each is a one-line wrapper over the
-  raw form (`go tool -modfile=golangci-lint.mod golangci-lint run ./...`,
-  `go tool -modfile=buf.mod buf format -w`, `go generate ./...`), so the raw forms
-  stay valid too. Every Go tool is pinned in its own `<tool>.mod`, so each raw
-  invocation names the modfile it comes from.
-- **Direct database access**: `a-novel run exec <service>/<target> -- <cmd>`.
-  For a running container-mode target, the command runs inside its container
-  (`podman exec`); for a go-exec or stopped target it runs on the host with the
-  target's resolved env, the `*_PORT` values and both Postgres contracts
-  included (see [service operations](references/services.md#host-processes-and-postgres)).
-  `psql` reads neither contract, so pass it the DSN:
-  `a-novel run exec <service>/migrations -- sh -c 'psql "$POSTGRES_DSN"'`.
-  Raw `podman exec <container-name> psql ...` still works against a running
-  container.
-- **CI workflows**: CI never shells into the CLI — the `kit/workflows`
-  composite actions invoke `gotestsum` / `golangci-lint` / `pnpm run <script>`
-  directly. Skills documenting CI behavior reference those actions, not local
-  commands.
-- **Git operations**: standard `git` / `gh` — the operator's user token for PR ops,
-  `a-novel core bot-comment` for comments.
-
----
-
-## Failure mode: daemon down
-
-If `a-novel run <verb>` reports "daemon not reachable", run `a-novel core status`
-to confirm. If down, `a-novel core start` brings it up (silent if already running).
-First-time setup: `a-novel core setup`.
-
-The daemon refuses to start if the default stack isn't set up — surface the error
-verbatim to the user.
-
-## Failure mode: service or target not found
-
-The daemon discovers each stack once, at startup, and leaves out a service or
-target that breaks the compose contract. A command naming it then answers "not
-found" or "unknown target". `a-novel core status` prints each stack's discovery
-problems under its row, marked `!`. Fix what the problem names, then run
-`a-novel core restart --preserve-targets` to discover again.
+Git and pull request operations run with the developer's own `gh` token. Comments meant for a
+reviewer post through `a-novel core bot-comment`; a review itself posts with the developer's token,
+as `resolve-pr-feedback` describes. Before a `core sync` or a chain of network git commands, open
+the shared SSH connection as `git-conventions` shows.

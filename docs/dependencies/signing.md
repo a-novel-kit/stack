@@ -92,3 +92,18 @@ git fetch origin
 git rebase origin/master
 git push --force-with-lease
 ```
+
+A rebase or a cherry-pick signs again every commit it replays. [Git](/process/git) keeps a pull request to one commit per review round, which keeps that cheap.
+
+`commit.gpgsign` reaches every repository on your machine, scratch repositories and test suites that commit included. Those sign with your key too, and fail when it is unavailable. Turn signing off for them:
+
+```bash
+git -c commit.gpgsign=false commit -m "test: scratch"
+```
+
+A test suite that runs git itself takes the same setting from its environment:
+
+```bash
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign \
+  GIT_CONFIG_VALUE_0=false go test ./...
+```

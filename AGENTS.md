@@ -4,6 +4,12 @@ Workspace skills live in `.agents/skills/` and are shared through `a-novel-kit/s
 Publish skill changes on a feature branch with a pull request. Use these repository copies
 in this environment; keep personal skill installations outside this workflow.
 
+Human documentation holds every practice and design choice; skills hold only what applies to an
+agent alone, plus pointers to the human page for each task. Read both. A change to a practice edits
+the human page first, then the skill's pointer, as
+[maintaining the shared skills](.agents/skills/AGENTS.md#human-docs-hold-the-knowledge-skills-navigate)
+describes.
+
 Never touch what you do not own unless the developer explicitly says to. You own only what your
 current session created: its worktrees, branches, stacks, containers, issues and pull requests. A
 bare "clean up" or "clear", of worktrees, issues or anything else, stays inside that set; a global
@@ -42,19 +48,15 @@ on paste, so `…/pull/12; done` arrives as `…/pull/12\; done` and fails to pa
 holding `[]`, `?` or `*`, list loop items literally, and quote every expansion: zsh neither splits
 an unquoted `$VAR` into words nor passes an unmatched glob through.
 
-Write no em dash (—) in anything you produce: interface text, documentation, comments, commits,
-issues, pull requests and replies. It spends width for nothing and reads as machine-written. Use a
-period, a colon, a comma or parentheses instead. A page title separates the page from the brand
-with `|`, and an empty table cell stays empty.
+Follow the [writing rules](docs/practices/writing.md#links-and-punctuation) in everything you
+produce, your replies included: no em dash, ever.
 
 Never write a URL that carries credentials, a user and a password before its host, in docs,
 guides, tests or comments, even with fake values: GitHub secret scanning alerts on it. Name the
 variables instead. A pre-existing localhost fixture may stay.
 
-Prefer the smallest complete solution: fewer instructions for a reader to hold, fewer moving parts,
-and clear, idiomatic control flow. Preserve required behavior and the project's architecture,
-dependency policy, security, and testing standards. Simplify the whole affected path before
-shortening individual functions; do not compress formatting or hide complexity to reduce line count.
+Prefer the smallest complete solution, as [simplicity](docs/practices/simplicity.md) defines it,
+without trading away the project's architecture, dependency policy, security or testing standards.
 
 Before planning, writing, changing, or reviewing code, load
 [prefer-small-solutions](.agents/skills/prefer-small-solutions/SKILL.md). Keep its decision rule active

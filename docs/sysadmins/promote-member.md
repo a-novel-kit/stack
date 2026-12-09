@@ -1,14 +1,14 @@
 # Promote a member
 
-A member moves up to repository admin, to look after some repositories, or to core, to run both organizations. Promoting takes owner rights on both GitHub organizations.
+A member moves up to maintainer, to review some repositories, to owner, to release and administer them, or to core, to run both organizations. Promoting takes owner rights on both GitHub organizations. [Roles and access](/process/roles) lists what each tier holds.
 
 ```bash
 LOGIN=octocat
 ```
 
-## Repository admin
+## Maintainer
 
-Repository admins approve the pull requests of their repositories and answer their alerts.
+Maintainers approve the pull requests of their repositories and answer their alerts.
 
 ### Join the maintainers team
 
@@ -27,6 +27,28 @@ It prints `active`.
 ### Give the repository roles
 
 Fluxer has one role per repository, named `<org>/<repo>`. CI pings it when the repository's build fails or a pull request waits for a reviewer. Right-click their name in the member list, open **Roles** and tick the role of each repository they look after.
+
+## Owner
+
+Owners hold the Admin role on every repository of their class. They bypass its rulesets, approve its releases, run its hotfixes and approve their own pull requests through `approve-pr`. An owner is usually a maintainer of the class first.
+
+### Check their keys
+
+Owners hold admin rights, so they meet the [sysadmin security requirements](./#security-requirements). Check their keys as for [core](#check-their-setup).
+
+### Join the owners team
+
+Each repository class has an `owners-<class>` team, with the Admin role on every repository of that class.
+
+```bash
+ORG=a-novel
+TEAM=owners-service
+gh auth refresh -h github.com -s admin:org
+gh api -X PUT "orgs/$ORG/teams/$TEAM/memberships/$LOGIN" --jq .state
+gh auth refresh -h github.com --remove-scopes admin:org
+```
+
+It prints `active`.
 
 ## Core
 
@@ -49,11 +71,12 @@ Core needs production access too. Give them the ops steps of [Add a member](./ad
 gh auth refresh -h github.com -s admin:org
 for ORG in a-novel a-novel-kit; do
   gh api -X PUT "orgs/$ORG/teams/core/memberships/$LOGIN" --jq .state
+  gh api -X PUT "orgs/$ORG/memberships/$LOGIN" -f role=admin --jq .role
 done
 gh auth refresh -h github.com --remove-scopes admin:org
 ```
 
-Both lines print `active`.
+Each organization prints `active`, then `admin`: core joins the team and becomes an organization owner, which the kill switch, settings, teams and invitations need. Infra grants the team its repository roles, but no organization role.
 
 ### Make them a Fluxer admin
 

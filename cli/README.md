@@ -57,7 +57,41 @@ a-novel
 
 `--sandbox` runs one command in a freshly cloned temporary stack, removed afterwards. Put it first: `a-novel --sandbox test -y`. It refuses `core`, `run` and `install`, which drive the daemon.
 
+`core kill` stops the daemon and the targets it runs from source; containers keep running. `core kill --force` also tears down the infrastructure of every service, in every stack.
+
 Lint, format and code generation are pnpm scripts in most repositories: `pnpm lint`, `pnpm format`, `pnpm generate:go`.
+
+## Machine output
+
+Every command with a machine form takes `--format`:
+
+| Command     | Values                    | Default |
+| ----------- | ------------------------- | ------- |
+| `run ps`    | `text`, `json`            | `text`  |
+| `run watch` | `json`, `text`            | `json`  |
+| `run env`   | `shell`, `json`, `dotenv` | `shell` |
+
+`run ps --format=json` prints one JSON object per service, and `run watch` one per state change. `--json` still works on `run ps` and `run watch`, with a deprecation notice.
+
+## Exit codes
+
+| Status | Meaning                                                                                       |
+| ------ | --------------------------------------------------------------------------------------------- |
+| 0      | Success                                                                                       |
+| 1      | The command failed                                                                            |
+| 2      | Usage error: an unknown command or flag, a flag value outside its set, a wrong argument count |
+| 130    | Interrupted                                                                                   |
+
+`secrets exec`, `run exec` and `--sandbox` exit with their child's status. A script tells a usage error from a failure by testing for 2:
+
+```bash
+a-novel run start "$TARGET"
+case $? in
+  0) ;;
+  2) echo "usage error" ;;
+  *) echo "the command failed" ;;
+esac
+```
 
 ## Configuration
 

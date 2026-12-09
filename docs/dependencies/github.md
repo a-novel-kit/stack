@@ -129,7 +129,7 @@ Sysadmins use a stricter setup: see [GitHub with a security key](/sysadmins/#git
 
 ### Share one connection
 
-The CLI already reuses one GitHub connection across its multi-repository commands. Let every Git command reuse it too, so pushes and pulls skip the handshake.
+Let every Git command reuse one GitHub connection, so pushes and pulls skip the handshake.
 
 Skip if `ssh -G git@github.com | grep '^controlpath'` prints a path. Otherwise, on Linux or macOS:
 
@@ -145,6 +145,22 @@ EOF
 ```
 
 The connection closes after an idle hour, or at once with `ssh -O exit git@github.com`. Windows OpenSSH cannot share connections.
+
+`a-novel core sync` rides the same connection. Without this block, the CLI opens one of its own at `~/.ssh/a-novel-%C`, kept ten minutes after its last use. It leaves Git's SSH setup alone when `GIT_SSH_COMMAND` or `core.sshCommand` is set, and each repository then opens its own connection. Pass `GIT_SSH_COMMAND` to a single command rather than export it.
+
+Git LFS opens a connection of its own on every push, which asks a security key for a second touch. ui-assets uses LFS, as does any checkout where this succeeds:
+
+```bash
+grep -q lfs "$(git rev-parse --git-common-dir)/hooks/pre-push"
+```
+
+Turn its own connections off in each such checkout, so LFS rides the shared one:
+
+```bash
+git config lfs.ssh.automultiplex false
+```
+
+If a push then stalls on LFS lock verification, push with `git -c lfs.locksverify=false push`.
 
 ## Accept your invitations
 

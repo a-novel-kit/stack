@@ -2,12 +2,12 @@
 
 Read this reference when routed here by [open-pull-request](../SKILL.md). Its rules apply to the selected work.
 
-## Phase 8: Close With a Session Recap Table and Approval Command (mandatory)
+## Close with a session recap table and approval command
 
 **Whenever you finish a stretch of code or issue work, end your reply with a recap table** so the
 operator can jump straight to whatever needs their attention. This is not optional and not limited
 to what changed since the last prompt: **list every item from this whole session that still needs
-attention** — PRs awaiting review or merge, issues to act on, branches pushed, CI still running —
+attention**: PRs awaiting review or merge, issues to act on, branches pushed, CI still running,
 even ones you reported turns ago, until they are actually resolved.
 
 Each row's identifier is an **inline markdown link** to the PR or issue, so the target is one click
@@ -22,9 +22,7 @@ review)** column; leave it empty for non-PR rows. A minimal shape:
 ```
 
 Drop the table only when the turn touched no code or issues at all (a pure question). If nothing
-is outstanding, say so in one line instead of an empty table. This rule is session-global — its
-authoritative statement lives in memory (`session-recap-table`) so it fires even on turns where
-this skill never loads (e.g. issue-only work under `triage-issues`).
+is outstanding, say so in one line instead of an empty table.
 
 For rendered UI, the same final report must also include the freshly verified direct local Storybook
 link required by `write-frontend`, adjacent to the recap table or in the relevant PR row. Never put

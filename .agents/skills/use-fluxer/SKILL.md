@@ -14,10 +14,19 @@ access level. The A-Novel Reader reads and never posts. The A-Novel Writer reads
 messages and reactions the developer asks for. The community's notification feeds post through
 webhooks, which no agent uses.
 
+## Read first
+
+| When you                                        | Read                                                                                                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Answer an alert feed: reactions, replies, links | [Answer an alert](../../../docs/dependencies/fluxer.md#answer-an-alert)                                                                                |
+| Answer a `security-audit` alert                 | [Audit-log alerts](../../../docs/sysadmins/audit-alerts.md#read-an-alert), [Respond to a compromise](../../../docs/sysadmins/respond-to-compromise.md) |
+| Tell the developer how to store a bot token     | [Let your agent read Fluxer](../../../docs/ai/setup.md#let-your-agent-read-fluxer)                                                                     |
+| Explain a bot's missing permission on a channel | [Fluxer bots](../../../docs/sysadmins/fluxer-bots.md)                                                                                                  |
+
+Read the linked sections before acting; this skill holds only the agent-specific process.
+
 ## Check access first
 
-Core hands each bot token only to the members who need it; the `developers` role grants neither.
-The Reader token goes to more members than the Writer's, and a Writer holder needs no Reader token.
 Before the first call, check that `a-novel secrets ls` lists a token the operation accepts:
 `FLUXER_READER_TOKEN` or `FLUXER_WRITER_TOKEN` to read, `FLUXER_WRITER_TOKEN` to post or react.
 When it is missing, tell the developer they lack that access and that core grants it, then stop.
@@ -106,26 +115,11 @@ is the posted message: give the developer its link, `https://fluxer.com/channels
 
 ## Answer the alert feeds
 
-**Devs Monitoring** holds three alert feeds per org: `<org>-ci`, `<org>-dependencies` and
-`<org>-security-audit`. A request to answer them covers the reactions. Each drafted reply still
-waits for the developer's yes.
+A request to answer the alert feeds covers the reactions the page sets. Each reply you draft still
+waits for the developer's yes. Add `"flags": 4` to a reply's body to suppress its link embeds.
 
-| Reaction | Meaning                                       |
-| -------- | --------------------------------------------- |
-| 👀       | Under investigation; remove it once you reply |
-| ✅       | A change fixed it                             |
-| ❌       | It was transient or needed no fix             |
-
-Reply to the alert with its cause and a link to the PR that fixed it. Link the fix itself, never the
-bump PRs that carried it. Add `"flags": 4` to the reply body to suppress link embeds.
-
-- A transient failure gets its explanation and no link.
-- An external cause links whatever already tracks it: a status-page incident, an upstream issue or a
-  release to watch. Never open an upstream issue yourself. GitHub lists its incidents at
-  `https://www.githubstatus.com/api/v2/incidents.json`; npm and Docker report on `status.npmjs.org`
-  and `dockerstatus.com`.
-- A dependency thread that already shows the bot's **Merged** or **Closed** post needs no reply.
-- A duplicate alert of the same run gets the reaction only.
+For an external cause, link what already tracks it, and never open an upstream issue yourself.
+GitHub lists its incidents at `https://www.githubstatus.com/api/v2/incidents.json`.
 
 ## Handle errors
 
@@ -133,28 +127,10 @@ The script exits non-zero and prints Fluxer's error body, whose `code` names the
 
 - `401 UNAUTHORIZED`: the token is wrong or was reset. Ask the developer to store the current one
   with `a-novel secrets set <token id>`.
-- `403 MISSING_PERMISSIONS`: the bot is not in that private channel, or the Writer lacks Send
-  Messages, Send Messages in Threads or Add Reactions there. Name the channel and ask the developer
-  to have a community admin add the bot's role to its permissions.
+- `403 MISSING_PERMISSIONS`: the bot lacks a permission on that channel, as
+  [Fluxer bots](../../../docs/sysadmins/fluxer-bots.md) lists them. Name the channel and ask the
+  developer to have core add the bot's role to it.
 - An empty history where messages exist: the bot lacks Read Message History there, and Fluxer then
   lists no messages instead of failing. The same fix applies.
 - `404 UNKNOWN_CHANNEL` or `UNKNOWN_MESSAGE`: the link is wrong or the message was deleted.
 - `429 RATE_LIMITED`: wait `retry_after` seconds, then retry once.
-
-## Set up the bots
-
-The community owner sets the bots up once and hands each token to the members who need it.
-
-1. In User Settings (the cog, bottom left) → **Applications & bots**, each application has
-   **Public bot** off. Its **Bot token**, under **Secrets & tokens**, is the one to hand out.
-2. Invite each bot with its own permissions: open its link, pick the community and approve, which
-   takes Manage Community. Never grant Administrator, which bypasses every channel's permission
-   overrides.
-   - Reader, View Channels and Read Message History:
-     `https://fluxer.com/oauth2/authorize?client_id=<app-id>&scope=bot&permissions=66560`.
-   - Writer, which adds Send Messages, Send Messages in Threads and Add Reactions:
-     `https://fluxer.com/oauth2/authorize?client_id=<app-id>&scope=bot&permissions=274877975616`.
-3. Private channels hide from `@everyone`. Add the bot's role to each one it should read or post in,
-   with the permissions above.
-4. A member who receives a token stores it once: `a-novel secrets set FLUXER_READER_TOKEN` or
-   `a-novel secrets set FLUXER_WRITER_TOKEN`.

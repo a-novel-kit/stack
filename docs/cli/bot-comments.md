@@ -1,6 +1,6 @@
 # Comment as the bot
 
-Automated notes, such as an agent's review replies, post as the organization's bot rather than as you. The bot can only comment. Its key stays in CI, behind a workflow in each organization's dispatcher repository:
+Automated notes, such as the review replies of an [agent you work with](/ai/), post as the organization's bot rather than as you. The bot can only comment. Its key stays in CI, behind a workflow in each organization's dispatcher repository:
 
 | Organization  | Dispatcher repository |
 | ------------- | --------------------- |
@@ -37,3 +37,5 @@ a-novel core bot-comment "$ORG" "$REPO" "$NUMBER" --reply-to "$REPLY_TO" --body 
 echo '[{"number": 123, "body": "First note."}, {"number": 123, "reply_to": 2103847559, "body": "Fixed."}]' \
   | a-novel core bot-comment "$ORG" "$REPO" --batch -
 ```
+
+The command waits for each workflow run and fails when one fails, printing its logs. A large batch goes out in several runs. A failed run may have posted part of its batch, so list what reached the pull request before you retry, and resend only the missing entries.
