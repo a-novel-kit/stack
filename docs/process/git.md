@@ -166,7 +166,7 @@ git commit
 
 The squash merge lands one commit either way, and its body repeats every message of the branch, so checkpoint messages would land as noise. After the first push, each review round adds one commit, as [Reviews](/process/reviews#commits-for-a-review-round) describes.
 
-- **Stage files by path**, never with `git add -A` or `git add .`. A clone or worktree inside an untracked folder of a checkout is a repository of its own, and a blanket add stages it as a gitlink, a bogus submodule entry. `git show --stat HEAD` shows it as a `tmp/… | 1 +` line.
+- **Stage files by path**, never with `git add -A` or `git add .`. A clone or worktree inside an untracked folder of a checkout is a repository of its own, and a blanket add stages it as a gitlink, a bogus submodule entry. `git show --stat HEAD` shows it as a `tmp/… | 1 +` line. `git rm` and `git mv` stage at once, so unstage everything with `git restore --staged .` before you commit a subset by path.
 - **Commit generated files with the change that required them.** Protobuf bindings and mocks go in the commit of the `.proto` or interface change that `pnpm generate:go` answered.
 - **Never commit a secret**: no `.env` file, no master key, no real credential.
 - **Never skip a hook** with `--no-verify`. A hook that blocks a commit points at what CI would refuse too.

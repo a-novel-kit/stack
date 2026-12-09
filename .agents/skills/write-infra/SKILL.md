@@ -93,17 +93,4 @@ architecture, `choose-dependency` before adding a tool, `document-code` for HCL 
 
 Prove a refactor is a no-op before review, and report each root's expected plan in the pull
 request, as Pull requests describes. In the handoff, list what must be done by hand and who holds
-it:
-
-- the deletion or downtime label (a maintainer or an admin);
-- a planned downtime (a repository admin);
-- the re-run of a deploy's failed jobs;
-- the admin-bypass merge after a required-check rename (an admin);
-- the GitHub settings the root does not manage (core).
-
-## Shell and git notes
-
-- **The developer's shell is zsh, and it does not word-split.** `set -- $pair` receives one
-  argument. Use arrays, or `gh … --field Name --value V`.
-- **`git rm` and `git mv` stage at once.** Unstage everything before committing a logical subset
-  with explicit paths.
+it, from the table in `app/infra/CONTRIBUTING.md#pull-requests`.
