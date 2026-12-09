@@ -25,7 +25,7 @@ type PhaseEvent struct {
 	// zero otherwise. It rides alongside the phase so a subscriber telling
 	// success from error needs no second query.
 	ExitReason anovelv1.ExitReason
-	Ts         time.Time
+	TS         time.Time
 }
 
 // eventSub is one Watch subscriber. emitPhase iterates the live subs under
@@ -70,7 +70,7 @@ func (r *Runner) unsubscribe(sub *eventSub) {
 // after. Every send is non-blocking, so the read lock costs microseconds per
 // subscriber.
 func (r *Runner) emitPhase(ev PhaseEvent) {
-	ev.Ts = time.Now()
+	ev.TS = time.Now()
 	r.subsMu.RLock()
 	defer r.subsMu.RUnlock()
 	for _, s := range r.subs {

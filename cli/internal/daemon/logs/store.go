@@ -25,7 +25,7 @@ const (
 // Line is one log entry, as the store writes it to disk and forwards it to
 // subscribers.
 type Line struct {
-	Ts     time.Time `json:"ts"`
+	TS     time.Time `json:"ts"`
 	Stream Stream    `json:"stream"`
 	Line   string    `json:"line"`
 }

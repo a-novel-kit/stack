@@ -57,7 +57,7 @@ func (sw *streamWriter) Write(p []byte) (int, error) {
 	sw.partial = append(sw.partial, p...)
 	line, rest, ok := cutLine(sw.partial)
 	for ok {
-		sw.flush(Line{Ts: now, Stream: sw.stream, Line: string(line)})
+		sw.flush(Line{TS: now, Stream: sw.stream, Line: string(line)})
 		line, rest, ok = cutLine(rest)
 	}
 	sw.partial = append(sw.partial[:0], rest...)

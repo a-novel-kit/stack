@@ -206,7 +206,7 @@ func sendLogLine(send func(*anovelv1.StreamLogsResponse) error, filter anovelv1.
 	if filter != anovelv1.LogStream_LOG_STREAM_UNSPECIFIED && ps != filter {
 		return nil
 	}
-	return send(&anovelv1.StreamLogsResponse{Ts: timestamppb.New(ln.Ts), Stream: ps, Line: ln.Line})
+	return send(&anovelv1.StreamLogsResponse{Ts: timestamppb.New(ln.TS), Stream: ps, Line: ln.Line})
 }
 
 func lineStreamToProto(s logs.Stream) anovelv1.LogStream {
