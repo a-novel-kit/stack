@@ -35,14 +35,18 @@ that runs tests, builds artifacts, releases, or starts local services.
 
 Read the linked sections before acting; this skill holds only the agent-specific process.
 
-Repository settings, rulesets and required checks have no command: a-novel/infra's GitHub root
-manages them, as `write-infra` describes. Agents use its dry-run path; the writes are core's.
+Repository settings, rulesets and required checks have no command. They change through a pull
+request to a-novel/infra's GitHub root, planned by `plan-github` and applied on merge, as
+`write-infra` describes. Settings the root does not manage are core's.
 
 ## Drive the CLI without a terminal
 
 - **Pass `-y` to `test` and `build`.** Both skip the picker without a terminal anyway, but `-y`
   states the intent and survives a stray pseudo-terminal. Add `--dry-run` to see the targets first.
-- **Never launch `run ui`.** Every other `run` verb completes and returns an exit code.
+- **Pass `-y` to `core stacks prune`.** Without a terminal, its prompt reads an empty answer,
+  prints `skipped` and exits 0, so the stack survives unreported.
+- **Never launch `run ui`.** `run watch`, `run logs --follow` and `run ps --watch` stream until
+  stopped: start them in the background. Every other `run` verb completes and returns an exit code.
 - **Watch, do not poll.** `a-novel run watch --service=<service>` streams each state change as a
   JSON line, so you react the moment a target turns healthy. Never loop on `run ps`.
 - **Ask for `--format=json`** where a command offers it, and branch on the exit code: 2 is your own
@@ -55,7 +59,7 @@ Generic habits name commands the workspace deleted. Translate them:
 | ------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `make test`, `make test-unit`               | `a-novel test -y`, `a-novel test --type=go -y`                                         |
 | `make test-pkg-js`                          | `a-novel test --type=pnpm -y`                                                          |
-| `make build`, `podman build -f …`           | `a-novel build -y`, `a-novel build --type=podman -y`                                   |
+| `make build`                                | `a-novel build -y`, `a-novel build --type=podman -y`                                   |
 | `make lint`, `make format`, `make generate` | `pnpm lint`, `pnpm format`, `pnpm generate`                                            |
 | `podman compose up`, `podman logs -f`       | `a-novel run start <service>/<target>`, `a-novel run logs <service>/<target> --follow` |
 | `scripts/publish.sh`, `pnpm publish:*`      | The release workflow in CI; no local command                                           |
@@ -66,8 +70,10 @@ Describe CI from the `kit/workflows` actions it calls, never from the local comm
 
 - Quote a daemon error to the developer verbatim, with the remedy its runbook gives. Never run
   `a-novel core setup` yourself: it prompts on stdin and edits the shell profile.
-- A run that warns about a missing secret names it: tell the developer which secret and that core
-  hands out its value. Never put a stand-in value in its place.
+- A run that warns about a missing secret names it. Tell the developer which secret:
+  `github-packages-token` is their own, as
+  [The GitHub Packages token](../../../docs/cli/secrets.md#the-github-packages-token) shows, and core
+  hands out any other. Never put a stand-in value in its place.
 - A command that needs access the developer lacks, such as a bot comment refused for want of Write
   on the dispatcher repository, stops there: say what is missing, as `check-access` describes.
 
@@ -75,9 +81,16 @@ Describe CI from the `kit/workflows` actions it calls, never from the local comm
 
 A new stack syncs before anything else: run `a-novel core sync --root=<new-stack-root>` as the first
 command in it, so later commands have checkouts to act on. Prune by exact name only the stacks your
-session created, once every change is approved. `prune --all`, `core kill --force` and any
-store-wide podman prune reach other sessions' work: run them only when the developer asks for that
-global cleanup.
+session created, as `git-conventions` describes for the end of a task.
+
+These commands reach other sessions' work, so run them only when the developer asks for them:
+
+- `core stacks prune --all`.
+- `core kill`: it stops the machine-wide daemon and the go-exec targets it runs in every stack.
+  `core kill --force` also tears down every stack's infrastructure.
+- `core restart` without `--preserve-targets`: it stops those go-exec targets too. Registering a new
+  stack needs a restart, so keep the flag.
+- Any store-wide podman prune.
 
 ## Git and comments
 

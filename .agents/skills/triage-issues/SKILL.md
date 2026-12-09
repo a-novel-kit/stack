@@ -45,9 +45,10 @@ Read the linked sections before acting; this skill holds only the agent-specific
 
 ## Report
 
-Close the pass with a tight summary for the operator, and end it with the session recap table
-(memory `session-recap-table`): every issue that still needs the operator (decisions, due dates to
-commit, promotions pending) as a row whose id is an inline link to the issue. Cover:
+Close the pass with a tight summary for the operator, and end it with the
+[session recap table](../open-pull-request/references/handoff.md#close-with-a-session-recap-table-and-approval-command):
+every issue that still needs the operator (decisions, due dates to commit, promotions pending) as a
+row whose id is an inline link to the issue. Cover:
 
 - The prioritised P0/P1 "what's next" list.
 - What was triaged, re-prioritised and re-sized.

@@ -1,6 +1,6 @@
 # Go services
 
-A-Novel's backend services share one Go layout, so the same kind of file sits in the same place in each and only the domain differs. [Services](../architecture/services.md) explains the layers and why they exist. This page covers how each one is written. [`service-template`](https://github.com/a-novel/service-template) implements every convention on a placeholder `item` resource: read it beside this page. When you set or change a convention in a service, change the template too, in a pull request opened alongside it.
+A-Novel's backend services share one Go layout, so the same kind of file sits in the same place in each and only the domain differs. [Services](../architecture/services.md) explains the layers and why they exist. This page covers how each one is written. [`service-template`](https://github.com/a-novel/service-template) implements every convention on a placeholder `item` resource: read it beside this page. When you set or change a convention in a service, change the template too, in a pull request opened alongside it. A service the change has not reached yet takes it in a pull request of its own, never piecemeal inside an unrelated change.
 
 ## Layout
 
@@ -591,7 +591,7 @@ git switch -c feat/<area>/<description>
 
 ### Commit generated code with its cause
 
-After a proto or interface change, run `pnpm generate:go`. It regenerates the protobuf code in `internal/handlers/protogen` and the mocks in `internal/core/mocks` and `internal/handlers/mocks`. Commit them in the same commit as the change that required them.
+After a proto or interface change, run `pnpm generate:go`. It regenerates the protobuf code in `internal/handlers/protogen` and the mocks in `internal/core/mocks` and `internal/handlers/mocks`. It also records the migration snapshots against the service's database. Start the database first, as [Test the migrations](./migrations.md#test-the-migrations) shows. Commit the generated files in the same commit as the change that required them.
 
 ### Test a stack of branches
 

@@ -93,9 +93,13 @@ changes before depending on them.
 ## Give the workspace back
 
 Once every branch is reviewed and approved, the last one included, prune the stack you allocated
-before writing code: `a-novel core stacks prune <name>`. Approval is the trigger, not a green
-pipeline, since a stack rebuilt to answer one comment costs more than one kept a few hours longer.
-Skip it when you worked in the default stack, which is the workspace.
+before writing code. Approval is the trigger, not a green pipeline, since a stack rebuilt to answer
+one comment costs more than one kept a few hours longer. Skip it when you worked in the default
+stack, which is the workspace.
+
+With each branch pushed, switch each checkout you branched back to its default branch, then run
+`a-novel core stacks prune <name> -y`. A refusal names work that exists nowhere else: push it or
+ask, and never pass `--force`.
 
 ## Landing a Task of an Epic
 

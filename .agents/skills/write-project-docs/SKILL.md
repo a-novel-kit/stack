@@ -3,7 +3,8 @@ name: write-project-docs
 description: >
   Create or update a repository's README.md and CONTRIBUTING.md, the organizations' .github
   documents such as SECURITY.md, and the developer guide site. Route by document and edit scope;
-  source comments use document-code; excludes CODE_OF_CONDUCT.md.
+  source comments use document-code; excludes the code of conduct's text, apart from its
+  enforcement contact.
 ---
 
 # Project Docs

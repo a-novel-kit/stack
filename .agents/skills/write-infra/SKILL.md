@@ -52,7 +52,8 @@ it reports.
 Read the linked sections before acting; this skill holds only the agent-specific process.
 
 Load `prefer-small-solutions` throughout, `write-github-actions` for workflows, `plan-feature` for
-architecture, `choose-dependency` before adding a tool, and `document-code` for prose.
+architecture, `choose-dependency` before adding a tool, `document-code` for HCL comments, and
+`write-project-docs` for CONTRIBUTING, `docs/` and the runbooks.
 
 ## Authority
 
@@ -74,8 +75,10 @@ architecture, `choose-dependency` before adding a tool, and `document-code` for 
 - **Never dispatch `approve-pr.yaml`:** that records a review nobody did. When the user is an admin
   of a-novel/infra and opened the pull request, they review it, then record it with
   `gh workflow run approve-pr.yaml --repo a-novel/infra -f pull_request=<PR URL>`. The workflow
-  refuses anyone else's pull request, a bot's included: those wait for a maintainer's or an admin's
-  review on GitHub.
+  refuses anyone else's pull request. A bot's pull request merges on its own only in the cases that
+  [How they merge on their own](../../../docs/process/dependency-updates.md#how-they-merge-on-their-own)
+  lists for infra; any other bot pull request waits for a maintainer's or an admin's review on
+  GitHub.
 
 ## Route the work
 

@@ -73,4 +73,4 @@ ISSUE_REPO=a-novel/.github
 gh issue close 412 --repo "$ISSUE_REPO" --reason "not planned"
 ```
 
-Automated notes, such as an agent's replies, post as the organization's bot, as [Comment as the bot](/cli/bot-comments) describes.
+Automated notes, such as the replies of an [agent you work with](/ai/), post as the organization's bot, as [Comment as the bot](/cli/bot-comments) describes.

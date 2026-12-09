@@ -60,6 +60,8 @@ fast-forwarding a shared checkout pulls that session's ground from under it. Cle
 are not ownership. When you cannot tell whether something is yours, leave it and ask.
 
 A stack synced for one task is scratch space: prune it once every change is reviewed and approved,
-as [Work in parallel stacks](../../../../docs/cli/stacks.md#list-and-remove-stacks) describes. Run
-`prune` without rehearsing the state first, since it refuses a stack still holding work that exists
-nowhere else.
+as [Work in parallel stacks](../../../../docs/cli/stacks.md#list-and-remove-stacks) describes. With
+each branch pushed, switch each checkout you branched back to its default branch, then run
+`a-novel core stacks prune <name> -y`. Run it without rehearsing the state first, since it refuses
+a stack still holding work that exists nowhere else. Answer a refusal by pushing that work or
+asking, never with `--force`.

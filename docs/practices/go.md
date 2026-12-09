@@ -16,6 +16,8 @@ Every Go repository wraps its tools in pnpm scripts, which [Test and build](../c
 | `pnpm format:go`   | `go mod tidy`, then `golangci-lint` with `--fix` | After each change                           |
 | `pnpm lint:go`     | `golangci-lint`                                  | After each change                           |
 
+In a service, `pnpm generate:go` also records the migration snapshots against the service's database. Start the database first, as [Test the migrations](./migrations.md#test-the-migrations) shows.
+
 Fix a lint finding in a file you touch, even one you did not introduce. Give every symbol you add or change a doc comment, as [code comments](./code-comments.md) describes.
 
 Each tool is pinned in a modfile of its own beside `go.mod`, such as `golangci-lint.mod`, as [package scripts](./package-scripts.md) describes, and runs through it as `go tool -modfile=golangci-lint.mod golangci-lint`.

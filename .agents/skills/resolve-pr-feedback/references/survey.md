@@ -4,19 +4,19 @@ Read this reference when routed here by [resolve-pr-feedback](../SKILL.md). Its 
 
 Contents:
 
-- [Phase 1: Survey PR state](#phase-1-survey-pr-state)
-- [1.1 Read the PR envelope](#11-read-the-pr-envelope)
-- [1.2 Read review comments](#12-read-review-comments)
-- [1.3 Read thread resolution state](#13-read-thread-resolution-state)
-- [1.4 Read CI state](#14-read-ci-state)
-- [1.5 Report the survey](#15-report-the-survey)
+- [Survey PR state](#survey-pr-state)
+- [Read the PR envelope](#read-the-pr-envelope)
+- [Read review comments](#read-review-comments)
+- [Read thread resolution state](#read-thread-resolution-state)
+- [Read CI state](#read-ci-state)
+- [Report the survey](#report-the-survey)
 
-## Phase 1: Survey PR state
+## Survey PR state
 
 Callable on its own. When the user asks only to "check", "look at", or "monitor" a PR, run this
 phase, report back, and stop. Do not act without an explicit go-ahead.
 
-### 1.1 Read the PR envelope
+### Read the PR envelope
 
 ```bash
 gh pr view <number> --json \
@@ -36,7 +36,7 @@ Fields that matter:
 - **baseRefName** / **headRefName**: land fixes as new commits on `headRefName`. Force-push with
   `--force-with-lease` only if a rebase was required.
 
-### 1.2 Read review comments
+### Read review comments
 
 GitHub splits review feedback across three endpoints, and a comment in one does not show up in the
 others. Read all three when surveying.
@@ -48,7 +48,8 @@ gh api repos/<owner>/<repo>/pulls/<number>/comments
 ```
 
 Each record has `id`, `path`, `line`, `body`, `user.login`, `in_reply_to_id`, `commit_id`. The `id`
-here is the REST comment ID: the GraphQL thread node ID used for resolution comes from 1.3.
+here is the REST comment ID: the GraphQL thread node ID used for resolution comes from
+[the thread resolution state](#read-thread-resolution-state).
 
 **Top-level PR comments** (the "Conversation" tab, not anchored to code):
 
@@ -65,7 +66,7 @@ gh api repos/<owner>/<repo>/pulls/<number>/reviews
 
 A single review envelope can contain zero or many inline comments and a top-level body.
 
-### 1.3 Read thread resolution state
+### Read thread resolution state
 
 The REST API does not expose whether a review thread is resolved. Use GraphQL:
 
@@ -127,7 +128,7 @@ comment at survey time silently drops feedback during classification, the worst 
 `isOutdated: true` means the comment anchored to code that has since changed; the reviewer's concern
 may already be addressed by a later push. Confirm before closing.
 
-### 1.4 Read CI state
+### Read CI state
 
 ```bash
 gh pr checks <number>
@@ -138,7 +139,7 @@ same missing test, same typo), fold the fix into the thread response so the revi
 addressed in one place. Summarize the failing checks in your status report, and hand isolated CI
 failures, or anything needing flake-vs-real classification, to `monitor-ci`.
 
-### 1.5 Report the survey
+### Report the survey
 
 When invoked as a standalone check, report in this shape:
 

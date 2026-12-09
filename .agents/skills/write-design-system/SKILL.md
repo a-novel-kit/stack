@@ -60,5 +60,5 @@ What knows the product stays in its application, as `kit/uikit/CONTRIBUTING.md#w
 
 - Load `choose-dependency` before adding any runtime library.
 - Before committing under ui-assets' `packages/images/raw/`, follow [Git LFS](../../../docs/process/git.md#git-lfs).
-- Every ui-assets tag republishes `@a-novel-kit/ui-images`, about 10 MB, so each added size or variant ships in every
+- Every ui-assets tag republishes `@a-novel-kit/ui-images`, about 6 MB, so each added size or variant ships in every
   release. Weigh that with the developer before adding one.

@@ -69,5 +69,5 @@ Review a change against every linked section its diff touches. Apply
 [Reporting errors](../../../docs/practices/go-telemetry.md#reporting-errors) to every operation the
 diff adds or changes, even where the surrounding code lacks a span.
 
-A repository that has not yet taken a convention rename is migrated in its own session. Never
-migrate one piecemeal as a side effect of another change.
+Migrate a repository that has not yet taken a convention change in a session of its own, as
+[Go services](../../../docs/practices/go-services.md) requires.

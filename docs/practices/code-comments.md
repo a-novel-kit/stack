@@ -138,7 +138,7 @@ A pass over the comments of a whole repository, or of several, fails in ways tha
 
 **Check the tree, not your diff.** Your diff answers whether you changed something correctly, never whether you found everything. When the rules tighten during a sweep, every comment the earlier pass left alone needs a second look, and only a full re-scan finds them. Measure the tree you are sweeping: a search over a sibling checkout reports whatever branch it is on.
 
-**A search finds candidates; reading classifies them.** Words such as "would", "rather than" or ", not " point at likely counterfactuals and contrasts. The worst findings match no pattern: change narrative ("fixed in v1.4.5"), aggregate blocks above the elements they describe, and comments that contradict the code. Read the block each match brings into view.
+**A search finds candidates; reading classifies them.** Words such as "would", "rather than" or ", not " point at likely counterfactuals and contrasts. A comment sentence over 32 words, or with four or more commas and semicolons, points at one that strings clauses together. The worst findings match no pattern: change narrative ("fixed in v1.4.5"), aggregate blocks above the elements they describe, and comments that contradict the code. Read the block each match brings into view.
 
 **Expect wrong comments.** Trimming forces you to read the code underneath, and a sweep routinely turns up inverted parameter descriptions, helpers that no longer exist and docs attached to the wrong function. Fix the comment, leave the code, and list the corrected claims apart from the rewording in the pull request: a reviewer skims rewording and checks a corrected claim.
 

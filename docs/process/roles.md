@@ -60,7 +60,7 @@ No bot can approve a release. [Releases](./releases) and [Halt or roll back an E
 
 Some access comes with no role. Core hands it out on request:
 
-- **Secret values** for `a-novel secrets`: the Fluxer bot tokens `FLUXER_READER_TOKEN` and `FLUXER_WRITER_TOKEN`, and the secrets a repository's `.a-novel/secrets.yaml` declares, as [Manage secrets](/cli/secrets) describes.
+- **Secret values** for [`a-novel secrets`](/cli/secrets): the Fluxer bot tokens `FLUXER_READER_TOKEN` and `FLUXER_WRITER_TOKEN`, which [let your agent read Fluxer](/ai/setup#let-your-agent-read-fluxer).
 - **Write on a board**, granted per organization board. Editing the board's fields needs it.
 
 Two more are yours already. Each member creates their own GitHub Packages token, as the [Node.js page](/dependencies/node) shows. Every member of an organization's teams can post [bot comments](/cli/bot-comments).

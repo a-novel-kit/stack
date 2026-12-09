@@ -61,6 +61,9 @@ pnpm format:go
 pnpm lint:go
 ```
 
+In a service, `generate:go` also records the migration snapshots: start the service's database
+first, as [Test the migrations](../../../docs/practices/migrations.md#test-the-migrations) shows.
+
 Fix what `lint:go` flags in a file you touched, even when you did not introduce it. When lint fails
 locally and CI is green on the same commit, clean the cache before you believe it, as
 [Tooling](../../../docs/practices/go.md#when-lint-fails-locally-and-passes-in-ci) explains; do not

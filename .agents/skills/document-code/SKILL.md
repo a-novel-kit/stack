@@ -49,14 +49,5 @@ write prose on any of them, including surfaces this skill does not otherwise own
 
 ## Sweeping a codebase
 
-Measure the tree, not your diff, and re-scan it whenever the rules tighten. A `grep -r` over a
-sibling checkout reports whatever branch that checkout is parked on: confirm its branch, or search
-your own worktree.
-
-Locate candidates with mechanical proxies, then read each block they bring into view:
-
-- the words `would`, `rather than` and `, not `;
-- a comment sentence over 32 words, or with four or more commas and semicolons.
-
-Change narrative, aggregate blocks and comments that contradict the code match none of them, so
-reading, never the search, classifies a finding.
+Before a `grep -r` over a sibling checkout, confirm the branch it is parked on, or search your own
+worktree.

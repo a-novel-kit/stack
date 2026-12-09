@@ -38,4 +38,5 @@ handler path that produces it.
 
 Run `pnpm format`, then `pnpm lint:openapi`, and never report a change that fails it. Load
 `write-js-package` and update the client in `pkg/js/rest/src/` in the same change, then run
-`pnpm lint:typecheck`.
+`pnpm sync` and `pnpm lint:typecheck`, as [Checks](../../../docs/practices/js-client.md#checks)
+explains.

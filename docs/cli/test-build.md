@@ -51,6 +51,8 @@ pnpm format          # rewrite files to the formatting rules
 pnpm generate:go     # Go repositories: regenerate mocks and protobuf code
 ```
 
+In a service, `pnpm generate:go` also records the migration snapshots against the service's database. Start the database first, as [Test the migrations](/practices/migrations#test-the-migrations) shows.
+
 `pnpm run` lists the rest. When Go lint fails on your machine and passes in CI, or the reverse, the [Go practices](/practices/go) explain the cache to clear.
 
 ## Before you push

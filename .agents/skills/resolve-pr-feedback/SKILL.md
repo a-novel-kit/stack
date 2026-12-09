@@ -66,8 +66,9 @@ preserve unresolved decisions, and never infer permission to communicate from a 
 
 - **Commenting as yourself.** Every PR or issue comment and thread reply goes through
   `a-novel core bot-comment`, so it attributes to `<app-slug>[bot]`. Bare `gh pr comment` or
-  `gh api … comments` posts as your user account; only reads use plain `gh`. The one write that runs
-  as the operator is a review you perform.
+  `gh api … comments` posts as your user account. The writes that are not comments run as the
+  operator with plain `gh`: a review, a resolved thread, a re-request, an issue body edit and a
+  minimized comment.
 - **Replying with the wrong mode.** A top-level comment does not thread with an inline review
   comment: a thread reply passes `--reply-to <comment-id>`.
 - **Posting a review as comments.** A review is one `POST …/pulls/<n>/reviews` carrying inline
@@ -85,5 +86,6 @@ preserve unresolved decisions, and never infer permission to communicate from a 
 - **To `git-conventions`:** every review-driven commit.
 - **To the layer skills:** `write-go`, `write-go-service` (or `write-go-kit`), `write-go-tests`,
   `write-openapi`, `write-js-package` and the others govern how a fix is written.
-- **Close with the session recap table** (`open-pull-request`'s handoff reference) after working a
-  PR's feedback.
+- **Close with the
+  [session recap table](../open-pull-request/references/handoff.md#close-with-a-session-recap-table-and-approval-command)**
+  after working a PR's feedback.

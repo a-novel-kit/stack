@@ -1,6 +1,6 @@
 # Work in parallel stacks
 
-A stack is a full workspace. A second one lets you, or an agent, work on another task without touching your branches or running services.
+A stack is a full workspace. A second one lets you work on another task without touching your branches or running services.
 
 ## Create a stack
 
@@ -36,7 +36,7 @@ a-novel core stacks prune "$STACK_NAME"
 
 `stacks list` shows what each stack holds: its running targets, its infrastructure and its volumes. A registration whose files are gone, such as a temporary stack the system emptied, follows the list with the hint to drop it from `A_NOVEL_STACKS`.
 
-Prune a stack once its work is done: every change reviewed and approved. Review often turns up more work, and rebuilding a stack to answer one comment costs more than keeping it a few hours longer.
+Prune a stack once its work is done: every change reviewed and approved. Review often turns up more work, and rebuilding a stack to answer one comment costs more than keeping it a few hours longer. Push each branch, then switch each checkout you branched back to its default branch before you prune.
 
 `prune` stops the stack's targets and infrastructure, clears its volumes, then deletes its files. It refuses the default stack. It also refuses a stack whose checkouts hold uncommitted changes, a branch other than the default, or unpushed commits. `--force` prunes it anyway, and that work is lost. Drop its entry from `A_NOVEL_STACKS` afterwards.
 

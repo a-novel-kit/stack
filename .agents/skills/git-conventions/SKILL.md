@@ -77,13 +77,17 @@ git command with the socket the CLI opens itself, never exporting it:
 GIT_SSH_COMMAND='ssh -o ControlMaster=auto -o ControlPath=~/.ssh/a-novel-%C -o ControlPersist=1h' git push
 ```
 
-A checkout whose pre-push hook runs Git LFS, as the stack's and uikit's do, opens a second SSH
-master on a plain push. Push there with `git -c lfs.ssh.automultiplex=false push`, as the guide
-describes. Check for the hook with:
+A checkout whose pre-push hook runs Git LFS opens a second SSH master on a plain push.
+`kit/ui-assets` has that hook, as does any checkout where this check succeeds:
 
 ```bash
 grep -q lfs "$(git rev-parse --git-common-dir)/hooks/pre-push"
 ```
+
+Push there with `git -c lfs.ssh.automultiplex=false push`: the per-push form of the setting
+[Share one connection](../../../docs/dependencies/github.md#share-one-connection) gives each such
+checkout. If the push stalls on LFS lock verification, add the guide's fallback,
+`-c lfs.locksverify=false`.
 
 ## Branch and PR freedom
 

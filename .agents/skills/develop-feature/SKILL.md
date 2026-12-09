@@ -19,6 +19,7 @@ throughout, plus the skills for the affected layers.
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Need the whole path from idea to release                   | [From idea to release](../../../docs/process/index.md)                                                                        |
 | Decide whether work needs an issue or a design             | [Design a change › When a change needs a design](../../../docs/process/design.md#when-a-change-needs-a-design)                |
+| Open the issue from an agreed local draft                  | [The board › Planning an issue](../../../docs/process/board.md#planning-an-issue)                                             |
 | Time the tests, mark a PR ready, know what gates the merge | [The board › The development cycle](../../../docs/process/board.md#the-development-cycle)                                     |
 | Build against an unreleased dependency                     | [Versions › Build against an unreleased dependency](../../../docs/process/versions.md#build-against-an-unreleased-dependency) |
 | Tighten the code before hand-off                           | [Simplicity](../../../docs/practices/simplicity.md)                                                                           |
@@ -60,8 +61,8 @@ The developer waits on whatever you block on, so keep each step busy:
 - Ask every design question you can foresee in your first exchange. One that surfaces after green
   CI costs a rework and another CI round.
 - Start dependent work once the contract it consumes is settled, not once that contract ships:
-  build against the unreleased dependency as Versions describes. The release gates the merge, not
-  the start.
+  build against the unreleased dependency as Versions describes. Keep that pull request a draft
+  until the dependency releases: the release gates the ready flag, not the start.
 - While a check, a review, a release or another session runs, prepare the next step: the PR body,
   the next branch, a follow-up PR. To resume when a merge or a release lands, start one background
   command that ends then, such as
@@ -82,10 +83,10 @@ The developer waits on whatever you block on, so keep each step busy:
   service locally; use the package's workbench for a library. Add and run Storybook when rendered
   UI needs review, following `write-frontend`. Exercise the proposed behavior yourself and provide
   verified direct links. Load `use-a-novel-cli` for local runtime commands.
-- Keep the draft local: no push, remote issue creation, or PR until the direction is agreed,
-  unless the developer explicitly requested that action earlier. Local branches and checkpoint
-  commits are fine. Uncommitted work, temporary scaffolding, and incomplete test coverage are
-  expected in your own draft; preserve useful work and other contributors' changes.
+- Keep the draft local, as Planning an issue allows: no push, remote issue creation, or PR until the
+  direction is agreed, unless the developer explicitly requested that action earlier. Local branches
+  and checkpoint commits are fine. Uncommitted work, temporary scaffolding, and incomplete test
+  coverage are expected in your own draft; preserve useful work and other contributors' changes.
 - Write only tests needed now to reproduce a bug, protect a risky invariant, or resolve a design
   uncertainty. Run focused existing checks and smoke tests to support the discussion. Preserve
   existing tests and CI requirements; defer building the full relevant regression suite to stage 3.
@@ -140,11 +141,13 @@ as the CI watch of `monitor-ci`, is not one.
 
 ## 3. Confirm approved scope, then complete test coverage
 
-Before expanding the test suite, verify that the relevant issues' scope and acceptance criteria
-have been approved and blocking design questions resolved. Identify the actual agreement in the
-discussion or existing authorized brief; issue closure, a board status, green CI, or approval of a
-different scope is insufficient. An approved issue can remain open until its PR lands. For a clear
-task that legitimately skipped issues, use its agreed brief as the scope reference.
+Before expanding the test suite, verify that the relevant issues' scope and acceptance criteria have
+been approved and blocking design questions resolved. The agreed draft accepted the scope its issue
+records, which is why that issue went straight to Ready; a question left open in an issue comment
+still needs its own answer. Identify the actual agreement in the discussion or existing authorized
+brief; issue closure, a board status, green CI, or approval of a different scope is insufficient. An
+approved issue can remain open until its PR lands. For a clear task that legitimately skipped
+issues, use its agreed brief as the scope reference.
 
 Compare the implementation and PR diff with that scope. Resolve omissions or scope drift first;
 material new design questions return to discussion. Continue independent approved work when a

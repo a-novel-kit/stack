@@ -7,9 +7,9 @@ description: >
 
 # JS Package Writing Skill
 
-Every backend service publishes a TypeScript REST client from `pkg/js/`, which mirrors its OpenAPI
-spec. The developer guide holds every convention; this skill routes you to it and adds the agent's
-process.
+Each service with a REST API publishes a TypeScript REST client from `pkg/js/`, which mirrors its
+OpenAPI spec. The developer guide holds every convention; this skill routes you to it and adds the
+agent's process.
 
 ## Read first
 
@@ -36,7 +36,7 @@ than inventing a local variant.
 
 ## After every edit
 
-Run `pnpm lint:js` first, so type errors surface before the heavier suite, and fix Prettier findings
-with `pnpm format:js`. Then run `a-novel test --type=pnpm -y` (`use-a-novel-cli`), never vitest
-alone, before you report the work done. A change to the spec or the handlers loads `write-openapi`
-for the other forms of the contract.
+Run `pnpm sync`, then `pnpm lint:js`, so type errors surface before the heavier suite, and fix
+Prettier findings with `pnpm format:js`. Then run `a-novel test --type=pnpm -y`
+(`use-a-novel-cli`), never vitest alone, before you report the work done. A change to the spec or
+the handlers loads `write-openapi` for the other forms of the contract.

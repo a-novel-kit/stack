@@ -4,6 +4,7 @@ An Epic lands whole across its repositories, and the board recovers most partial
 
 ## Terms
 
+- **INV-1**: the atomic-landing rule. An Epic's pull requests land together or not at all. A rollback's `reason` input says how the landed part violates it, and the rollback Epic's body records that it did.
 - **Activation snapshot**: the member set the merge-gate freezes into the Epic's body once the set has held merge-ready for two minutes. From then on it is the set. A live label search cannot hold it: GitHub keeps no index of "ever carried label X", so a de-labelled pull request would drop out and the survivors would read as a clean landing. The snapshot names members without authorizing them. Every pull request it names must carry `epic:<N>`, now or in this wave's label history, or the sweep decides nothing for the whole Epic, freeze included. When the sweep reports an unlabeled member, check who edited the Epic's body.
 - **Wave**: one frozen set landing. A pull request labeled after the freeze joins the next wave.
 - **Grace window**: the 45 minutes after a wave's first merge during which the sweep re-arms a stray member's auto-merge instead of freezing the Epic.

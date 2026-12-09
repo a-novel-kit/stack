@@ -27,7 +27,7 @@ secrets:
     description: OpenAI API key used by narrative generation.
 ```
 
-`test`, `build`, `run` and the UI pass them along. A missing secret prints a warning that names it. Ask [core](/process/roles) for its value on [Fluxer](/dependencies/fluxer).
+`test`, `build`, `run` and the UI pass them along. A missing secret prints a warning that names it. The platforms declare a single secret: your own [GitHub Packages token](#the-github-packages-token). Core hands out the few values you cannot create yourself, as [Roles and access](/process/roles#access-granted-one-by-one) lists.
 
 ## Secrets in an image build
 

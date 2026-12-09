@@ -26,8 +26,7 @@ accessibility claims to primary standards before adopting them.
   state, accessibility, token, and render-verification coverage as a discovery checklist. Do not
   import its style catalog, popularity-based recommendations, framework assumptions, generated
   palettes, or subjective scoring as A-Novel standards.
-- [UX/UI Agent Skills](https://github.com/plugin87/ux-ui-agent-skills): evaluated for its component
-  state matrix and rendered QA emphasis. The repository README declares MIT, but GitHub exposes no
-  repository license file as of the 2026-08-11 review, so no text, scripts, data, or templates are
-  copied or incorporated. Equivalent rules in A-Novel must stand on primary standards or independently
-  authored contracts.
+- [UX/UI Agent Skills](https://github.com/plugin87/ux-ui-agent-skills)
+  ([MIT](https://github.com/plugin87/ux-ui-agent-skills/blob/main/LICENSE)): use its component state
+  matrix and rendered QA emphasis as precedents. Copy no text, scripts, data, or templates from it:
+  equivalent rules in A-Novel stand on primary standards or independently authored contracts.

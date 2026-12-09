@@ -1,6 +1,6 @@
 # JavaScript clients
 
-This page is about the TypeScript REST client each service publishes from `pkg/js/`. The client is the service's public JavaScript surface: platforms call the REST API through it. It mirrors the OpenAPI spec exactly and changes with the handlers, as [API contracts](./api-contracts.md) requires. Every service inherits the same layout from `service-template`, so a reader who knows one client knows them all. The browser rules that apply to any TypeScript, such as module and typing habits, are in [Frontend](./frontend.md).
+This page is about the TypeScript REST client each service with a REST API publishes from `pkg/js/`. The client is the service's public JavaScript surface: platforms call the REST API through it. It mirrors the OpenAPI spec exactly and changes with the handlers, as [API contracts](./api-contracts.md) requires. Every service inherits the same layout from `service-template`, so a reader who knows one client knows them all. The browser rules that apply to any TypeScript, such as module and typing habits, are in [Frontend](./frontend.md).
 
 ## Layout and names
 
@@ -200,11 +200,12 @@ nodelib reads Mailpit for any suite: `@a-novel-kit/nodelib-test/mailpit` exports
 ## Checks
 
 ```bash
+pnpm sync                     # build the client, then reinstall
 pnpm lint:js                  # Prettier, tsc, ESLint, then the spec
 a-novel test --type=pnpm -y   # the integration suite
 ```
 
-`lint:js` runs `prettier --check`, the typechecks of the root, the client and the test project, ESLint, then `lint:openapi`. Run it before the heavier integration suite, and fix what Prettier reports with `pnpm format:js`.
+`lint:js` runs `prettier --check`, the typechecks of the root, the client and the test project, ESLint, then `lint:openapi`. The test project's typecheck reads the client's declarations from its build in `dist/`, which git ignores. `pnpm sync` rebuilds them first: without it, a fresh clone fails the check, and an edited client is checked as it was at its last build. Run `lint:js` before the heavier integration suite, and fix what Prettier reports with `pnpm format:js`.
 
 ## Review checklist
 

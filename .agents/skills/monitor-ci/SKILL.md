@@ -147,7 +147,8 @@ accurately, with any unresolved finding from the self-review.
 - **Never push directly to `master` or `main`**, even for a trivial CI fix. All fixes go via the PR
   branch.
 - **Never `gh workflow run` or `gh run cancel`** without explicit user permission: those affect
-  shared CI state. A dependency sweep the user asked for covers the Renovate dispatches it needs.
+  shared CI state. A dependency sweep the user asked for, or a release you bring through Renovate
+  under `manage-versions`, covers the Renovate dispatches it needs.
 - **Never skip pre-commit hooks** (`--no-verify`) to make CI pass.
 - **Never `gh pr merge`**, and never arm auto-merge, unless the user explicitly says to merge. A
   dependency sweep the user asked for covers requeueing a bot PR the queue dropped.

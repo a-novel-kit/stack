@@ -21,7 +21,7 @@ The link between your two accounts is private. It is stored encrypted in the tea
 
 ## Answer an alert
 
-CI posts each organization's alerts under **Devs Monitoring**, in three feeds: `<org>-ci`, `<org>-dependencies` and `<org>-security-audit`. A repository's maintainers answer the alerts of their repositories, with a reaction everyone can read at a glance:
+CI posts each organization's alerts under **Devs Monitoring**, in three feeds: `<org>-ci`, `<org>-dependencies` and `<org>-security-audit`. A repository's maintainers answer its alerts in `<org>-ci` and `<org>-dependencies`, and admins answer the private `<org>-security-audit` feed. Mark each alert with a reaction everyone can read at a glance:
 
 | Reaction | Meaning                                       |
 | -------- | --------------------------------------------- |
