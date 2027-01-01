@@ -194,9 +194,11 @@ links: # optional: the rules, by relationship
 
 ## Messages
 
-- **`i18n/en.json` is the reference.** Every other language holds exactly its keys, and `check`
-  refuses a difference. Type the messages from English
-  (`(typeof import("../i18n/en.json"))["messages"]`), so TypeScript refuses a key English lacks.
+- **Each version keeps its languages in `i18n/<version>/`**, as it keeps its manifest, its migration
+  and its fixtures. Its `en.json` is the reference: every other language of the version holds
+  exactly its keys, and `check` refuses a difference in any version. Type the messages from the
+  current version's English (`(typeof import("../i18n/1.0.0/en.json"))["messages"]`), so TypeScript
+  refuses a key English lacks.
 - **A language file is named after the canonical spelling of its BCP 47 tag**: `fr-FR.json`, never
   `fr_FR.json`, `FR.json` or the deprecated `iw.json`. The registry keeps one spelling per language
   and reads a language by that exact name. `check` applies `isCanonicalLanguageTag` of the contract,
@@ -204,8 +206,9 @@ links: # optional: the rules, by relationship
   differ, the registry's answer stands.
 - **Write French as [write-frontend](../write-frontend/SKILL.md#localization-language-register)
   rules.**
-- **Only the current version is held to the English keys.** A key that only a past version names may
-  leave.
+- **A version's messages change without a new version.** Fix them in the folder of the version they
+  belong to, past ones included, and send them with the `registry` workflow (see
+  [Publishing](#publishing)). The proof covers the modules alone, so it stays valid.
 - **uikit's built-in text falls back to English.** Components that call uikit's `useMessages()`,
   such as `Select`, `Combobox` and `ActionMenu`'s default trigger, read nodelib-i18n's context, and a
   plugin mounts outside Studio's. Pass such a component every text it shows, or set nodelib-i18n's
@@ -307,11 +310,10 @@ state, and send screenshots at the reviewed widths.
 
 - **Nothing of a plugin needs a migration until a version of it is published.** Until then, change
   the current manifest in place and write its fixtures again.
-- **A published version never changes.** Instances pin it. Any change to what it ships (its
-  manifest, its UI, its migration or its messages), a UI fix included, is a new version with its own
-  manifest. The registry answers 409 for a version it
-  holds, which `publish` reads as done: a change sent under a published number exits 0 and never
-  reaches a writer.
+- **A published version never changes, but for its messages.** Instances pin it. Any change to its
+  manifest, its UI or its migration, a UI fix included, is a new version with its own manifest. The
+  registry answers 409 for a version it holds, which `publish` reads as done: a change sent under a
+  published number exits 0 and never reaches a writer.
 - **Number a version by what its upgrade does.** A patch keeps the schema; a minor changes it and
   carries every earlier content over whole; a major sets content aside. `check` refuses a loss
   inside a major version. A major costs writers their content: plan it with the developer.
@@ -328,21 +330,23 @@ state, and send screenshots at the reviewed widths.
 
 ## Publishing
 
-`plugin-kit publish --url <registry route>` checks the plugin, builds it under the version it sends,
-and posts one JSON document: the name, the version, the schema, the exports, the rules when the
-manifest declares them, the UI module, the migration to this version, and every language. A 409
-answer counts as done, so a release can run twice. `--prerelease dev.1` sends `<version>-dev.1`, for
-the registry of a local stack.
+`plugin-kit publish --url <registry>` checks the plugin, builds it under the version it sends, and
+posts one JSON document: the name, the version, the schema, the exports, the rules when the manifest
+declares them, the UI module, the migration to this version, and every language. A 409 answer counts
+as done, so a release can run twice. `--prerelease dev.1` sends `<version>-dev.1`, for the registry
+of a local stack. `--url` is the registry's address, which each command follows with the path of
+its route, and each command waits out a 429 as `Retry-After` asks.
 
 A publisher proves who it is with an API key (a-novel/.github#642), an Ed25519 key pair whose
 public key JSON Keys holds for the registry:
 
 - **`PLUGIN_PUBLISH_PRIVATE_KEY` holds the private key, in PEM.** The command never sends it. It
   signs the version's proof, which the body carries as `proof`, then a request token for that body,
-  which it sends as the bearer token. Both name the key by the JWK thumbprint of its public half.
-  Only a system API key exists, which a sysadmin makes from a runbook. The release job holds its
-  private key as a secret of the plugins repository's `release` environment (a-novel/.github#617),
-  so any job that names that environment reads the key.
+  which it sends as the bearer token. Both name the key by the JWK thumbprint of its public half,
+  and the request token names its route's permission in `scope`, as the kit's README lists. Only a
+  system API key exists, which a sysadmin makes from a runbook. The release job holds its private
+  key as a secret of the plugins repository's `release` environment (a-novel/.github#617), so any
+  job that names that environment reads the key.
 - **The proof covers the code:** the plugin's name, its version and the SHA-256 of each module as
   sent (a-novel/.github#617). The registry keeps it with the version, and a host refuses a version
   whose proof does not verify. The schema, the exports, the rules and the messages are not covered.
@@ -354,8 +358,20 @@ public key JSON Keys holds for the registry:
 - **A private key never lands in the repository**, a fixture or a log: a test makes its own key
   pair.
 
-Which route a release calls is not settled. Publishing to a shared registry is a release: hand it
-to the developer.
+Two more commands use the key, so they run only from the plugins repository's `registry` workflow,
+started by hand from `master` in the `release` environment, whose reviewers approve each run:
+
+- **`messages`** sends every language of a published version again, the current one or the one its
+  `version` input names, after the checks of `check` on that version. The registry answers 409 to a
+  token signed no later than the version's last write, and the command signs again once, the next
+  second.
+- **`sign-again`** signs a new proof, with the key the environment holds, for each release the
+  registry published before its `cutoff` input, from the digests of the modules it stores. It prints
+  the prereleases and the later releases it left out. The runbook that replaces a key chooses the
+  cutoff (a-novel-kit/stack#1199).
+
+Which address a release calls is not settled. Publishing to a shared registry, and running the
+workflow, is a release: hand it to the developer.
 
 ## Commands
 
@@ -367,3 +383,5 @@ to the developer.
 | Look at it                                        | `pnpm exec plugin-kit preview --host 127.0.0.1`, in its folder      |
 | Write the fixtures again                          | `pnpm test -u`, at the root                                         |
 | The CI gate                                       | `pnpm lint` and `pnpm test:ci`, at the root, after `pnpm format`    |
+| Send a version's messages again                   | the `registry` workflow, `command: messages`, from the developer    |
+| Sign the releases again with a new key            | the `registry` workflow, `command: sign-again`, from the developer  |
