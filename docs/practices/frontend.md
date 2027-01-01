@@ -105,6 +105,8 @@ WCAG 2.2 AA is the floor, and automated checks never prove it alone. uikit's [Ac
 
 Coherence lives in the code, not in a series of visual fixes. Equivalent roles and states reuse the same components, variants, tokens and constants on every screen and at every width. When two drift apart, trace the owning styles and remove the duplicate or compensating rule before adding CSS. Fix reusable behavior in uikit, and keep only real composition differences in the app. Two unrelated roles that merely look alike keep separate code.
 
+Before adding CSS, choose the [screen pattern](https://a-novel-kit.github.io/uikit/?path=/docs/guidelines-designing-a-change--documentation#start-with-the-defaults). For a [collection](https://a-novel-kit.github.io/uikit/?path=/docs/guidelines-content-layout--documentation#collections), look up the [label tones](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation#labels). For a form, check [control rows](https://a-novel-kit.github.io/uikit/?path=/docs/guidelines-forms--documentation#control-rows) and [where to show errors](https://a-novel-kit.github.io/uikit/?path=/docs/feedback-status--documentation#choose-the-message).
+
 A responsive rule changes geometry, never a control's identity: foreground, surface, opacity, type and interaction states stay the same at every width unless the product says otherwise. Matching token names do not prove matching colors through transparent layers, so check the result on each backdrop the control sits on.
 
 - Prefer normal flow, Grid, Flexbox, logical properties, and container or media queries over layout measured in JavaScript. Put an optional enhancement behind a feature query.
